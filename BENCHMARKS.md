@@ -21,3 +21,5 @@ Study A acquisition plus full cached recheck 77.95 s, identical hashes, 495.7 KB
 45 tests passed in 1.48 s. Four CPU folds took 6.805 s, 6.0 CPU seconds, peak working set 201.4 MiB.
 
 48 tests passed in 1.452 s. Study B ran in 13.155 s with 12.36 CPU s and 204.04 MiB peak. Seal check returned identical metadata in 2.49 s.
+
+50 tests in 1.445 s. Two imports plus tests in 5.73 s. Four stable rejections and one cash champion.

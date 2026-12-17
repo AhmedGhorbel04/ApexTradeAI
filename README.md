@@ -32,3 +32,4 @@ Paper operation uses paper for one fresh cycle, run for repeated cycles, stop fo
 Use archive-b for protocol B, then features for training-window diagnostics in reports/features-B.json. Setup now includes seven additional pinned CPU model wheels. Relaunch setup in older environments.
 Use models after archive-b for the four training and validation reports. Results checkpoint by pair and boundary. Never load serialized third-party estimators.
 Use ensemble once for protocol B evaluation. Later calls check the cached report digest. No deployment is triggered.
+The registry command imports verified B results into the local research ledger. Reimports are idempotent.
