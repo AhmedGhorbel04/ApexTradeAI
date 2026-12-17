@@ -15,23 +15,48 @@ def require(test, message):
 
 
 def check_ledger(path):
+    """The deployed policy permits zero entries. Review this gate before any policy change."""
     positions = {}
     cash = None
     count = 0
     with closing(sqlite3.connect(path.as_uri()+"?mode=ro",uri=True)) as db:
         db.execute("BEGIN")
+        db.execute("PRAGMA trusted_schema=OFF")
         require(db.execute("PRAGMA quick_check").fetchone()[0]=="ok","Database corruption")
+        sealed = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='fingerprints'").fetchone()
+        if sealed:
+            require(not db.execute("SELECT 1 FROM fingerprints LEFT JOIN cycles USING(t) "
+                                   "WHERE cycles.t IS NULL LIMIT 1").fetchone(),"Orphaned fingerprint")
+        query = ("SELECT t,state,audit,checksum FROM cycles LEFT JOIN fingerprints USING(t) ORDER BY t"
+                 if sealed else "SELECT t,state,audit,NULL FROM cycles ORDER BY t")
+        started = False
         last = 0
-        for t,encoded,audit in db.execute("SELECT t,state,audit FROM cycles ORDER BY t"):
+        for t,encoded,audit,checksum in db.execute(query):
             state,events = json.loads(encoded),json.loads(audit)
+            if started or checksum is not None or "integrity_version" in state:
+                started = True
+                actual = hashlib.sha256(f"{t}\n{encoded}\n{audit}".encode()).hexdigest()
+                require(checksum==actual and state.get("integrity_version")==1,"Changed or missing ledger fingerprint")
             if cash is None:
                 cash = state["initial"]
+                require(100<=cash<=1_000_000,"Invalid funding")
+            require(all(state[k]==cash for k in ("initial","day_open","peak","equity","cash"))
+                    and all(state[k]==0 for k in ("pnl","daily_pnl","drawdown","realized","fees"))
+                    and state["positions"]==state["last"]=={}
+                    and state["drawdown_stop"] is state["daily_stop"] is False,"Cash policy violation")
             require(t>last and t==state["cutoff"] and t%60000==0,"Bad chronology")
             require(set(events)=={"BTC/USDT","ETH/USDT"},"Bad market coverage")
             last = t
             for p,e in events.items():
                 order = e["order"]
                 price,qty = order["price"],order["units"]
+                quote = e["quote"]
+                require(0<quote["bid"]<=quote["ask"]<1e12 and 0<quote["bid_qty"]<1e12
+                        and 0<quote["ask_qty"]<1e12 and t<=quote["observed_ms"]<=t+90000
+                        and math.isfinite(e["volatility"]) and e["volatility"]>=0,"Invalid quote history")
+                expected = "cash" if e["intent"]["strategy"]=="cash" else "unapproved"
+                require(qty==price==0 and order["reason"] in ("halt",expected,"liquidity"),
+                        "Unauthorized decision")
                 require(math.isclose(e["fee"],abs(qty*price)*0.001),"Fee mismatch")
                 if qty:
                     side = "ask" if qty>0 else "bid"
@@ -45,6 +70,7 @@ def check_ledger(path):
             value = cash+sum(positions[p]*e["quote"]["bid"] for p,e in events.items())
             require(math.isclose(cash,state["cash"]) and math.isclose(value,state["equity"]),"Equity mismatch")
             count += 1
+        require(not sealed or started,"Missing fingerprint history")
     require(count>0,"Empty ledger")
     return count
 

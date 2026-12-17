@@ -27,3 +27,5 @@ Study C registered for 2026-12-18 through 2027-01-15 UTC. Next implement the eva
 Study D registered. Next collect its disjoint older pages without disturbing live data and implement bounded allocation controls.
 
 Study D finished. 87 tests passed on Windows and Ubuntu WSL. No allocation qualified. Do not reuse A, B or D holdouts. Next monitor the verified window and prospective C. Cash remains the sole approved policy.
+
+Windows and Ubuntu WSL passed 91 tests. New paper rows use atomic SHA-256 receipts with a separate latest marker. Historical rows retain their original format. Next reload the observer and writer, then verify the migration without resetting the reliability window.

@@ -1,4 +1,5 @@
 """Atomic simulated spot portfolio with two decisions per closed minute."""
+import hashlib
 import json
 import math
 import sqlite3
@@ -49,6 +50,15 @@ def apply(state, pair, decision, now):
 
 
 def reconcile(state):
+    if (type(state["daily_stop"]) is not bool or type(state["drawdown_stop"]) is not bool
+            or state["peak"] < max(state["day_open"],state["initial"])
+            or (state["equity"] <= state["day_open"]*0.99 and not state["daily_stop"])
+            or (state["equity"] <= state["peak"]*0.95 and not state["drawdown_stop"])
+            or not set(state["last"]).issubset(PAIRS)
+            or not set(state["positions"]).issubset(state["last"])
+            or any(type(ms) is not int or ms <= 0 or ms > state["cutoff"]+90000
+                   for ms in state["last"].values())):
+        raise ValueError("Invalid risk state")
     if (not set(state["positions"]).issubset(PAIRS)
             or min(state["peak"],state["initial"],state["day_open"],state["equity"]) <= 0
             or state["peak"] < state["equity"] or state["fees"] < 0
@@ -68,6 +78,25 @@ def mark(state, quotes):
     state["drawdown_stop"] |= value <= state["peak"] * 0.95
 
 
+def fingerprint(t, raw, audit):
+    return hashlib.sha256(f"{t}\n{raw}\n{audit}".encode()).hexdigest()
+
+
+def verify_tail(db, head):
+    prior = db.execute("SELECT t,state,audit FROM cycles ORDER BY t DESC LIMIT 1").fetchone()
+    sealed = db.execute("SELECT t,checksum FROM fingerprints ORDER BY t DESC LIMIT 1").fetchone()
+    if sealed:
+        if not prior or sealed != (prior[0], fingerprint(*prior)):
+            raise ValueError("Ledger fingerprint mismatch")
+    elif (head and "checksum" in head) or (prior and "integrity_version" in json.loads(prior[1])):
+        raise ValueError("Missing ledger fingerprints")
+    if head and "checksum" in head:
+        anchored = db.execute("SELECT t,state,audit FROM cycles WHERE t=?", (head["cutoff"],)).fetchone()
+        if not anchored or fingerprint(*anchored) != head["checksum"]:
+            raise ValueError("Ledger checkpoint mismatch")
+    return prior
+
+
 def step(storage, snapshot, intents, vol, now, balance):
     storage.admit()
     halt = storage.data / "HALT"
@@ -82,9 +111,10 @@ def step(storage, snapshot, intents, vol, now, balance):
         db.execute("PRAGMA synchronous=FULL")
         db.execute("BEGIN IMMEDIATE")
         db.execute("CREATE TABLE IF NOT EXISTS cycles(t INTEGER PRIMARY KEY, state TEXT, audit TEXT)")
-        prior = db.execute("SELECT state,t FROM cycles ORDER BY t DESC LIMIT 1").fetchone()
-        state = json.loads(prior[0]) if prior else initial(balance)
-        if ((prior and state["cutoff"] != prior[1]) or
+        db.execute("CREATE TABLE IF NOT EXISTS fingerprints(t INTEGER PRIMARY KEY, checksum TEXT NOT NULL)")
+        prior = verify_tail(db, head)
+        state = json.loads(prior[1]) if prior else initial(balance)
+        if ((prior and state["cutoff"] != prior[0]) or
                 (head and (head["cutoff"] > state["cutoff"] or head["initial"] != state["initial"]))):
             raise ValueError("Stale or mismatched ledger")
         reconcile(state)
@@ -105,14 +135,16 @@ def step(storage, snapshot, intents, vol, now, balance):
             events[pair] = dict(intent=asdict(intent), order=asdict(order), quote=asdict(quotes[pair]),
                                 volatility=vol[pair], fee=abs(order.price * order.units)*FEE)
         mark(state, quotes)
-        state.update(cutoff=cutoff, daily_pnl=state["equity"]-state["day_open"],
+        state.update(cutoff=cutoff, integrity_version=1, daily_pnl=state["equity"]-state["day_open"],
                      pnl=state["equity"]-state["initial"], drawdown=1-state["equity"]/state["peak"])
         reconcile(state)
         if halt.exists() and any(e["order"]["units"] for e in events.values()):
             raise ValueError("Halted before commit")
-        db.execute("INSERT INTO cycles VALUES(?,?,?)",
-                   (cutoff, json.dumps(state, allow_nan=False), json.dumps(events, allow_nan=False)))
-    publish(marker,json.dumps(dict(initial=state["initial"],cutoff=cutoff)).encode())
+        row = (cutoff, json.dumps(state, allow_nan=False), json.dumps(events, allow_nan=False))
+        checksum = fingerprint(*row)
+        db.execute("INSERT INTO cycles VALUES(?,?,?)", row)
+        db.execute("INSERT INTO fingerprints VALUES(?,?)", (cutoff,checksum))
+    publish(marker,json.dumps(dict(initial=state["initial"],cutoff=cutoff,checksum=checksum)).encode())
     return dict(equity=state["equity"], pnl=state["pnl"], drawdown=state["drawdown"],
                 positions=len(state["positions"]), decisions={k:v["order"]["reason"] for k,v in events.items()})
 

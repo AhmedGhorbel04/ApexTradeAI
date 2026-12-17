@@ -25,3 +25,4 @@
 - [x] Automate checkpoint health, ledger integrity and prospective C scheduling. Real 24-hour and 30-day gates remain open.
 - [x] Register study D with a finite allocation family, delayed execution, rejection gates and a new historical interval.
 - [x] Evaluate and reconcile study D. Preserve unresolved exits and reject unqualified policies.
+- [x] Detect ledger and loss-state corruption, accept rejected proposals and check recovery if marker publication fails.

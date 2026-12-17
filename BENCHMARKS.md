@@ -57,3 +57,5 @@ Phase 17 check at registration had 64 matching successful minutes without gaps. 
 Confirmed D ends exactly at B start with no temporal overlap. No D observations accessed before registration.
 
 Study D collected 17,280 hourly records in 16.03 s. Development and final evaluation took 3.312 s wall, 2.75 s CPU, 110.62 MiB peak working set on Windows. Windows 87 tests in 2.608 s, Ubuntu WSL 87 in 16.992 s. Independent report checker counted A 6, B 8 and D 4.
+
+91 tests in 3.955 s on Windows and 44.912 s on Ubuntu WSL while running concurrently. Read-only paper audit median 2.283 ms for 78 existing records across 21 Windows runs. An initial test failed because the verifier conflated a rejected proposal with a fill. Corrected and retested.

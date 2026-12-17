@@ -20,3 +20,5 @@ Use intervals for descriptive split-calibrated absolute ridge residuals on B dev
 apex.opportunities.rank excludes unvalidated, uncertain, stale or thin estimates before adjusting net edge for downside, volatility, quality, strategy reliability, regime, correlation and liquidity. There are currently no eligible estimates. The watchlist remains descriptive.
 
 Study D splits virtual funding before sizing each asset. No borrowing across accounts. Unused capital stays in cash. Unresolved exits incur a marking reserve and disqualify follow-up. No allocation policy has deployment rights.
+
+The full-history operational check currently requires all funds held in cash and no orders filled, including after restarts. A rejected proposal may appear in the log. Any eventual change in eligibility requires a separately reviewed version of this audit. Each new row carries an integrity version. The independent risk gate remains unchanged.

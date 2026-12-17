@@ -55,6 +55,54 @@ with store.writer():
             self.tick(T+MINUTE)
         self.assertFalse(self.path.exists())
 
+    def test_atomic_tail_and_interrupted_marker(self):
+        from scripts.verify_results import check_ledger
+        self.tick()
+        with patch("apex.paper.publish",side_effect=OSError()), self.assertRaises(OSError):
+            self.tick(T+MINUTE)
+        self.assertTrue(self.tick(T+MINUTE)["duplicate"])
+        self.tick(T+2*MINUTE)
+        self.assertEqual(check_ledger(self.path),3)
+        with closing(sqlite3.connect(self.path)) as db,db:
+            db.execute("UPDATE cycles SET audit=audit||' ' WHERE t=?", (T+2*MINUTE,))
+        with self.assertRaisesRegex(ValueError,"fingerprint"):
+            self.tick(T+3*MINUTE)
+        with self.assertRaisesRegex(ValueError,"fingerprint"):
+            check_ledger(self.path)
+
+    def test_legacy_cash_migration_and_risk_corruption(self):
+        from scripts.verify_results import check_ledger
+        self.tick()
+        marker = self.storage.data/"paper-head.json"
+        marker.write_text(json.dumps(dict(initial=10000,cutoff=T)))
+        with closing(sqlite3.connect(self.path)) as db,db:
+            db.execute("DROP TABLE fingerprints")
+            db.execute("UPDATE cycles SET state=json_remove(state,'$.integrity_version')")
+        self.assertEqual(check_ledger(self.path),1)
+        self.tick(T+MINUTE)
+        self.assertEqual(check_ledger(self.path),2)
+        with closing(sqlite3.connect(self.path)) as db,db:
+            db.execute("UPDATE cycles SET state=json_set(state,'$.day_open',8000) WHERE t=?", (T,))
+        with self.assertRaisesRegex(ValueError,"policy"):
+            check_ledger(self.path)
+
+    def test_deleted_fingerprints(self):
+        self.tick()
+        with closing(sqlite3.connect(self.path)) as db,db:
+            db.execute("DELETE FROM fingerprints")
+        with self.assertRaisesRegex(ValueError,"fingerprints"):
+            self.tick(T+MINUTE)
+        (self.storage.data/"paper-head.json").unlink()
+        with self.assertRaisesRegex(ValueError,"fingerprints"):
+            self.tick(T+MINUTE)
+
+    @patch("apex.guard.APPROVED", frozenset({"test"}))
+    def test_audit_rejects_even_balanced_fills_under_cash_policy(self):
+        from scripts.verify_results import check_ledger
+        self.assertEqual(self.tick()["positions"],2)
+        with self.assertRaisesRegex(ValueError,"policy"):
+            check_ledger(self.path)
+
     def test_semantic_corruption(self):
         self.tick()
         with closing(sqlite3.connect(self.path)) as db, db:
