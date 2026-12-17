@@ -31,3 +31,5 @@ Study A acquisition plus full cached recheck 77.95 s, identical hashes, 495.7 KB
 55 tests passed in 1.428 s. Suite and intervals 7.74 s. Overall coverage 92.77% BTC, 87.66% ETH over 235 nonoverlapping outcomes each.
 
 57 tests in 1.455 s. Live context plus suite 10 s. Two valid books and seven recent events. No errors.
+
+59 tests in 1.487 s. Default council reports disabled. Tests used provider fixtures, no AI spend.

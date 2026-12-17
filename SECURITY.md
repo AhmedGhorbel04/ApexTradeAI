@@ -8,3 +8,4 @@ Run python scripts/audit.py for PyPI advisory and lock checks. Use only hashed w
 
 A local data/HALT marker vetoes simulated fills and persists across launches. No remote commands clear it. The only built-in active intent is cash. Keep the SQLite ledger and audit snapshots private.
 The context command adds GET requests to www.federalreserve.gov/feeds/press_monetary.xml and press_bcreg.xml with bounded parsing, entity declarations prohibited, no credentials, links or redirects followed.
+The optional council command is off by default. Only configure trusted, locally installed offline models with no proxying or billing on 127.0.0.1:11434. It sends two public research counts only, never news or account data. Accepts a fixed concern label only. Cache votes for one hour, errors for five minutes. Require agreement or abstain. No hosted allowlist or paid provider.

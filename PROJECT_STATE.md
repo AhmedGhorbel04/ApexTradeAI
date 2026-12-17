@@ -29,3 +29,5 @@ Phase 10 fixed research budget exhausted. No surviving hypotheses. Next interval
 Phase 11 diagnostics completed. ETH misses nominal coverage. Treat forecasts as unqualified. Next implement point-in-time public context only.
 
 Phase 12 public context subset verified. Single primary institution, heuristic tone, no news trading. Next optional local research provider interface.
+
+Phase 13 local interface and fallback tested without a provider. External services disabled. Next isolated RL experiment.

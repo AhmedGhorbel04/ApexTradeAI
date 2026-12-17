@@ -15,7 +15,7 @@ def main():
     args.add_argument("command", choices=("sync", "run", "stop", "status", "scan", "replay", "verify",
                                           "backfill", "study", "paper", "halt", "resume", "archive-b", "features",
                                           "models", "ensemble", "registry", "learning", "discover", "intervals",
-                                          "context"),
+                                          "context", "council"),
                       nargs="?", default="sync")
     command = args.parse_args().command
     storage = Storage()
@@ -50,6 +50,10 @@ def main():
         if interrupted:
             log.warning("Unclean exit detected, rechecking history")
         stop.unlink(missing_ok=True)
+        if command == "council":
+            from .council import review
+            print(json.dumps(review(storage)))
+            return 0
         if command == "context":
             from .context import collect
             print(json.dumps(collect(storage, Spot())))

@@ -1,0 +1,3 @@
+# Only locally installed offline models on a trusted loopback server.
+enabled = false
+models = []
