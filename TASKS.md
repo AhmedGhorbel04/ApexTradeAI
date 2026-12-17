@@ -14,3 +14,4 @@
 - [x] Phase 3 study A with sealed hourly archive, purged folds, final costed tests and family correction. No promotion.
 - [x] Phase 4 transaction, veto, correlation cap, duplicate, loss lock, halt, and restart tests.
 - [x] Register disjoint study B and protect final 60 days.
+- [x] Phase 5 prefix invariance and scanner rule ablations. Both ML4T skills recognized.

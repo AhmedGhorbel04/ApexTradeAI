@@ -20,3 +20,7 @@ Same fixed rules and development fingerprint. Added unannualized minute Sharpe a
 | ETH/USDT | 0 | -1.5122 | -2.3961 | -2.0643 | -30.51 |
 
 All six mean-return comparisons were nonpositive so the one-sided test conservatively returned 1 without drawing bootstrap paths. All Holm-adjusted values were 1. Reject activation. No retuning on these final 90 days. Do not compare exposures as equivalent. The uncapped passive price index is analytical only.
+
+## Study B initial feature diagnosis
+
+Dataset 141e065e7e4b281f98f62eb17132ed15d94242cc3f13282de6d58a7b70079b45. In first 180 days, 189 of 284 BTC alerts and 218 of 350 ETH alerts missed the 34 bps six-hour hurdle. False positives among all negatives 6.83% and 8.51%. Removing volume, direction or relative-strength gates increased those rates, sometimes reducing failure share among alerts. These overlapping training labels do not authorize any trade.

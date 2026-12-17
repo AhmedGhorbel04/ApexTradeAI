@@ -15,3 +15,5 @@ Resume check passed 31 tests in 1.078 s, no interrupted writer and 282.24 GB ava
 Study A acquisition plus full cached recheck 77.95 s, identical hashes, 495.7 KB. Initial study plus result verification 3.99 s. 35 tests in 1.128 s. 25 dependency checks and pip check passed.
 
 40 tests in 1.209 s. Two live paper cycles completed in 11.15 s, repaired 170 minutes per asset, cash only, 10,000 virtual USDT. Second invocation identified duplicate. No active order route.
+
+42 tests in 1.188 s. 8,532 classified observations and ablations in 2.0 s. Two archives 999.9 KB. Venv 379.1 MB and cache 94.2 MB after ML wheels.

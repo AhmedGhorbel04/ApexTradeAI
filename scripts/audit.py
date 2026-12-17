@@ -37,7 +37,11 @@ def main():
         pins = [p["metadata"]["name"] + "==" + p["metadata"]["version"] for p in plan]
         pins.append("uvloop==0.23.0")
     else:
-        pins = [line.split()[0] for line in LOCK.read_text().splitlines()]
+        locks = [LOCK, ROOT / "requirements-ml.txt"]
+        lines = [line for path in locks for line in path.read_text().splitlines()]
+        pins = [line.split()[0] for line in lines]
+        if len(set(pins)) != len(pins):
+            raise ValueError("Duplicate pins")
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
         output = "\n".join(pool.map(check, sorted(pins))) + "\n"
     if generate:
@@ -45,7 +49,7 @@ def main():
             if item["download_info"]["archive_info"]["hashes"]["sha256"] not in output:
                 raise ValueError("Unknown wheel")
         LOCK.write_text(output, newline="\n")
-    elif output != LOCK.read_text():
+    elif sorted(output.splitlines()) != sorted(lines):
         raise ValueError("Wheel set changed, review lock")
     print(len(pins), "releases checked")
 

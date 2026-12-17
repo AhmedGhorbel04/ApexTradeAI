@@ -11,3 +11,5 @@ The scanner reads public ticker/24hr once per refresh, using a single bulk reque
 Verify samples one native kline for each of 5m, 15m, 1h, 4h and 1d per pair at UTC midnight. Require exact open time and OHLC, volume within relative tolerance 1e-10 or absolute 1e-8. Only daily minute data and digests persist. The exchange serves both feeds, so this checks aggregation, not independent price provenance.
 
 Study A uses 36 public hourly kline pages of 480 bars under data/hourly, separate from minute partitions. Each completed page has daily checksums. No held-out observations are passed into development scoring. Use backfill to resume or recheck the fixed 360-day interval.
+
+archive-b collects the preceding 360 days in separate hourly pages. features uses aligned closed hourly returns, six and 24-hour trend, EMA gap, RSI fraction, volume, ATR, close-weighted VWAP proxy, relative strength and rolling correlation. Regime thresholds are heuristic. The historical screen cannot reconstruct the full live universe.

@@ -28,3 +28,5 @@ After replay, use verify to backfill the UTC day before the development end date
 Use backfill to download and verify the fixed protocol A hourly archive. Repeat to resume after interruption. The study command evaluates the registered folds once and checks the saved result on subsequent calls. Results remain local in reports/study-A.json.
 
 Paper operation uses paper for one fresh cycle, run for repeated cycles, stop for the process, halt for a persistent fill veto and resume to clear that veto. A halt leaves existing positions unchanged. Only issue resume after deliberate operator review. configs/paper.toml sets the initial virtual balance on the first cycle. Duplicate minutes never create a second transaction. The approved list is empty, so current operation holds cash.
+
+Use archive-b for protocol B, then features for training-window diagnostics in reports/features-B.json. Setup now includes seven additional pinned CPU model wheels. Relaunch setup in older environments.

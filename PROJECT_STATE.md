@@ -13,3 +13,5 @@ Phase 3 protocol A completed with 35 tests. Final holdout consumed. Cash only. P
 Phase 4 paper foundation verified. 40 tests. First fresh cycle logged all cash. Next develop causal features and regime measurements. No approved noncash strategy.
 
 Study B registered before collecting older hourly data. Validate causal feature diagnostics before model evaluation.
+
+Phase 5 passed prefix and screening diagnostics. Next train protocol B on expanding prefixes, keep days 300–359 untouched. 42 tests passed.

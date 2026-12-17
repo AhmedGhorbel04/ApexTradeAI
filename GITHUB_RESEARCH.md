@@ -57,3 +57,5 @@ Reviewed complete Markdown and directory trees of [two ML4T concepts](https://gi
 ## Operations
 
 Use [CCXT's rate limiter](https://github.com/ccxt/ccxt/wiki/Manual#rate-limit) and [public klines](https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints). [FreqAI](https://www.freqtrade.io/en/stable/freqai/) remains a benchmark candidate. Keep runtime dependency surface small. [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) depends on plan, runner and usage for private work. Unit and integration tests, import checks, lock audit, quality and secret checks can run locally. Keep hosted workflows off until zero spend and remaining minutes are verified, then consider read-only Linux CI with pinned actions, no secrets or artifacts and a short timeout.
+
+Adopted scikit-learn 1.10.0 for single-worker CPU baselines. Reviewed package metadata including NumPy, SciPy, Narwhals, threadpoolctl, cloudpickle and joblib, locked seven extra wheel releases. Both locks passed the 32-release PyPI check. No untrusted model deserialization. Project skills were discovered on resumption.
