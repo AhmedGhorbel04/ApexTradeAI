@@ -1,0 +1,25 @@
+# Evidence gates
+
+Advance only after reproducible tests, resource checks and a private checkpoint. Keep independent work experimental until the preceding dependencies pass.
+
+| Phase | Required evidence |
+|---|---|
+| 0 | Inventory, storage limits, authenticated private origin |
+| 1 | Audited skills, research decisions, pinned environment, dependency checks |
+| 2 | Incremental spot candles and quotes, no gaps or partial bars, restart, storage and outage tests |
+| 3 | Costed cash, hold, SMA and momentum replay, purged walk-forward validation, independent unseen test |
+| 4 | Veto on every simulated order, accounting conservation, duplicate protection, kill switch and recovery |
+| 5 | Regime and technical feature ablations, prefix invariance and scanner false positives |
+| 6 | Logistic and tree baselines with calibration, return and downside errors |
+| 7 | Regime-weighted ensembles and cash-aware constrained allocations beat simpler controls independently |
+| 8 | Reproducible challenger leaderboard, shadow tests, rollback and retirement |
+| 9 | Measured drift delay and false alarms, bounded resumable retraining |
+| 10 | Budgeted research including spread anomalies, corrected multiple tests, record failures |
+| 11 | Coverage, downside, block-bootstrap drawdown and ruin calibration by regime |
+| 12 | Point-in-time universe scaling, book, news and sentiment freshness with ablations |
+| 13 | Optional local or verified zero-cost council with injection and outage tests |
+| 14 | Isolated costed RL beats simple controls without risk bypass |
+| 15 | Crash, gaps, rate limit, loss, restart, corruption, storage and resource stress suite |
+| 16 | Loopback dashboard, storage, simulated P&L, status and safe controls |
+| 17 | Long paper soak with auditable downtime and veto records |
+| 18 | Independent replication, performance and security review |

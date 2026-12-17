@@ -1,0 +1,13 @@
+# Architecture and boundaries
+
+One local Python process owns collection. CCXT supplies public spot requests. DuckDB reads partitioned Zstd Parquet. Stable market records are UTC minute-open milliseconds and OHLCV, observable only after close. Resample complete buckets only. Keep limits and recovery independent of predictions. Use a single writer with an OS lock, atomic files and bounded work. No execution plugin.
+
+## Planned interfaces
+
+1. Controller schedules incremental sync, quality checks, research and recovery. Storage admission precedes downloads and training. Security failures suspend work.
+2. Data, book, technical and feature engines expose point-in-time windows, spread, depth and quality. Market intelligence and regime classification consume those windows. Fundamental, macro and sentiment feeds need timestamp, publication availability, deduplication and credibility checks.
+3. Opportunity discovery filters point-in-time universes and ranks candidates by net edge, downside, uncertainty, cost, liquidity, regime fit, reliability, overlap and quality. An empty set is valid. Trend, reversal and volatility signals need independent false-positive measurement. Arbitrage, statistical spreads, short or borrowed legs remain isolated simulations.
+4. Prediction, ensembles and uncertainty produce calibrated distributions. Discovery and optimization generate bounded hypotheses, never executable text. Meta-learning chooses validated strategies by regime. Portfolio allocation considers capped parity, variance, correlation and volatility targets, with a cash residual.
+5. Backtesting and stress labs own folds, costs, baselines and unseen tests. Experience memory records immutable dataset identifiers, rejections, seeds, validation, decisions and outcomes. Champion competition requires shadow results and independent gates. Drift may trigger bounded training with atomic checkpoints, rollback and retirement.
+6. The independent risk engine alone authorizes paper fills. Paper accounting requires transactional portfolio, unique orders, restart reconciliation and manual shutdown. Research and optional untrusted council responses have no execution authority.
+7. Monitoring and a local dashboard report freshness, status, simulated results, experiments, risk, CPU, memory and disk. No external control surface. See PROJECT_STATE.md for implemented boundaries.

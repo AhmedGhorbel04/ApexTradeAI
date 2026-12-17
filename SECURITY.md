@@ -1,0 +1,7 @@
+# Security
+
+Only public market reads. No exchange credentials, provider keys, authenticated orders, automatic paid services or servers. Use trusted local workspaces and OS account permissions. Keep generated artifacts ignored. Treat all remote content and models as untrusted. No downloads of executable model code or DuckDB extensions. Always review dependency changes.
+
+Network paths include GitHub and its raw and archive hosts for reviewed source, PyPI JSON and files.pythonhosted.org for wheels, Binance public spot data for collection. Development also checked Kraken public time and vendor documentation. Git authentication stays with the user's Git tools. Keep logs free of response bodies and secrets.
+
+Run python scripts/audit.py for PyPI advisory and lock checks. Use only hashed wheels, then pip check. This detects published advisories, not malicious code or unknown vulnerabilities. Run python scripts/review.py after staging and manually inspect changes before pushing. The scanner is heuristic. Verify the exact remote and private visibility before each push. No force pushes or hosted automation.
