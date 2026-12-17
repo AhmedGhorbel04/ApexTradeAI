@@ -9,3 +9,5 @@ Broad ticker scan and cached repeat completed together in 4.81 s including two i
 A warm-data sync in a new Python process took 2.77 s elapsed, 0.8125 s CPU inside main and 102.82 MiB peak working set via GetProcessMemoryInfo. No GPU job. Two replay commands took 1.95 s total including imports and cache hit. The same fingerprint was returned after a later sync. 27 offline tests in 0.677 s excluding imports. A synthetic 2,000-path, 30-day block bootstrap took 0.032 s. Times are observations on this host, not performance guarantees.
 
 Backfill and native parity check plus cached replay took 10.94 s. Both pairs added 1,026 minutes each including catch-up. Ten of ten sampled buckets matched on 2026-12-16 at 00:00 UTC. Latest suite passed 31 tests in 0.970 s. The v2 reports retained identical fills and marked returns in all 32 cases. Data and reports measured 123.8 KB and 51 KB respectively.
+
+Resume check passed 31 tests in 1.078 s, no interrupted writer and 282.24 GB available.

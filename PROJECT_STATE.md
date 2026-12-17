@@ -5,3 +5,5 @@ Phase 3 development replay, Windows. Phases 0–1 and the initial two-pair data 
 Windows setup, 25 release checks, pip check, skill hashes, 31 offline tests, live sync, duplicate reruns, foreground stop and restart, broad scan and cached repeat passed. Ten native aggregate samples matched. Two-pair development replay produced 32 scenarios with unchanged dataset, fills and marked returns after backfill and report upgrade. No reliable inference from this short sample. No approved model, ongoing training, paper portfolio, live order path, dashboard, external AI or background collector. Linux and sustained operation unverified. See KNOWN_ISSUES.md.
 
 Resume with git status, log, private remote verification, scripts/apex.cmd test and status. Next follow TASKS.md. Preserve data/development.json and avoid using later observations for tuning. Current reports, data and caches stay local on D:.
+
+Resumed at 5aa1f03. Both project skills discovered and read. Frozen hourly evaluation protocol A before data access. Next implement bounded acquisition and isolated evaluation.

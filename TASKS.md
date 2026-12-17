@@ -10,3 +10,4 @@
 - [ ] Validate a passive total-return benchmark after costs and evaluate independent chronological folds with multiple-testing correction. Require sufficient history before inference.
 - [ ] Validate multi-asset risk, correlated exposure, persistent paper ledger, exact-once recovery and kill switch before any autonomous paper proposals.
 - [ ] Follow ROADMAP.md for regimes, prediction, shadow competition, allocation, retraining, wider opportunity discovery, monitoring and soak tests. Verify Linux startup and skill discovery.
+- [x] Register hourly study A before downloading candidate data.
