@@ -25,3 +25,5 @@ Phase 8 ledger operational with cash research champion. No challenger qualified.
 Phase 9 rehearsal completed, no deployed challenger. Next implement bounded search on development-only data.
 
 Phase 10 fixed research budget exhausted. No surviving hypotheses. Next interval calibration, anomaly and downside analysis.
+
+Phase 11 diagnostics completed. ETH misses nominal coverage. Treat forecasts as unqualified. Next implement point-in-time public context only.

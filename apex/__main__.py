@@ -14,7 +14,7 @@ def main():
     args = argparse.ArgumentParser(description="ApexTrade public data collector")
     args.add_argument("command", choices=("sync", "run", "stop", "status", "scan", "replay", "verify",
                                           "backfill", "study", "paper", "halt", "resume", "archive-b", "features",
-                                          "models", "ensemble", "registry", "learning", "discover"),
+                                          "models", "ensemble", "registry", "learning", "discover", "intervals"),
                       nargs="?", default="sync")
     command = args.parse_args().command
     storage = Storage()
@@ -58,7 +58,10 @@ def main():
             from .verify import verify
             history = History(storage)
             try:
-                if command == "discover":
+                if command == "intervals":
+                    from .uncertainty import assess
+                    print(json.dumps(assess(history)))
+                elif command == "discover":
                     from .discovery import discover
                     print(json.dumps(discover(history, lambda: done.is_set() or stop.exists())))
                 elif command == "learning":

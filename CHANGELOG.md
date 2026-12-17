@@ -18,3 +18,4 @@
 - Persisted model competition, evidence and isolated rollback history.
 - Added scheduled drift review and bounded local model checkpoints.
 - Added checkpointed, budgeted declarative discovery over 24 hypotheses.
+- Measured six-hour interval coverage and block sensitivity without activating signals.
