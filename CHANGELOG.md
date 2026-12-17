@@ -13,3 +13,4 @@
 - Added independent multi-asset guard and atomic SQLite paper ledger.
 - Registered model evaluation B with separate archive entry point.
 - Implemented causal regime features and ablations, pinned CPU model dependencies.
+- Benchmarked purged walk-forward probability, return, downside and volatility models.

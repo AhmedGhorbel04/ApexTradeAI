@@ -15,3 +15,5 @@ Phase 4 paper foundation verified. 40 tests. First fresh cycle logged all cash. 
 Study B registered before collecting older hourly data. Validate causal feature diagnostics before model evaluation.
 
 Phase 5 passed prefix and screening diagnostics. Next train protocol B on expanding prefixes, keep days 300–359 untouched. 42 tests passed.
+
+Phase 6 baseline comparison completed. Only BTC fold 2 improved Brier. Next Phase 7 frozen blends, risk-capped replay and final B assessment. No promotion.

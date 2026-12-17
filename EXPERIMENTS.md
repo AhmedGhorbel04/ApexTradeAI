@@ -24,3 +24,14 @@ All six mean-return comparisons were nonpositive so the one-sided test conservat
 ## Study B initial feature diagnosis
 
 Dataset 141e065e7e4b281f98f62eb17132ed15d94242cc3f13282de6d58a7b70079b45. In first 180 days, 189 of 284 BTC alerts and 218 of 350 ETH alerts missed the 34 bps six-hour hurdle. False positives among all negatives 6.83% and 8.51%. Removing volume, direction or relative-strength gates increased those rates, sometimes reducing failure share among alerts. These overlapping training labels do not authorize any trade.
+
+## B1 probability validation
+
+| Asset and training days | Prevalence Brier | Logistic | Forest |
+|---|---:|---:|---:|
+| BTC 180 | .249614 | .249628 | .254247 |
+| ETH 180 | .250211 | .258291 | .262201 |
+| BTC 240 | .249936 | .249223 | .248526 |
+| ETH 240 | .249845 | .253751 | .250352 |
+
+Lower is better. Only one fold beats prevalence. No strategy authorization.

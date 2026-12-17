@@ -1,3 +1,7 @@
 # Model registry
 
 No trained, deployed or approved model. Future entries need code, dataset fingerprint, time splits, seed, parameters, calibration, costs, uncertainty, validation results, approval and rollback history.
+
+## B1 · research only
+
+scikit-learn 1.10.0, seed 42. Standardized logistic plus ridge, and 24-tree classification and regression forests (depth five, 40 minimum leaf), one worker. Targets are six-hour direction, cumulative return, negative part of return and root sum of squared hourly changes. Purge last six training rows and embargo 24 hours before scoring. Feature importance and ten-bin calibration in local fold reports. Fits take seconds and resume by completed fold, no binary models loaded. No deployment.
