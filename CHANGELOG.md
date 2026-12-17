@@ -35,3 +35,4 @@
 - Registered a disjoint costed two-asset allocation comparison before download.
 - Compared four costed portfolio rules and verified their sealed records.
 - Protected paper state and decision history against undetected accidental edits and verified the zero-fill policy.
+- Showed per-regime research rankings, allocation results and independent reliability status on the local desk.

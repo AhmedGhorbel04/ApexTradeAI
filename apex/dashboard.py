@@ -12,6 +12,7 @@ from contextlib import closing
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
+from .diagnostics import evidence
 from .market import MINUTE, PAIRS
 from .storage import Storage, configure
 
@@ -78,7 +79,10 @@ def snapshot(storage, prior=None):
     running = marker.get("command") == "run" and age is not None and 0 <= age < 150
     scanner = load(storage.data / "scanner.json")
     scores = load(storage.root / "reports/discovery-v1/summary.json").get("summary",{})
+    eligible = (running and status.get("soak",{}).get("passed") is True
+                and not any((storage.data/name).exists() for name in ("HALT","STOP","STOP-OBSERVER")))
     return dict(running=running,age=age,marker=bool(marker),now=now,halted=(storage.data/"HALT").exists(),
+                evidence=evidence(storage,now,load,eligible),
                 status=status,state=state,chart=chart,trades=trades,sharpe=sharpe,logs=recent,
                 archive=load(storage.data/"study-A.json"),models=load(storage.data/"study-B.json"),
                 watch=scanner.get("watchlist",[])[:8],watch_time=scanner.get("observed_ms"),

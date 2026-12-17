@@ -34,7 +34,13 @@ nav{justify-content:flex-start;gap:8px}.alert{color:#ffc184}#msg:empty{display:n
 <section><h2>Research watchlist</h2><p id="observed"></p><div id="watch"></div></section></div>
 <div class="grid"><section><h2>Research &amp; validation</h2><div id="research"></div></section>
 <section><h2>System health</h2><div id="system"></div></section></div>
-<section><h2>Live reliability check</h2><p id="soak"></p></section>
+ <section><div class="row"><h2>Live reliability check</h2><small id="checked"></small></div>
+ <p id="soak"></p><p id="audit"></p><p class="alert" id="issues" role="status"></p></section>
+ <details><summary>Model leaderboard &amp; regime scores</summary>
+ <section><h2>Research registry</h2><p>Worst fold across both markets. Excess is measured against the strongest control. Positive Brier gain means lower forecast error.</p>
+ <div id="board"></div></section>
+ <section><h2>Held-out direction forecasts</h2><p>Lower Brier scores rank first within each study and market. Small samples can change the order. These rankings grant no trading approval.</p><div id="zones"></div></section></details>
+ <details><summary>Portfolio allocation experiments</summary><section><p>Mean marked basis points per simulated day. Open exits include both cost scenarios.</p><div id="allocation"></div></section></details>
 <details><summary>Collector logs</summary><pre id="logs"></pre></details>
 <p>All account values and fills are hypothetical. Market observations can be delayed. Research ranks cannot place orders.</p>
 </main>
@@ -72,7 +78,14 @@ function render(d){
  text('observed',when(d.watch_time)+' · descriptive only');table('watch',['Symbol','Score','Relative move'],d.watch.map(v=>[v.symbol,number(v.score,3),pct(v.relative)]));
  table('research',['Study','Status'],[['Baseline scenarios',d.archive.scenarios],['Model comparisons',d.models.tests],['Qualified challengers',d.models.shadow_candidates?.length],['Discovery trials',d.search.trials],['Prediction / confidence','No approved model'],['Fresh training days',a.learning?.full_days!=null?a.learning.full_days+' of 30':a.learning?.active]]);
  table('system',['Resource','Latest'],[['Host CPU',pct(r.cpu)],['Host memory',pct(r.ram)],['Managed files',number(r.used/1048576)+' MiB'],['Drive free',number(r.free/1073741824)+' GiB'],['Public market API',a.error||(a.complete?'Last request OK':'Unknown')],['Paper alerts',a.paper_error||'None'],['Feed errors',Object.keys(a.context?.errors||{}).join(', ')||a.context_error||'None']]);
- text('soak',a.soak? a.soak.observed_minutes+' / '+a.soak.expected+' minutes · '+pct(a.soak.coverage)+' unique successful cycles · '+a.soak.halts+' halted · '+(a.soak.passed?'Passed':'Pending'):'Awaiting a monitored run');
+ let e=d.evidence,b=e.board||{};
+ text('soak',a.soak? a.soak.observed_minutes+' / '+a.soak.expected+' minutes · '+pct(a.soak.coverage)+' unique successful cycles · '+a.soak.halts+' halted · '+(e.verified?'Verified':'Pending'):'Awaiting a monitored run');
+ text('checked','Observer · '+e.observer+' · '+when(e.observed*1000));
+ text('audit',number(e.cycles,0)+' records checked · Backup '+(e.backup?'verified':'unconfirmed')+' · Forward screen '+(e.study_c||'unavailable'));
+ text('issues',e.errors.concat(Object.keys(a).filter(k=>k.endsWith('_error'))).join(' · '));
+ table('board',['Version','Status','Stress net','Excess','Brier gain'],(b.models||[]).map(m=>[m.name,m.status,pct(m.stress),pct(m.excess),number(m.gain,5)]));
+ table('zones',['Study','Pair','Regime','Ranked forecast errors'],(b.groups||[]).map(g=>[g.study,g.pair,g.regime,g.scores.map(([v,n])=>n+' '+number(v,5)).join('  ·  ')]));
+ table('allocation',['Policy','Normal','Double cost','Open exits','Follow up'],Object.entries(e.allocation||{}).map(([name,v])=>[name.replaceAll('_',' '),number(v.mean*10000,3),number(v.stress*10000,3),v.unresolved,v.follow_up?'Yes':'No']));
  text('logs',d.logs.join('\n'));
 }
 let timer;async function refresh(){clearTimeout(timer);try{let r=await fetch('/api');if(!r.ok)throw Error();render(await r.json())}catch{text('status','Monitor unavailable · values may be stale')}timer=setTimeout(refresh,Number($('refresh').value)*1000)}

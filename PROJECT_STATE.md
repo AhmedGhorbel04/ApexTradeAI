@@ -29,3 +29,5 @@ Study D registered. Next collect its disjoint older pages without disturbing liv
 Study D finished. 87 tests passed on Windows and Ubuntu WSL. No allocation qualified. Do not reuse A, B or D holdouts. Next monitor the verified window and prospective C. Cash remains the sole approved policy.
 
 Windows and Ubuntu WSL passed 91 tests. New paper rows use atomic SHA-256 receipts with a separate latest marker. Historical rows retain their original format. Next reload the observer and writer, then verify the migration without resetting the reliability window.
+
+The paper loop and observer were restarted on 3fa8e50, preserving the original ledger. One restart minute was incomplete. The first verification after restart counted 80 ledger rows, 76 healthy minutes out of 77, no missing minutes and no halt. 94 tests passed on Windows and Ubuntu WSL. The dashboard now checks observer freshness before displaying verified uptime. Continue monitoring and assess regime-conditioned tail risk on development data.

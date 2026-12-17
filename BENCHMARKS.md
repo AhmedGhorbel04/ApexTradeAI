@@ -59,3 +59,5 @@ Confirmed D ends exactly at B start with no temporal overlap. No D observations 
 Study D collected 17,280 hourly records in 16.03 s. Development and final evaluation took 3.312 s wall, 2.75 s CPU, 110.62 MiB peak working set on Windows. Windows 87 tests in 2.608 s, Ubuntu WSL 87 in 16.992 s. Independent report checker counted A 6, B 8 and D 4.
 
 91 tests in 3.955 s on Windows and 44.912 s on Ubuntu WSL while running concurrently. Read-only paper audit median 2.283 ms for 78 existing records across 21 Windows runs. An initial test failed because the verifier conflated a rejected proposal with a fill. Corrected and retested.
+
+Windows passed 94 tests in 3.282 s and Ubuntu WSL in 18.183 s. Dashboard snapshot median 92.82 ms over 21 Windows reads, 9,974 bytes at the time. Headless Edge rendered the four rejected candidates, regime scores and independent backup status.
