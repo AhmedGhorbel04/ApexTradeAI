@@ -23,3 +23,5 @@ Study A acquisition plus full cached recheck 77.95 s, identical hashes, 495.7 KB
 48 tests passed in 1.452 s. Study B ran in 13.155 s with 12.36 CPU s and 204.04 MiB peak. Seal check returned identical metadata in 2.49 s.
 
 50 tests in 1.445 s. Two imports plus tests in 5.73 s. Four stable rejections and one cash champion.
+
+52 tests in 1.442 s. Rehearsal and tests took 8.32 s. Cached rerun 0.97 s. Seed 42 stationary fixture yielded zero alarms over 905 overlapping windows. Artificial sustained shift detected after 8 hourly errors.

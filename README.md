@@ -33,3 +33,4 @@ Use archive-b for protocol B, then features for training-window diagnostics in r
 Use models after archive-b for the four training and validation reports. Results checkpoint by pair and boundary. Never load serialized third-party estimators.
 Use ensemble once for protocol B evaluation. Later calls check the cached report digest. No deployment is triggered.
 The registry command imports verified B results into the local research ledger. Reimports are idempotent.
+Use learning for a historical drift rehearsal. Run checks one UTC day at a time after 30 fresh complete days. Generated candidates are offline only.

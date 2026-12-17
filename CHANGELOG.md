@@ -16,3 +16,4 @@
 - Benchmarked purged walk-forward probability, return, downside and volatility models.
 - Evaluated fixed and regime-weighted blends with delayed, costed replay.
 - Persisted model competition, evidence and isolated rollback history.
+- Added scheduled drift review and bounded local model checkpoints.

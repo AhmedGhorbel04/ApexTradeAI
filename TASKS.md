@@ -18,3 +18,4 @@
 - [x] Phase 6 fit training-only pipelines, test label purging and future insensitivity, compare probability and magnitude errors.
 - [x] Evaluate Phase 7 blends. No evidence of superior return. Keep allocation research offline.
 - [x] Import B1 challengers, test synthetic shadow, retirement and rollback. Real shadow deployment pending eligibility.
+- [x] Phase 9 schedule, drift, cooldown and replay recovery. Live 30-day observation window pending.

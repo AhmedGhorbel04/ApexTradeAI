@@ -14,7 +14,7 @@ def main():
     args = argparse.ArgumentParser(description="ApexTrade public data collector")
     args.add_argument("command", choices=("sync", "run", "stop", "status", "scan", "replay", "verify",
                                           "backfill", "study", "paper", "halt", "resume", "archive-b", "features",
-                                          "models", "ensemble", "registry"),
+                                          "models", "ensemble", "registry", "learning"),
                       nargs="?", default="sync")
     command = args.parse_args().command
     storage = Storage()
@@ -53,12 +53,15 @@ def main():
             from .registry import import_b
             print(json.dumps(import_b(storage)))
             return 0
-        if command in ("replay", "verify", "backfill", "study", "archive-b", "features", "models", "ensemble"):
+        if command in ("replay", "verify", "backfill", "study", "archive-b", "features", "models", "ensemble", "learning"):
             from .replay import experiment
             from .verify import verify
             history = History(storage)
             try:
-                if command == "ensemble":
+                if command == "learning":
+                    from .learning import rehearsal
+                    print(json.dumps(rehearsal(history)))
+                elif command == "ensemble":
                     from .ensemble import evaluate
                     print(json.dumps(evaluate(history)))
                 elif command == "models":
@@ -121,6 +124,12 @@ def main():
                     except Exception as exc:
                         result["scanner_error"] = type(exc).__name__
                         log.warning("Scanner suspended %s", result["scanner_error"])
+                    try:
+                        from .learning import scheduled
+                        result["learning"] = scheduled(history, result["cutoff_ms"])
+                    except Exception as exc:
+                        result["learning_error"] = type(exc).__name__
+                        log.warning("Learning suspended %s", result["learning_error"])
                 result["storage"] = storage.measure()
                 payload = json.dumps(result, allow_nan=False)
                 publish(snapshot, payload.encode())

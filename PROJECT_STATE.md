@@ -21,3 +21,5 @@ Phase 6 baseline comparison completed. Only BTC fold 2 improved Brier. Next Phas
 Phase 7 evaluation completed, performance gate failed, cash retained. Both historical study holdouts consumed. Next build isolated challenger history and fail-safe rollback with fixture qualification only.
 
 Phase 8 ledger operational with cash research champion. No challenger qualified. Synthetic shadow and rollback tests only. Next integrate bounded drift/retraining research in isolation.
+
+Phase 9 rehearsal completed, no deployed challenger. Next implement bounded search on development-only data.
