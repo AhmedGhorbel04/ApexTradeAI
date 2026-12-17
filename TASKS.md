@@ -1,31 +1,22 @@
 # Persistent tasks
 
-## Verified
+## Open in dependency order
 
-- [x] Inventory, private Git, local skills, dependency locks and D: environment. Windows and WSL test runs.
-- [x] Incremental spot data, UTC aggregation, daily hashes, gap recovery and broad cached scanner.
-- [x] Study A fixed baselines, independent final folds and cost stress. Rejected all noncash rules.
-- [x] Multi-asset paper accounting, simulated risk limits, duplicate, outage, halt and crash tests.
-- [x] Study B causal features, diagnostics, logistic and forest comparisons, ensemble and allocation research. Performance gate failed. Preserve cash.
-- [x] Challenger history, synthetic shadow and rollback tests, controlled training rehearsal, 24-trial discovery and uncertainty diagnosis.
-- [x] Initial public macro and book context, disabled local advisory adapter, isolated bandit trial and local dashboard.
-- [x] Accelerated cash rehearsal and preliminary performance measurements.
+1. Check the run and observer timestamps and compare uptime with the committed paper ledger. Keep the original 20:28 UTC start, record outages, and verify the new UTC schedule. Require a 1,440-minute window, at least 95% distinct successes, no halt, no unverified successes and a clean observer receipt.
+2. Preserve point-in-time universe and context data. Inspect coverage without inspecting protocol C comparative outcomes. Keep the fixed scanner filters. Check the sealed result after 2027-01-15 00:00 UTC.
+3. After the uptime gate rerun both suites, cross-check reports and resource trends, and arrange independent replication before any performance claim. Preserve cash regardless of uptime.
+4. Verify the daily training job after 30 full UTC days from 2026-12-18, then measure new independent outcomes. Do not feed rejected strategies into paper trading. Require separate shadow evidence and risk review before any change.
+5. Continue research on microstructure, multi-timeframe signals, event data, calibration and costed allocation. Register a new interval and budget before any confirmatory test. Never recycle A, B or D final results. Keep optional AI and RL isolated.
 
-## Open, in dependency order
+## Completed checkpoints
 
-1. Monitor the Phase 17 wall-clock test via status. Record outage minutes and duplicate or missed cutoffs. Verify the running release and preserve health.sqlite. Do not claim an operational pass from a replay.
-2. After the observation gate, rerun both native test suites and scripts/verify_results.py and inspect resource trends. Record final audit status. Seek independent replication before claims. No bypass of failed performance gates.
-3. Check live training after 30 full UTC days. Require independent later data and a real shadow period before any noncash eligibility. Neither A nor B final data may be recycled. New hypotheses require a preregistered budget and a new sealed interval.
-4. Further research needs point-in-time broad universes, stronger microstructure and sentiment evidence, richer portfolio comparisons and ablations. Keep optional models offline unless verified free and safe. See KNOWN_ISSUES.md for scope.
-- [x] Archive forward screened snapshots and measure spread diagnostics. No pre-observation universe reconstructed.
-- [x] Added independent read-only reconciliation of actual heartbeats and ledger records.
-- [x] Add daily local ledger, health and research snapshot verification without touching live records.
-- [x] Freeze study C before first evaluation boundary. Preserve screened archive and protect held-out comparisons.
-- [x] Implement C with tests for future rows, early access, missing endpoints and idempotent sealing.
-- [x] Automate checkpoint health, ledger integrity and prospective C scheduling. Real 24-hour and 30-day gates remain open.
-- [x] Register study D with a finite allocation family, delayed execution, rejection gates and a new historical interval.
-- [x] Evaluate and reconcile study D. Preserve unresolved exits and reject unqualified policies.
-- [x] Detect ledger and loss-state corruption, accept rejected proposals and check recovery if marker publication fails.
-- [x] Reconcile the first fingerprinted paper cycle and display held-out research scores and observer freshness.
-- [x] Measure historical drawdown and loss probabilities with first-block volatility conditioning on development data. More independent monthly outcomes still needed.
-- [x] Preserve book and macro snapshots, distinguish failed feeds from empty windows, reject conflicting or backdated records.
+- [x] Phase 0–2 inventory, private Git, skill audit, local dependencies, storage limits, public spot data, gap recovery, UTC aggregates and scanner.
+- [x] Baselines with cost stress, independent risk, accounting, halt and crash tests. Study A rejected all noncash rules.
+- [x] Study B feature diagnostics, logistic and forest models, regime blends and uncertainty. Rejected all four models.
+- [x] Research registry, shadow and rollback fixtures, drift and training rehearsal, 24 discovery trials, relative value and triangular discrepancy checks.
+- [x] Initial macro and order book context, optional disabled local advisor, bandit trial, dashboard, stress tests and accelerated cash rehearsal.
+- [x] Store prospective scanner history, register C, implement censored comparisons and scheduled sealing.
+- [x] Verify daily backups, operational checks, zero fills, restart integrity and transaction fingerprints.
+- [x] Register, implement and verify D. Preserve unresolved exits and reject unqualified allocations.
+- [x] Dashboard observer status and regime scores. Measure conditional asset risk. Archive context with point-in-time checks.
+- [x] Replace cumulative sleep drift with UTC-aligned polling and preserve original failed and missing minutes.

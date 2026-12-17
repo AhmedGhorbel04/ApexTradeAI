@@ -65,3 +65,5 @@ Windows passed 94 tests in 3.282 s and Ubuntu WSL in 18.183 s. Dashboard snapsho
 tail-risk took 2.500 s wall, 1.922 s CPU and 103.43 MiB peak working set on Windows. 98 tests passed in 3.362 s on Windows and 17.525 s on Ubuntu WSL.
 
 Windows 100 tests in 3.592 s, Ubuntu WSL in 18.217 s. First context partition 2,037 bytes. First archive 132.34 ms, median repeat check 118.94 ms over ten repeats. Both book summaries present at completion, unavailable one millisecond earlier.
+
+Windows 103 tests passed in 2.926 s and Ubuntu WSL in 18.206 s. A deterministic simulation of 1,440 wakeups with 650 ms lateness left 16 uncovered minutes under the previous relative cadence and zero with the UTC schedule. Real wall-clock verification remains pending.

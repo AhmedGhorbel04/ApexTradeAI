@@ -38,3 +38,4 @@
 - Showed per-regime research rankings, allocation results and independent reliability status on the local desk.
 - Measured conditional loss, drawdown and ruin estimates on expanding development windows.
 - Archived validated book metrics and event summaries in daily Zstd Parquet with causal lookups.
+- Aligned repeated collection to UTC and consolidated restart instructions.

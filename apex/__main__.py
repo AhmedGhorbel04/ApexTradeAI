@@ -9,6 +9,26 @@ from threading import Event
 from .storage import Storage, configure, publish
 
 
+def cadence(started, finished):
+    """Aim for :15 UTC after the next close. Never replay missed requests in a burst."""
+    if finished<started:
+        return 60
+    earliest = (int(started//60)+1)*60+15
+    latest = int(finished//60)*60+15
+    target = max(earliest, latest)
+    if target-finished<3:
+        target += 60
+    return target-finished
+
+
+def wait_cycle(stop,done,delay,clock=time.monotonic):
+    deadline = clock()+delay
+    while not stop.exists():
+        remaining = deadline-clock()
+        if remaining<=0 or done.wait(min(1,remaining)):
+            break
+
+
 def main():
     configure()
     args = argparse.ArgumentParser(description="ApexTrade public data collector")
@@ -161,7 +181,6 @@ def main():
         history = History(storage)
         try:
             while not done.is_set() and not stop.exists():
-                deadline = time.monotonic() + 60
                 result = {"started": time.time(), "pairs": {}, "complete": False}
                 try:
                     storage.maintain()
@@ -239,8 +258,7 @@ def main():
                 log.info("Complete=%s", result["complete"])
                 if command in ("sync", "paper"):
                     return 0 if result["complete"] and (command == "sync" or "paper" in result) else 1
-                while time.monotonic() < deadline and not stop.exists() and not done.wait(1):
-                    pass
+                wait_cycle(stop,done,cadence(result["started"],time.time()))
         finally:
             history.db.close()
     return 0
