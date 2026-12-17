@@ -102,6 +102,8 @@ def refresh(storage, source):
         rows = source.tickers()
         result = scan(rows, time.time_ns() // 1_000_000, cfg, old.get("universe"))
         result["filters"] = vars(cfg)
+        from .universe import archive
+        archive(storage, result)
         publish(path, json.dumps(result, allow_nan=False).encode())
     return {k: result[k] for k in ("observed_ms", "received", "eligible", "research_only")} | {
         "cached": cached, "watchlist_count": len(result["watchlist"])}

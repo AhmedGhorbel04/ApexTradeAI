@@ -13,3 +13,5 @@ Read AGENTS.md and TASKS.md, inspect local status, recent commits, origin visibi
 - Studies A and B each used 17,280 sealed hourly records. Both final windows consumed. All 14 final noncash tests failed. No retuning against either period. Data hashes, decisions and limitations in EXPERIMENTS.md. Never infer profitability from these results.
 - SQLite paper ledger, independent veto, recovery tests, descriptive scanner, market context, model diagnostics, bounded research, drift rehearsal, fallback to cash and a loopback dashboard implemented. Deployment and research are separate. Research replay is single-asset. No actual live model shadow qualification or long-duration reliability signoff.
 - Preliminary cross-check verifies seals, rejection rationale and cash reconciliation. This is a second implementation by the same developer, not an outside audit. Review TASKS.md before extending functionality.
+
+Both platforms passed 73 tests. AODE research includes a scoring function and costed triangular discrepancy screen. Neither has any approved live inputs. Seeded the screened archive from the last observed snapshot.

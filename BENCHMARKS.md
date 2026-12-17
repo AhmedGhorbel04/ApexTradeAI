@@ -43,3 +43,5 @@ Study A acquisition plus full cached recheck 77.95 s, identical hashes, 495.7 KB
 68 offline tests passed in 2.591 s. Suite plus 720 simulated hours completed in 13.87 s. All 30 duplicates rejected. No changes to the live ledger from rehearsal.
 
 Windows CPython 3.13 passed 69 tests in 2.847 s and WSL Ubuntu CPython 3.14 in 11.642 s excluding imports. Both environments passed the 32-release integrity review. Windows .venv 379.1 MB, .venv-linux 382.4 MB, .cache 210.4 MB. For a synthetic 60-day, 86,400-row partition scan, python -m scripts.benchmark_sync measured five-repeat median 310.1 ms before and 12.2 ms after in-process checksums. First passes took 309 and 358 ms respectively. Data in this benchmark compresses unusually well. A full hash still costs file I/O. Optimize only for repeat sync. The active process needs a restart to load changed code.
+
+73 tests passed in 2.870 s on Windows and 12.220 s on Ubuntu WSL. Relative analysis 1.16 s. Latest retained screen initially included 88 eligible assets.

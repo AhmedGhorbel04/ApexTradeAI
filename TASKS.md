@@ -17,3 +17,4 @@
 2. After the observation gate, rerun both native test suites and scripts/verify_results.py and inspect resource trends. Record final audit status. Seek independent replication before claims. No bypass of failed performance gates.
 3. Check live training after 30 full UTC days. Require independent later data and a real shadow period before any noncash eligibility. Neither A nor B final data may be recycled. New hypotheses require a preregistered budget and a new sealed interval.
 4. Further research needs point-in-time broad universes, stronger microstructure and sentiment evidence, richer portfolio comparisons and ablations. Keep optional models offline unless verified free and safe. See KNOWN_ISSUES.md for scope.
+- [x] Archive forward screened snapshots and measure spread diagnostics. No pre-observation universe reconstructed.

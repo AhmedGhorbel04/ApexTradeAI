@@ -15,7 +15,7 @@ def main():
     args.add_argument("command", choices=("sync", "run", "stop", "status", "scan", "replay", "verify",
                                           "backfill", "study", "paper", "halt", "resume", "archive-b", "features",
                                           "models", "ensemble", "registry", "learning", "discover", "intervals",
-                                          "context", "council", "episodes", "dashboard", "rehearse"),
+                                          "context", "council", "episodes", "dashboard", "rehearse", "relative"),
                       nargs="?", default="sync")
     command = args.parse_args().command
     if command == "dashboard":
@@ -71,7 +71,10 @@ def main():
             from .verify import verify
             history = History(storage)
             try:
-                if command == "rehearse":
+                if command == "relative":
+                    from .relative import diagnose
+                    print(json.dumps(diagnose(history)))
+                elif command == "rehearse":
                     from .soak import rehearsal as run_soak
                     print(json.dumps(run_soak(history)))
                 elif command == "episodes":
