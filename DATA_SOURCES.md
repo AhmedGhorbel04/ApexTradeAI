@@ -20,3 +20,5 @@ data/universe/day-*.parquet preserves timestamped filtered USDT snapshots from s
 Study D uses the separate UTC interval [2023-12-12, 2024-12-06) for 17,280 hourly BTC and ETH records. Input digest `093c77459eabab35cabe2b2e42c9b0c6461213057556979592a1612bcbe6638e`. This interval is consumed.
 
 The five-minute observer copies recent completed snapshots from data/context.json into data/context-history/day-*.parquet. These contain ten-level depth summaries and sanitized event metadata. Data before the first retained snapshot cannot be reconstructed. Queries use collector completion time and a 15-minute book lifetime. Event tone is averaged over 24 hours by publication time only for items already observed. Missing feeds return null. Missing snapshots during outages remain missing.
+
+The observer samples closed BTC and ETH windows at approximately five-minute intervals. data/trend-history contains daily compressed Parquet. Observation time follows feature construction. reports/operations/latest.json includes the last projection and diagnostics from the current and two prior UTC days. No observations are retroactively filled.

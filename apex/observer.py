@@ -27,6 +27,12 @@ def inspect(storage, clock=time.time):
     except Exception as exc:
         evidence["errors"]["context"] = type(exc).__name__
     try:
+        from .trends import monitor
+        evidence["trends"] = monitor(storage,clock)
+    except Exception as exc:
+        # Optional research must not change operational eligibility.
+        evidence["trend_error"] = type(exc).__name__
+    try:
         evidence["checks"] = verify_results(storage.root)
     except (OSError, sqlite3.Error, ValueError, TypeError, KeyError) as exc:
         evidence["errors"]["audit"] = type(exc).__name__

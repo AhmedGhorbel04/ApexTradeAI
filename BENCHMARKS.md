@@ -67,3 +67,5 @@ tail-risk took 2.500 s wall, 1.922 s CPU and 103.43 MiB peak working set on Wind
 Windows 100 tests in 3.592 s, Ubuntu WSL in 18.217 s. First context partition 2,037 bytes. First archive 132.34 ms, median repeat check 118.94 ms over ten repeats. Both book summaries present at completion, unavailable one millisecond earlier.
 
 Windows 103 tests passed in 2.926 s and Ubuntu WSL in 18.206 s. A deterministic simulation of 1,440 wakeups with 650 ms lateness left 16 uncovered minutes under the previous relative cadence and zero with the UTC schedule. Real wall-clock verification remains pending.
+
+Windows 107 tests in 3.256 s, Ubuntu WSL in 19.314 s. Median 41.27 ms over 11 projection calls on local BTC and ETH partitions. First rising fixture was too smooth and triggered the uncertainty veto. Added explicit coverage for this case and confirmed a higher-variation trend.

@@ -19,3 +19,5 @@ Phase 17 live observation is open. The first record was at 20:28 UTC. Only the c
 - Audit scripts check sealed reports and reconcile the full cash ledger. They are a second implementation by the same developer. Independent replication and the long-run operational gate remain open. Check KNOWN_ISSUES.md, BENCHMARKS.md and CHANGELOG.md for limitations and measurements.
 
 Windows and Ubuntu WSL passed 103 tests. Writer restarted with UTC scheduling. At 86 elapsed minutes the verifier counted 84 distinct healthy observations and no halt. Next check actual timestamps and continue causal market research while the 24-hour gate runs.
+
+107 tests passed on Windows and Ubuntu WSL. First trend snapshot stored at 1797544613741 ms UTC with two abstentions. Observer reconciled 92 paper cycles. Next inspect settled scores after at least one full hour, coverage and data gaps. Keep real-time acceptance separate.

@@ -12,7 +12,7 @@ def archive(storage, result):
 
 
 def partition(storage,name):
-    if name not in ("universe","context-history"):
+    if name not in ("universe","context-history","trend-history"):
         raise ValueError("Unsupported partition")
     path = storage.data/name
     if path.resolve()!=path:

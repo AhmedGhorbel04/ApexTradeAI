@@ -20,3 +20,4 @@
 - [x] Register, implement and verify D. Preserve unresolved exits and reject unqualified allocations.
 - [x] Dashboard observer status and regime scores. Measure conditional asset risk. Archive context with point-in-time checks.
 - [x] Replace cumulative sleep drift with UTC-aligned polling and preserve original failed and missing minutes.
+- [x] Save three closed trend frames for each pair and compare single-frame alerts against consensus on subsequent hourly moves.
