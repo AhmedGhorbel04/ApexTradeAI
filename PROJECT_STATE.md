@@ -9,3 +9,5 @@ Resume with git status, log, private remote verification, scripts/apex.cmd test 
 Resumed at 5aa1f03. Both project skills discovered and read. Frozen hourly evaluation protocol A before data access. Next implement bounded acquisition and isolated evaluation.
 
 Phase 3 protocol A completed with 35 tests. Final holdout consumed. Cash only. Phase 4 next, persist portfolio, risk vetoes, recovery and manual halt.
+
+Phase 4 paper foundation verified. 40 tests. First fresh cycle logged all cash. Next develop causal features and regime measurements. No approved noncash strategy.

@@ -13,3 +13,5 @@ Backfill and native parity check plus cached replay took 10.94 s. Both pairs add
 Resume check passed 31 tests in 1.078 s, no interrupted writer and 282.24 GB available.
 
 Study A acquisition plus full cached recheck 77.95 s, identical hashes, 495.7 KB. Initial study plus result verification 3.99 s. 35 tests in 1.128 s. 25 dependency checks and pip check passed.
+
+40 tests in 1.209 s. Two live paper cycles completed in 11.15 s, repaired 170 minutes per asset, cash only, 10,000 virtual USDT. Second invocation identified duplicate. No active order route.

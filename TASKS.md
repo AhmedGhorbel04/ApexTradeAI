@@ -12,3 +12,4 @@
 - [ ] Follow ROADMAP.md for regimes, prediction, shadow competition, allocation, retraining, wider opportunity discovery, monitoring and soak tests. Verify Linux startup and skill discovery.
 - [x] Register hourly study A before downloading candidate data.
 - [x] Phase 3 study A with sealed hourly archive, purged folds, final costed tests and family correction. No promotion.
+- [x] Phase 4 transaction, veto, correlation cap, duplicate, loss lock, halt, and restart tests.

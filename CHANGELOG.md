@@ -10,3 +10,4 @@
 - Verified native aggregate samples and added purged fold boundaries, descriptive performance statistics, a Holm correction helper and regression checks.
 - Preregistered fixed historical folds, costs and family correction in PROTOCOL.md.
 - Added resumable hourly Parquet archive, daily hashes and protocol A decision record.
+- Added independent multi-asset guard and atomic SQLite paper ledger.

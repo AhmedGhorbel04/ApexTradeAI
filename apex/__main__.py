@@ -13,17 +13,26 @@ def main():
     configure()
     args = argparse.ArgumentParser(description="ApexTrade public data collector")
     args.add_argument("command", choices=("sync", "run", "stop", "status", "scan", "replay", "verify",
-                                          "backfill", "study"),
+                                          "backfill", "study", "paper", "halt", "resume"),
                       nargs="?", default="sync")
     command = args.parse_args().command
     storage = Storage()
     stop = storage.data / "STOP"
     snapshot = storage.data / "status.json"
+    halt = storage.data / "HALT"
+    if command in ("halt", "resume"):
+        if command == "halt":
+            halt.touch()
+        else:
+            halt.unlink(missing_ok=True)
+        print(json.dumps({"halted": halt.exists()}))
+        return 0
     if command == "stop":
         stop.touch()
         return 0
     if command == "status":
-        print(json.dumps(dict(storage=storage.measure(), marker=(storage.data / "running.json").exists(),
+        print(json.dumps(dict(storage=storage.measure(), halted=halt.exists(),
+                              marker=(storage.data / "running.json").exists(),
                               last_cycle=json.loads(snapshot.read_text()) if snapshot.exists() else None)))
         return 0
 
@@ -84,6 +93,13 @@ def main():
                 except Exception as exc:
                     result["error"] = type(exc).__name__
                     log.error("Cycle suspended %s", result["error"])
+                if command in ("run", "paper") and result["complete"] and not done.is_set() and not stop.exists():
+                    from .paper import cycle
+                    try:
+                        result["paper"] = cycle(history, result)
+                    except Exception as exc:
+                        result["paper_error"] = type(exc).__name__
+                        log.error("Paper suspended %s", result["paper_error"])
                 if command == "run" and result["complete"] and not done.is_set() and not stop.exists():
                     try:
                         result["scanner"] = refresh(storage, source)
@@ -95,8 +111,8 @@ def main():
                 publish(snapshot, payload.encode())
                 print(payload, flush=True)
                 log.info("Complete=%s", result["complete"])
-                if command == "sync":
-                    return 0 if result["complete"] else 1
+                if command in ("sync", "paper"):
+                    return 0 if result["complete"] and (command == "sync" or "paper" in result) else 1
                 deadline = time.monotonic() + 60
                 while time.monotonic() < deadline and not stop.exists() and not done.wait(1):
                     pass

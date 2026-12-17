@@ -5,3 +5,5 @@ Only public market reads. No exchange credentials, provider keys, authenticated 
 Network paths include GitHub and its raw and archive hosts for reviewed source, PyPI JSON and files.pythonhosted.org for wheels, Binance public spot data for collection. Development also checked Kraken public time and vendor documentation. Git authentication stays with the user's Git tools. Keep logs free of response bodies and secrets.
 
 Run python scripts/audit.py for PyPI advisory and lock checks. Use only hashed wheels, then pip check. This detects published advisories, not malicious code or unknown vulnerabilities. Run python scripts/review.py after staging and manually inspect changes before pushing. The scanner is heuristic. Verify the exact remote and private visibility before each push. No force pushes or hosted automation.
+
+A local data/HALT marker vetoes simulated fills and persists across launches. No remote commands clear it. The only built-in active intent is cash. Keep the SQLite ledger and audit snapshots private.

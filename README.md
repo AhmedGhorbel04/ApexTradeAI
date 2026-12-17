@@ -26,3 +26,5 @@ After a successful default sync, use the replay command to write a development r
 After replay, use verify to backfill the UTC day before the development end date and compare the first native candle of each supported larger timeframe per pair. This command uses the network. It records SHA-256 values under reports/ and fails if a previously verified day changes.
 
 Use backfill to download and verify the fixed protocol A hourly archive. Repeat to resume after interruption. The study command evaluates the registered folds once and checks the saved result on subsequent calls. Results remain local in reports/study-A.json.
+
+Paper operation uses paper for one fresh cycle, run for repeated cycles, stop for the process, halt for a persistent fill veto and resume to clear that veto. A halt leaves existing positions unchanged. Only issue resume after deliberate operator review. configs/paper.toml sets the initial virtual balance on the first cycle. Duplicate minutes never create a second transaction. The approved list is empty, so current operation holds cash.
