@@ -4,3 +4,4 @@
 - Sync checks the full retained range, so latency grows with history. Files have structural checks, no authenticity guarantee. Atomic replacement is per file, not an all-market transaction.
 - No historical order book. Sampling and response delays can miss market changes. A network failure suspends that cycle. In-memory rate-limit state resets on process restart.
 - Dashboard, trading, model training, automatic model recovery and promotion are pending. Never interpret collected prices as performance.
+- Scanner runs serially via one bulk request. No historical universe archive, exchange-listing validation, manipulation detection, calibrated predictive ranking or strategy activation.

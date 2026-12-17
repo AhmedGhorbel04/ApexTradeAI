@@ -5,3 +5,4 @@
 - Inspected Windows machine and initialized private version control.
 - Reviewed 41 repositories and installed two Markdown skills. Pinned CPU-first CCXT and DuckDB environment.
 - Added incremental public spot history, daily Parquet, UTC aggregation, quote snapshots, storage controls, recovery commands and 14 offline tests.
+- Added a cached, configurable USDT research watchlist with abstention and quote-quality filters.

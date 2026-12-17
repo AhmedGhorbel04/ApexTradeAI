@@ -12,7 +12,7 @@ from .storage import Storage, configure, publish
 def main():
     configure()
     args = argparse.ArgumentParser(description="ApexTrade public data collector")
-    args.add_argument("command", choices=("sync", "run", "stop", "status"), nargs="?", default="sync")
+    args.add_argument("command", choices=("sync", "run", "stop", "status", "scan"), nargs="?", default="sync")
     command = args.parse_args().command
     storage = Storage()
     stop = storage.data / "STOP"
@@ -27,6 +27,7 @@ def main():
 
     from .history import History
     from .market import PAIRS, Spot
+    from .scanner import refresh
 
     done = Event()
     for sig in (signal.SIGINT, signal.SIGTERM):
@@ -37,6 +38,9 @@ def main():
             log.warning("Unclean exit detected, rechecking history")
         stop.unlink(missing_ok=True)
         source = Spot()
+        if command == "scan":
+            print(json.dumps(refresh(storage, source)))
+            return 0
         history = History(storage)
         try:
             while not done.is_set() and not stop.exists():
@@ -58,6 +62,12 @@ def main():
                 except Exception as exc:
                     result["error"] = type(exc).__name__
                     log.error("Cycle suspended %s", result["error"])
+                if command == "run" and result["complete"] and not done.is_set() and not stop.exists():
+                    try:
+                        result["scanner"] = refresh(storage, source)
+                    except Exception as exc:
+                        result["scanner_error"] = type(exc).__name__
+                        log.warning("Scanner suspended %s", result["scanner_error"])
                 result["storage"] = storage.measure()
                 payload = json.dumps(result, allow_nan=False)
                 publish(snapshot, payload.encode())
