@@ -36,7 +36,7 @@ def simulate(pair, rows, strategy, first, stop, stress=1):
     drawdown = fees = turnover = exposure = 0
     returns = []
     for i in range(first, stop):
-        # Latest signal bar ends one full minute before the fill interval.
+        # Latest signal bar ends one full bar before the fill interval.
         window = rows[i-21:i-1]
         target = signal(strategy, [r[4] for r in window])
         t, o, high, low, close, volume = rows[i]

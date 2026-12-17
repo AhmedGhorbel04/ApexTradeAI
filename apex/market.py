@@ -88,6 +88,16 @@ class Spot:
                 raise ValueError("Wrong bar duration")
         return rows
 
+    def hourly(self, pair, start, count):
+        if start % 3600000 or not 1 <= count <= 500:
+            raise ValueError("Invalid hourly request")
+        rows = self._get(self._exchange.publicGetKlines, dict(
+            symbol=symbol(pair), interval="1h", startTime=start,
+            endTime=start + count * 3600000 - 1, limit=count))
+        if any(row[6] != row[0] + 3599999 for row in rows):
+            raise ValueError("Invalid hourly close")
+        return rows
+
     def reference(self, pair, start, minutes):
         interval = {5: "5m", 15: "15m", 60: "1h", 240: "4h", 1440: "1d"}[minutes]
         if start % (minutes * MINUTE):

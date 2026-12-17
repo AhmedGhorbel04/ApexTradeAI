@@ -7,3 +7,5 @@ Windows setup, 25 release checks, pip check, skill hashes, 31 offline tests, liv
 Resume with git status, log, private remote verification, scripts/apex.cmd test and status. Next follow TASKS.md. Preserve data/development.json and avoid using later observations for tuning. Current reports, data and caches stay local on D:.
 
 Resumed at 5aa1f03. Both project skills discovered and read. Frozen hourly evaluation protocol A before data access. Next implement bounded acquisition and isolated evaluation.
+
+Phase 3 protocol A completed with 35 tests. Final holdout consumed. Cash only. Phase 4 next, persist portfolio, risk vetoes, recovery and manual halt.

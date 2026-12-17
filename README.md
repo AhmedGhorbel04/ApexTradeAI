@@ -24,3 +24,5 @@ Use the scan command for a research-only market snapshot. Run also scans automat
 After a successful default sync, use the replay command to write a development report to reports/. The first run freezes a 1,200-minute window, excluding the latest 240 minutes and all subsequent bars. Later runs reuse the same version and dataset. These are isolated hypothetical benchmarks. No real or paper orders are submitted.
 
 After replay, use verify to backfill the UTC day before the development end date and compare the first native candle of each supported larger timeframe per pair. This command uses the network. It records SHA-256 values under reports/ and fails if a previously verified day changes.
+
+Use backfill to download and verify the fixed protocol A hourly archive. Repeat to resume after interruption. The study command evaluates the registered folds once and checks the saved result on subsequent calls. Results remain local in reports/study-A.json.

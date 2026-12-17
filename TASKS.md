@@ -11,3 +11,4 @@
 - [ ] Validate multi-asset risk, correlated exposure, persistent paper ledger, exact-once recovery and kill switch before any autonomous paper proposals.
 - [ ] Follow ROADMAP.md for regimes, prediction, shadow competition, allocation, retraining, wider opportunity discovery, monitoring and soak tests. Verify Linux startup and skill discovery.
 - [x] Register hourly study A before downloading candidate data.
+- [x] Phase 3 study A with sealed hourly archive, purged folds, final costed tests and family correction. No promotion.

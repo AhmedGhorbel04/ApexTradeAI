@@ -11,3 +11,5 @@ A warm-data sync in a new Python process took 2.77 s elapsed, 0.8125 s CPU insid
 Backfill and native parity check plus cached replay took 10.94 s. Both pairs added 1,026 minutes each including catch-up. Ten of ten sampled buckets matched on 2026-12-16 at 00:00 UTC. Latest suite passed 31 tests in 0.970 s. The v2 reports retained identical fills and marked returns in all 32 cases. Data and reports measured 123.8 KB and 51 KB respectively.
 
 Resume check passed 31 tests in 1.078 s, no interrupted writer and 282.24 GB available.
+
+Study A acquisition plus full cached recheck 77.95 s, identical hashes, 495.7 KB. Initial study plus result verification 3.99 s. 35 tests in 1.128 s. 25 dependency checks and pip check passed.

@@ -9,3 +9,14 @@ Dataset SHA-256 6b105e1253f9a5ab66f271c34ae68184edaf236be365bfcef751046451c954f7
 ## Baseline v2
 
 Same fixed rules and development fingerprint. Added unannualized minute Sharpe and Sortino with zero reference return, count and P&L of fully closed round trips, win rate, profit factor, fill frequency and unscaled passive asset price change before costs. Undefined ratios remain null. This price comparison is not an executable trade. The split helper excludes training labels overlapping the boundary. No model fitted. Holm adjustment is unit-tested but unused because no family of valid p-values exists. No incremental strategy trials or promotion.
+
+## Protocol A · frozen at 1560266
+
+17,280 hourly rows across two assets, dataset aa3b7307b2dcb9bd6eff1075cced3bc0c3d087332343b1011bba84cd38768054. Report 9e2276fc2fc9bb59ba6596dd7de94f6eb336f34ea0e71ae488ea95cc27469428 covers 64 simulations. Final normal-cost net results in percent include a terminal cost reserve.
+
+| Pair | Cash | Capped long | SMA | Momentum | Passive index |
+|---|---:|---:|---:|---:|---:|
+| BTC/USDT | 0 | -1.1396 | -1.5719 | -1.6902 | -22.16 |
+| ETH/USDT | 0 | -1.5122 | -2.3961 | -2.0643 | -30.51 |
+
+All six mean-return comparisons were nonpositive so the one-sided test conservatively returned 1 without drawing bootstrap paths. All Holm-adjusted values were 1. Reject activation. No retuning on these final 90 days. Do not compare exposures as equivalent. The uncapped passive price index is analytical only.
