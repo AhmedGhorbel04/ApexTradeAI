@@ -52,3 +52,5 @@ Start observe in another terminal for five-minute local reviews of the heartbeat
 The completed allocation study used `archive-d` then `allocation`. Keep the sealed results. Use `scripts/verify_results.py` to reconcile them locally.
 
 Expand Model leaderboard & regime scores or Portfolio allocation experiments on the local desk. The reliability label requires a fresh matching observer report, verified backup, passing uptime and a running collector. A coverage percentage alone cannot pass it.
+
+`tail-risk` uses already cached development pages from archive-b and writes `reports/risk-development.json`. No network, portfolio changes or holdout scoring.

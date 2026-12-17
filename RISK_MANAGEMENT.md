@@ -22,3 +22,9 @@ apex.opportunities.rank excludes unvalidated, uncertain, stale or thin estimates
 Study D splits virtual funding before sizing each asset. No borrowing across accounts. Unused capital stays in cash. Unresolved exits incur a marking reserve and disqualify follow-up. No allocation policy has deployment rights.
 
 The full-history operational check currently requires all funds held in cash and no orders filled, including after restarts. A rejected proposal may appear in the log. Any eventual change in eligibility requires a separately reviewed version of this audit. Each new row carries an integrity version. The independent risk gate remains unchanged.
+
+## Conditional asset risk
+
+Daily forecasts use prior close-to-close moves with a one-day embargo and 120-observation minimum. Report the worst ceil(5% × n) losses with at least 40 observations per matching trend or volatility group. Ties at the VaR threshold do not count as exceedances. Compare direction Brier error with the unconditional estimate on the same dates. The asset moves exclude trading costs and do not describe the cash portfolio.
+
+Monthly simulations condition only the first block on the observed volatility class with at least 20 historical starts. Later blocks are unconditional and contiguous within each block. Evaluate the simulated probability of a 5% drawdown and of halving wealth against subsequent disjoint observations. Three block sizes reuse each outcome. Path counts do not increase the number of observed outcomes.

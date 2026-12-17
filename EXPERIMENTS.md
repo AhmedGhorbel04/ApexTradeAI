@@ -62,3 +62,7 @@ The first 270 days supplied estimation and 209 development episodes. The 90 held
 | Volatility target | .384 | .194 | .310 | 1 |
 
 Each rule had 25 unresolved leg exits across both cost scenarios. None passed the corrected comparisons or exit criterion. This earlier window cannot establish forward effectiveness. Report digest `4c6722ae31e62a9a86664b380028b211fbb7c4ead2dc91d5088510c534ebaecb`.
+
+## Tail diagnostics on B development data
+
+First 260 days only. Input digest `889112cb5b0a1f3059f24b912dfa308f318f2d5966274bdd013d4dada7696cb1`. Of 136 daily observations, each market exceeded its unconditional 95% VaR twice. Mean forecast VaR and CVaR were 3.86% and 5.38% for BTC, 7.08% and 9.43% for ETH. Low-volatility BTC loss probability Brier was 0.306 versus 0.248 unconditional on 18 matching observations. Sparse states cannot justify selection. Only three distinct 30-day outcomes per asset support monthly checks. No claim of tail calibration, profitability or operational suitability.

@@ -61,3 +61,5 @@ Study D collected 17,280 hourly records in 16.03 s. Development and final evalua
 91 tests in 3.955 s on Windows and 44.912 s on Ubuntu WSL while running concurrently. Read-only paper audit median 2.283 ms for 78 existing records across 21 Windows runs. An initial test failed because the verifier conflated a rejected proposal with a fill. Corrected and retested.
 
 Windows passed 94 tests in 3.282 s and Ubuntu WSL in 18.183 s. Dashboard snapshot median 92.82 ms over 21 Windows reads, 9,974 bytes at the time. Headless Edge rendered the four rejected candidates, regime scores and independent backup status.
+
+tail-risk took 2.500 s wall, 1.922 s CPU and 103.43 MiB peak working set on Windows. 98 tests passed in 3.362 s on Windows and 17.525 s on Ubuntu WSL.

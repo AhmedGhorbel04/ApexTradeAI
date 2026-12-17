@@ -16,7 +16,8 @@ def main():
                                           "backfill", "study", "paper", "halt", "resume", "archive-b", "features",
                                           "models", "ensemble", "registry", "learning", "discover", "intervals",
                                           "context", "council", "episodes", "dashboard", "rehearse", "relative",
-                                          "backup", "forward", "observe", "stop-observer", "archive-d", "allocation"),
+                                          "backup", "forward", "observe", "stop-observer", "archive-d", "allocation",
+                                          "tail-risk"),
                       nargs="?", default="sync")
     command = args.parse_args().command
     if command == "dashboard":
@@ -70,11 +71,15 @@ def main():
     done = Event()
     for sig in (signal.SIGINT, signal.SIGTERM):
         signal.signal(sig, lambda *_: done.set())
-    if command in ("archive-d","allocation"):
+    if command in ("archive-d","allocation","tail-risk"):
         from .archive import ALLOCATION_START, backfill
         with storage.lock("allocation"):
             history = History(storage)
             try:
+                if command=="tail-risk":
+                    from .tailrisk import run
+                    print(json.dumps(run(history)))
+                    return 0
                 if command=="allocation":
                     from .allocation import study as compare_allocations
                     print(json.dumps(compare_allocations(history)))

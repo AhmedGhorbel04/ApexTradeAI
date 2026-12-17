@@ -31,3 +31,5 @@ Study D finished. 87 tests passed on Windows and Ubuntu WSL. No allocation quali
 Windows and Ubuntu WSL passed 91 tests. New paper rows use atomic SHA-256 receipts with a separate latest marker. Historical rows retain their original format. Next reload the observer and writer, then verify the migration without resetting the reliability window.
 
 The paper loop and observer were restarted on 3fa8e50, preserving the original ledger. One restart minute was incomplete. The first verification after restart counted 80 ledger rows, 76 healthy minutes out of 77, no missing minutes and no halt. 94 tests passed on Windows and Ubuntu WSL. The dashboard now checks observer freshness before displaying verified uptime. Continue monitoring and assess regime-conditioned tail risk on development data.
+
+98 tests passed on Windows and Ubuntu WSL. The tail-risk command measured 136 one-day forecasts and three distinct 30-day outcomes per asset. Monthly calibration remains inconclusive. Next preserve successive book and event observations with explicit as-of availability, without changing the prospective scanner.

@@ -27,3 +27,4 @@
 - [x] Evaluate and reconcile study D. Preserve unresolved exits and reject unqualified policies.
 - [x] Detect ledger and loss-state corruption, accept rejected proposals and check recovery if marker publication fails.
 - [x] Reconcile the first fingerprinted paper cycle and display held-out research scores and observer freshness.
+- [x] Measure historical drawdown and loss probabilities with first-block volatility conditioning on development data. More independent monthly outcomes still needed.
