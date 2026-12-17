@@ -35,3 +35,5 @@ Phase 13 local interface and fallback tested without a provider. External servic
 Phase 14 CPU bandit did not beat cash. No RL approval. Next test recovery under stress.
 
 Phase 15 local resilience checks passed. Next implement loopback monitoring and run a bounded operational check.
+
+Phase 16 dashboard verified on Windows Edge and live public data. Next instrument operational soak and independent replay audit.

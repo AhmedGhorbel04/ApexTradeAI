@@ -20,11 +20,11 @@ def sd(x):
     return math.sqrt(mean([(v-avg)**2 for v in x]))
 
 
-def features(rows, other, i):
+def features(rows, other, i, interval=HOUR):
     if i < 48 or i >= min(len(rows), len(other)):
         raise ValueError("Need 49 closed hours")
     w, b = rows[i-48:i+1], other[i-48:i+1]
-    if any(x[0] != y[0] or x[0] != w[0][0] + k*HOUR for k, (x,y) in enumerate(zip(w,b))):
+    if any(x[0] != y[0] or x[0] != w[0][0] + k*interval for k, (x,y) in enumerate(zip(w,b))):
         raise ValueError("Misaligned series")
     price = w[-1][4]
     changes, peer = [[v[4]/u[4]-1 for u,v in zip(z,z[1:])] for z in (w,b)]

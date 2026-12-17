@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ApexTrade AI · Paper desk</title>
+<style nonce="@NONCE@">
+:root{color-scheme:dark;--bg:#0a1017;--line:#263440;--ink:#ecf3fa;--muted:#91a6b9;--mint:#65e7c1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,header{max-width:1320px;margin:auto;padding:24px 4%}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line)}h1,h2,p{margin:0}h1{font-size:27px;letter-spacing:-.8px}h2{font-size:16px;font-weight:600;margin-bottom:14px}
+.brand{font-size:19px;font-weight:700;display:flex;gap:12px;align-items:center}.brand svg{width:32px}
+strong,.mint{color:var(--mint)}small,p,label,.sub{color:var(--muted);font-size:13px}
+.badge{font:600 11px monospace;text-transform:uppercase;letter-spacing:1px;border:1px solid #40695e;padding:5px 10px;color:var(--mint);border-radius:5px}
+button,select{border:1px solid #384a58;background:#16212d;color:var(--ink);padding:9px 13px;border-radius:7px;font:600 13px "Segoe UI",sans-serif;cursor:pointer}
+button:hover{border-color:var(--mint)}#start{background:var(--mint);color:#071b18}#halt{color:#ff9d9d;background:#2e191f;border-color:#723943}
+section{border:1px solid var(--line);background:#101a25;border-radius:12px;padding:20px;min-width:0;overflow:auto}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin:18px 0}
+.metrics{grid-template-columns:repeat(4,1fr)}.stat{font-size:25px;letter-spacing:-.6px;margin:6px 0;font-weight:600}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}td,th{border-bottom:1px solid var(--line);padding:10px 6px}
+th{font-size:12px;color:var(--muted);font-weight:500}td:first-child,th:first-child{text-align:left}tr:last-child td{border:none}
+canvas{display:block;width:100%;height:152px;margin:10px 0}pre{font:12px/1.65 Consolas,monospace;color:#b8c8d7;white-space:pre-wrap;overflow-wrap:anywhere}
+nav{justify-content:flex-start;gap:8px}.alert{color:#ffc184}#msg:empty{display:none}#msg{margin-top:10px}details{padding:12px 0;border-top:1px solid var(--line)}summary{cursor:pointer}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.stat{font-size:20px}section{padding:14px}}
+</style></head>
+<body><header><div class="brand"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M2 29L18 3L34 29H26L18 16L10 29Z" fill="#65e7c1"/><path d="M14 29L18 22L22 29Z" fill="white"/></svg>ApexTrade AI <span class="badge">Paper only</span></div>
+<div><label>Refresh <select id="refresh"><option value="5">5 seconds</option><option value="15">15 seconds</option><option value="60">1 minute</option></select></label></div></header>
+<main><div class="row"><div><h1>Portfolio overview</h1><p id="status">Connecting to local monitor…</p></div>
+<nav><button id="start">Start paper loop</button><button id="stop">Stop loop</button><button id="halt">Emergency halt</button></nav></div>
+<p id="msg" class="alert" role="status"></p>
+<div class="grid metrics" id="metrics"></div>
+<div class="grid"><section><div class="row"><h2>Virtual equity</h2><small>USDT · last 1,440 observations</small></div>
+<canvas id="chart" width="1000" height="240" aria-label="Virtual equity history"></canvas><div class="row sub" id="times"></div></section>
+<section><h2>Risk &amp; policy</h2><div id="risk"></div></section></div>
+<section><div class="row"><h2>Spot markets</h2><small id="fresh"></small></div><div id="market"></div></section>
+<div class="grid"><section><h2>Paper account</h2><div id="positions"></div><h2>Recent fills</h2><div id="trades"></div></section>
+<section><h2>Research watchlist</h2><p id="observed"></p><div id="watch"></div></section></div>
+<div class="grid"><section><h2>Research &amp; validation</h2><div id="research"></div></section>
+<section><h2>System health</h2><div id="system"></div></section></div>
+<details><summary>Collector logs</summary><pre id="logs"></pre></details>
+<p>All account values and fills are hypothetical. Market observations can be delayed. Research ranks cannot place orders.</p>
+</main>
+<script nonce="@NONCE@">
+const $=id=>document.getElementById(id), text=(id,x)=>$(id).textContent=x;
+const number=(v,n=2)=>Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n}):'—';
+const pct=v=>Number.isFinite(v)?number(100*v)+'%':'—', when=v=>v?new Date(v).toISOString().slice(5,19).replace('T',' ')+' UTC':'—';
+function table(id,headers,rows){
+ const t=document.createElement('table');
+ for(const [i,vals] of [headers,...rows].entries()){
+   const row=t.insertRow();for(const v of vals){const c=document.createElement(i?'td':'th');c.textContent=v??'—';row.append(c)}
+ }$(id).replaceChildren(t)
+}
+function draw(series){
+ const ctx=$('chart').getContext('2d');ctx.clearRect(0,0,1000,240);text('times','Awaiting a complete paper cycle');
+ if(!series.length)return;
+ const ys=series.map(r=>r[1]),low=Math.min(...ys),high=Math.max(...ys);ctx.strokeStyle='#273946';ctx.lineWidth=1;
+ for(let y=20;y<240;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(1000,y);ctx.stroke()}
+ ctx.strokeStyle='#65e7c1';ctx.lineWidth=4;ctx.beginPath();
+ for(let i=0;i<ys.length;i++){let x=i*995/Math.max(1,ys.length-1),y=high===low?120:215-190*(ys[i]-low)/(high-low);ctx.lineTo(x,y)}
+ ctx.stroke();text('times',when(series[0][0])+'  →  '+when(series.at(-1)[0])+'  ·  Range '+number(low)+' – '+number(high))
+}
+function render(d){
+ let s=d.state,a=d.status,r=d.resources;
+ text('status',(d.halted?'HALTED':d.running?'Loop active':d.marker?'Writer marker present':'Loop stopped')+' · '+(a.complete?'Last data cycle complete':'Awaiting fresh data')+' · '+when(a.cutoff_ms));
+ $('status').className=d.halted||!a.complete||d.age>150?'alert':'';
+ let cards=[['Virtual balance',number(s.equity),'USDT'],['Daily P&L',number(s.daily_pnl),'UTC day · USDT'],['Cumulative P&L',number(s.pnl),'Since inception · USDT'],['Drawdown',pct(s.drawdown),'Peak to current']];
+ $('metrics').replaceChildren(...cards.map(([title,val,note])=>{let e=document.createElement('section');for(let [v,c] of [[title,'sub'],[val,'stat'],[note,'sub']]){let t=document.createElement('div');t.className=c;t.textContent=v;e.append(t)}return e}));
+ draw(d.chart);
+ table('risk',['Control','State'],[['Champion','Cash'],['Exposure',s.equity?pct(1-s.cash/s.equity):'—'],['Minute Sharpe',number(d.sharpe,4)],['Daily / peak latch',[s.daily_stop,s.drawdown_stop].some(Boolean)?'Locked':'No breach recorded'],['Execution',d.halted?'Halted':'Cash policy']]);
+ text('fresh',d.age==null?'No cycle':number(d.age,0)+' s since last cycle started');
+ table('market',['Pair','Bid','Ask','Spread (bps)','1m regime','Volatility','Observed'],Object.entries(a.pairs||{}).map(([p,v])=>[p,number(v.quote.bid),number(v.quote.ask),number(v.spread_bps,4),v.regime,v.volatility,when(v.quote.observed_ms)]));
+ let ps=Object.entries(s.positions||{});table('positions',['Open positions','Quantity','Entry'],ps.length?ps.map(([p,v])=>[p,number(v.units,7),number(v.entry)]):[['No open positions','—','—']]);
+ table('trades',['Time','Pair','Base units','Price','Fee'],d.trades.length?d.trades.map(v=>[when(v[0]),v[1],number(v[2],7),number(v[3]),number(v[4],4)]):[['No simulated fills','—','—','—','—']]);
+ text('observed',when(d.watch_time)+' · descriptive only');table('watch',['Symbol','Score','Relative move'],d.watch.map(v=>[v.symbol,number(v.score,3),pct(v.relative)]));
+ table('research',['Study','Status'],[['Baseline scenarios',d.archive.scenarios],['Model comparisons',d.models.tests],['Qualified challengers',d.models.shadow_candidates?.length],['Discovery trials',d.search.trials],['Prediction / confidence','No approved model'],['Fresh training days',a.learning?.full_days!=null?a.learning.full_days+' of 30':a.learning?.active]]);
+ table('system',['Resource','Latest'],[['Host CPU',pct(r.cpu)],['Host memory',pct(r.ram)],['Managed files',number(r.used/1048576)+' MiB'],['Drive free',number(r.free/1073741824)+' GiB'],['Public market API',a.error||(a.complete?'Last request OK':'Unknown')],['Paper alerts',a.paper_error||'None'],['Feed errors',Object.keys(a.context?.errors||{}).join(', ')||a.context_error||'None']]);
+ text('logs',d.logs.join('\n'));
+}
+let timer;async function refresh(){clearTimeout(timer);try{let r=await fetch('/api');if(!r.ok)throw Error();render(await r.json())}catch{text('status','Monitor unavailable · values may be stale')}timer=setTimeout(refresh,Number($('refresh').value)*1000)}
+$('refresh').onchange=refresh;
+for(const action of ['start','stop','halt'])$(action).onclick=async()=>{try{let r=await fetch('/'+action,{method:'POST',headers:{'X-Apex':'@NONCE@'}});text('msg',r.ok?action+' request accepted':'Check writer state or persistent halt');await refresh()}catch{text('msg','Control unavailable. Use the local launcher.')}};
+refresh();
+</script></body></html>

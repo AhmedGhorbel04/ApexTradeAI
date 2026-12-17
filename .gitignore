@@ -9,6 +9,7 @@
 !/apex/
 !/apex/**/
 !/apex/**/*.py
+!/apex/dashboard.html
 !/tests/
 !/tests/**/
 !/tests/**/*.py

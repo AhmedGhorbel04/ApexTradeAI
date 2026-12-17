@@ -36,3 +36,5 @@ The registry command imports verified B results into the local research ledger. 
 Use learning for a historical drift rehearsal. Run checks one UTC day at a time after 30 fresh complete days. Generated candidates are offline only.
 Use context for a cached public order-book and macro event summary. Run also refreshes this context.
 council is a separate optional local research command. No model server is installed or started. The trading loop never depends on it.
+
+Start dashboard using the launcher, then open http://127.0.0.1:8787/ on this machine. Select Start paper loop for the collector. Stop loop pauses it. Emergency halt vetoes fills until a deliberate local resume. The dashboard shows latest samples even when stopped, so check age. Refresh frequency affects only the view. A dash means unavailable, including undefined Sharpe. Keep the terminal open. Stop the loop before closing the dashboard. After an unexpected exit restart with run to verify the writer lock.

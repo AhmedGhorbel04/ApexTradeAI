@@ -25,3 +25,4 @@
 - [x] Validate offline council fallback, schema, no data leakage and cache. Real model evaluation pending local availability.
 - [x] Evaluate isolated one-step control baseline. Heavier RL deferred, no activation.
 - [x] Inject database loss, corrupted state, memory and disk failures, crashes and stop persistence. Extended real-world soak outstanding.
+- [x] Phase 16 local display and controls with desktop and narrow-window checks.

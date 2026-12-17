@@ -98,7 +98,7 @@ class Storage:
                 path.unlink()
 
     @contextmanager
-    def writer(self):
+    def writer(self, command="job"):
         with (self.data / "writer.lock").open("a+b") as handle:
             handle.seek(0)
             if os.name == "nt":
@@ -109,7 +109,7 @@ class Storage:
                 fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
             marker = self.data / "running.json"
             interrupted = marker.exists()
-            publish(marker, json.dumps({"pid": os.getpid()}).encode())
+            publish(marker, json.dumps({"pid": os.getpid(), "command":command}).encode())
             yield interrupted
             marker.unlink()
 

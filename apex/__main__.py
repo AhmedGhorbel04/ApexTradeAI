@@ -15,9 +15,13 @@ def main():
     args.add_argument("command", choices=("sync", "run", "stop", "status", "scan", "replay", "verify",
                                           "backfill", "study", "paper", "halt", "resume", "archive-b", "features",
                                           "models", "ensemble", "registry", "learning", "discover", "intervals",
-                                          "context", "council", "episodes"),
+                                          "context", "council", "episodes", "dashboard"),
                       nargs="?", default="sync")
     command = args.parse_args().command
+    if command == "dashboard":
+        from .dashboard import main as dashboard
+        dashboard()
+        return 0
     storage = Storage()
     stop = storage.data / "STOP"
     snapshot = storage.data / "status.json"
@@ -45,7 +49,7 @@ def main():
     done = Event()
     for sig in (signal.SIGINT, signal.SIGTERM):
         signal.signal(sig, lambda *_: done.set())
-    with storage.writer() as interrupted:
+    with storage.writer(command) as interrupted:
         log = storage.logger()
         if interrupted:
             log.warning("Unclean exit detected, rechecking history")
@@ -133,6 +137,12 @@ def main():
                     from .paper import cycle
                     try:
                         result["paper"] = cycle(history, result)
+                        from .features import features
+                        windows = [history.bars(p, cutoff-49*60000, cutoff) for p in PAIRS]
+                        for i,p in enumerate(PAIRS):
+                            if len(windows[i]) == 49:
+                                _, label, vol = features(windows[i], windows[1-i], 48, 60000)
+                                result["pairs"][p].update(regime=label, volatility=vol)
                     except Exception as exc:
                         result["paper_error"] = type(exc).__name__
                         log.error("Paper suspended %s", result["paper_error"])

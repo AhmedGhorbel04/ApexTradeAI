@@ -37,3 +37,5 @@ Study A acquisition plus full cached recheck 77.95 s, identical hashes, 495.7 KB
 61 tests in 1.479 s. Tests plus 202 evaluation episodes and control arms took 5.48 s.
 
 66 tests in 1.947 s. Forced child exit 77 with uncommitted transaction recovered original state. Tests plus live paper catch-up 8.60 s. Both pairs added 18 bars. Cash unchanged.
+
+67 tests in 2.516 s. Local HTTP integration rejected bad host and missing token. Edge rendered 1400px and 520px captures. Start returned HTTP 200 with fresh prices and both minute regimes. Stop accepted.
