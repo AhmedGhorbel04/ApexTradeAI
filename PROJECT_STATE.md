@@ -1,7 +1,7 @@
-# Project state
+# Project state · 2026-12-17
 
-Phase 0 and initial dependency selection verified 2026-12-17 on Windows. Private origin AhmedGhorbel04/ApexTradeAI, first checkpoint 53cac6e. See HARDWARE.md and BENCHMARKS.md for limits. Python 3.13.5 in .venv, DuckDB 2.0.1 and CCXT 4.5.98. Advisory and wheel digest checks, pip check, imports, public time, kline and quote probes passed. Reviewed skill blobs match upstream. Linux untested. Next build incremental collection and test gap repair, storage limits and restart.
+Phase 3 development replay, Windows. Phases 0–1 and the initial two-pair data gate are verified on this host. Private origin AhmedGhorbel04/ApexTradeAI. See git log for checkpoints. CPython 3.13.5 in .venv, CCXT 4.5.98 and DuckDB 2.0.1. No GPU training. At inventory 4.19 GiB RAM available. See HARDWARE.md for constraints and BENCHMARKS.md for measurements. New sync process peaked at 102.82 MiB.
 
-Phase 2 initial Windows data gate passed. The next task is to implement costed baseline replay. First verify the research-only scanner against broad public snapshots without expanding the two-pair execution universe. Windows setup, test (14 passed), live backfill, idempotence, run, stop, restart and status verified. No running collector left. See KNOWN_ISSUES.md. Training and simulated execution have not started.
+Windows setup, 25 release checks, pip check, skill hashes, 27 offline tests, live sync, duplicate reruns, foreground stop and restart, broad scan and cached repeat passed. First two-pair development replay produced 32 scenarios with stable dataset identity after sync. No reliable inference from one day. No approved model, ongoing training, paper portfolio, live order path, dashboard, external AI or background collector. Linux and sustained operation unverified. See KNOWN_ISSUES.md.
 
-Research scanner checkpoint. Live bulk and cached scan passed and all 18 tests passed. Run includes research scanning after complete sync. No return prediction or authorization from ranks. Next test delayed execution, vetoes and chronological baseline replay.
+Resume with git status, log, private remote verification, scripts/apex.cmd test and status. Next follow TASKS.md. Preserve data/development.json and avoid using later observations for tuning. Current reports, data and caches stay local on D:.

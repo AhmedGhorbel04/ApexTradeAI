@@ -12,7 +12,8 @@ from .storage import Storage, configure, publish
 def main():
     configure()
     args = argparse.ArgumentParser(description="ApexTrade public data collector")
-    args.add_argument("command", choices=("sync", "run", "stop", "status", "scan"), nargs="?", default="sync")
+    args.add_argument("command", choices=("sync", "run", "stop", "status", "scan", "replay"),
+                      nargs="?", default="sync")
     command = args.parse_args().command
     storage = Storage()
     stop = storage.data / "STOP"
@@ -37,6 +38,14 @@ def main():
         if interrupted:
             log.warning("Unclean exit detected, rechecking history")
         stop.unlink(missing_ok=True)
+        if command == "replay":
+            from .replay import experiment
+            history = History(storage)
+            try:
+                print(experiment(history))
+            finally:
+                history.db.close()
+            return 0
         source = Spot()
         if command == "scan":
             print(json.dumps(refresh(storage, source)))

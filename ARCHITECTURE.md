@@ -11,3 +11,7 @@ One local Python process owns collection. CCXT supplies public spot requests. Du
 5. Backtesting and stress labs own folds, costs, baselines and unseen tests. Experience memory records immutable dataset identifiers, rejections, seeds, validation, decisions and outcomes. Champion competition requires shadow results and independent gates. Drift may trigger bounded training with atomic checkpoints, rollback and retirement.
 6. The independent risk engine alone authorizes paper fills. Paper accounting requires transactional portfolio, unique orders, restart reconciliation and manual shutdown. Research and optional untrusted council responses have no execution authority.
 7. Monitoring and a local dashboard report freshness, status, simulated results, experiments, risk, CPU, memory and disk. No external control surface. See PROJECT_STATE.md for implemented boundaries.
+
+## Implemented research path
+
+apex.market → apex.history → apex.replay with every simulated proposal evaluated by apex.risk. No model has write access to limits. apex.scanner is a separate descriptive screen. apex.statistics processes daily net returns offline only. apex.storage controls disk admission and writer exclusion. No paper account yet.
