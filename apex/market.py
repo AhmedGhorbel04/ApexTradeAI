@@ -109,6 +109,9 @@ class Spot:
             raise ValueError("Reference missing")
         return candle(rows[0])
 
+    def depth(self, pair):
+        return self._get(self._exchange.publicGetDepth, {"symbol":symbol(pair),"limit":10})
+
     def tickers(self):
         return self._get(self._exchange.publicGetTicker24hr, {})
 

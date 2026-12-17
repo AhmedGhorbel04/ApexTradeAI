@@ -21,3 +21,4 @@
 - [x] Phase 9 schedule, drift, cooldown and replay recovery. Live 30-day observation window pending.
 - [x] First bounded hypothesis search. Do not recycle unsuccessful trials or inspect sealed final periods.
 - [x] Evaluate interval coverage by regime and bootstrap asset risk. No interval approval.
+- [x] Validate depth snapshots and event time. Broader news and independent corroboration remain open.

@@ -34,3 +34,4 @@ Use models after archive-b for the four training and validation reports. Results
 Use ensemble once for protocol B evaluation. Later calls check the cached report digest. No deployment is triggered.
 The registry command imports verified B results into the local research ledger. Reimports are idempotent.
 Use learning for a historical drift rehearsal. Run checks one UTC day at a time after 30 fresh complete days. Generated candidates are offline only.
+Use context for a cached public order-book and macro event summary. Run also refreshes this context.

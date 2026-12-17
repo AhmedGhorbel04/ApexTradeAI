@@ -19,3 +19,4 @@
 - Added scheduled drift review and bounded local model checkpoints.
 - Added checkpointed, budgeted declarative discovery over 24 hypotheses.
 - Measured six-hour interval coverage and block sensitivity without activating signals.
+- Added public depth checks and point-in-time macro event ingestion.

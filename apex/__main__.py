@@ -14,7 +14,8 @@ def main():
     args = argparse.ArgumentParser(description="ApexTrade public data collector")
     args.add_argument("command", choices=("sync", "run", "stop", "status", "scan", "replay", "verify",
                                           "backfill", "study", "paper", "halt", "resume", "archive-b", "features",
-                                          "models", "ensemble", "registry", "learning", "discover", "intervals"),
+                                          "models", "ensemble", "registry", "learning", "discover", "intervals",
+                                          "context"),
                       nargs="?", default="sync")
     command = args.parse_args().command
     storage = Storage()
@@ -49,6 +50,10 @@ def main():
         if interrupted:
             log.warning("Unclean exit detected, rechecking history")
         stop.unlink(missing_ok=True)
+        if command == "context":
+            from .context import collect
+            print(json.dumps(collect(storage, Spot())))
+            return 0
         if command == "registry":
             from .registry import import_b
             print(json.dumps(import_b(storage)))
@@ -136,6 +141,12 @@ def main():
                     except Exception as exc:
                         result["learning_error"] = type(exc).__name__
                         log.warning("Learning suspended %s", result["learning_error"])
+                    try:
+                        from .context import collect
+                        result["context"] = collect(storage, source)
+                    except Exception as exc:
+                        result["context_error"] = type(exc).__name__
+                        log.warning("Context unavailable %s", result["context_error"])
                 result["storage"] = storage.measure()
                 payload = json.dumps(result, allow_nan=False)
                 publish(snapshot, payload.encode())
