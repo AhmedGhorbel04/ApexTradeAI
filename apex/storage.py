@@ -98,8 +98,10 @@ class Storage:
                 path.unlink()
 
     @contextmanager
-    def writer(self, command="job"):
-        with (self.data / "writer.lock").open("a+b") as handle:
+    def lock(self, name):
+        if name not in ("writer","backup","observer"):
+            raise ValueError("Unknown lock")
+        with (self.data / (name+".lock")).open("a+b") as handle:
             handle.seek(0)
             if os.name == "nt":
                 import msvcrt
@@ -107,6 +109,11 @@ class Storage:
             else:
                 import fcntl
                 fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            yield
+
+    @contextmanager
+    def writer(self, command="job"):
+        with self.lock("writer"):
             marker = self.data / "running.json"
             interrupted = marker.exists()
             publish(marker, json.dumps({"pid": os.getpid(), "command":command}).encode())

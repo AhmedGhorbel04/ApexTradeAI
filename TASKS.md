@@ -19,3 +19,4 @@
 4. Further research needs point-in-time broad universes, stronger microstructure and sentiment evidence, richer portfolio comparisons and ablations. Keep optional models offline unless verified free and safe. See KNOWN_ISSUES.md for scope.
 - [x] Archive forward screened snapshots and measure spread diagnostics. No pre-observation universe reconstructed.
 - [x] Added independent read-only reconciliation of actual heartbeats and ledger records.
+- [x] Add daily local ledger, health and research snapshot verification without touching live records.

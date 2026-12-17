@@ -15,7 +15,8 @@ def main():
     args.add_argument("command", choices=("sync", "run", "stop", "status", "scan", "replay", "verify",
                                           "backfill", "study", "paper", "halt", "resume", "archive-b", "features",
                                           "models", "ensemble", "registry", "learning", "discover", "intervals",
-                                          "context", "council", "episodes", "dashboard", "rehearse", "relative"),
+                                          "context", "council", "episodes", "dashboard", "rehearse", "relative",
+                                          "backup"),
                       nargs="?", default="sync")
     command = args.parse_args().command
     if command == "dashboard":
@@ -26,6 +27,10 @@ def main():
     stop = storage.data / "STOP"
     snapshot = storage.data / "status.json"
     halt = storage.data / "HALT"
+    if command == "backup":
+        from .recovery import backup
+        print(json.dumps(backup(storage)))
+        return 0
     if command in ("halt", "resume"):
         if command == "halt":
             halt.touch()
@@ -178,6 +183,20 @@ def main():
                     except Exception as exc:
                         log.error("Health record failed %s", type(exc).__name__)
                         result["health_error"] = type(exc).__name__
+                    if "paper" in result and "soak" in result:
+                        try:
+                            from .recovery import backup
+                            from .registry import registry
+                            if not (storage.data / "research.sqlite").exists():
+                                with registry(storage):
+                                    pass
+                            day = int(time.time()) // 86400
+                            receipt = storage.root / "checkpoints/safety" / f"utc-{day}" / "receipt.json"
+                            if not receipt.exists():
+                                backup(storage)
+                        except Exception as exc:
+                            result["backup_error"] = type(exc).__name__
+                            log.error("Backup failed %s", result["backup_error"])
                 result["storage"] = storage.measure()
                 payload = json.dumps(result, allow_nan=False)
                 publish(snapshot, payload.encode())
