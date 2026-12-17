@@ -54,3 +54,4 @@ Phase 17 check at registration had 64 matching successful minutes without gaps. 
 82 tests in 3.139 s. Forward before start returned pending and zero finished windows. Live reconciliation now 66/66.
 
 84 tests in 3.157 s on Windows and 16.400 s via WSL. Observer standalone audit including startup took 1.15 s. First monitored review found no errors.
+Confirmed D ends exactly at B start with no temporal overlap. No D observations accessed before registration.

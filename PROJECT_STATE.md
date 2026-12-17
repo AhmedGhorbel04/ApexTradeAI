@@ -24,3 +24,4 @@ Study C registered for 2026-12-18 through 2027-01-15 UTC. Next implement the eva
 82 Windows tests. Study C forward reports pending. No comparisons before 2027-01-15 UTC. Next automate read-only reliability evidence and C scheduling.
 
 84 automated tests passed on Windows and Ubuntu WSL. The observer is a separate process. It verified 68 distinct live minutes with 71 total paper ledger entries including pre-test records. Next check reports/operations/latest.json and first-window.json if present. Only run observe if data/observer.json is stale and no observer is active.
+Study D registered. Next collect its disjoint older pages without disturbing live data and implement bounded allocation controls.
