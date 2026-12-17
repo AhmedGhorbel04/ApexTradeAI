@@ -88,6 +88,17 @@ class Spot:
                 raise ValueError("Wrong bar duration")
         return rows
 
+    def reference(self, pair, start, minutes):
+        interval = {5: "5m", 15: "15m", 60: "1h", 240: "4h", 1440: "1d"}[minutes]
+        if start % (minutes * MINUTE):
+            raise ValueError("Unaligned reference")
+        end = start + minutes * MINUTE - 1
+        rows = self._get(self._exchange.publicGetKlines, dict(
+            symbol=symbol(pair), interval=interval, startTime=start, endTime=end, limit=1))
+        if len(rows) != 1 or rows[0][0] != start or rows[0][6] != end:
+            raise ValueError("Reference missing")
+        return candle(rows[0])
+
     def tickers(self):
         return self._get(self._exchange.publicGetTicker24hr, {})
 

@@ -43,12 +43,17 @@ class History:
             os.fsync(handle.fileno())
         os.replace(temp, path)
 
-    def sync(self, source, pair, stop):
+    def sync(self, source, pair, stop, *, earlier_start=None):
         if type(stop) is not int or stop % MINUTE or stop <= 0:
             raise ValueError("Invalid cutoff")
         pages = self.storage.admit()
         anchor = self.storage.data / (symbol(pair) + ".json")
         start = stop - self.storage.policy.history_minutes * MINUTE
+        if earlier_start is not None:
+            if (type(earlier_start) is not int or earlier_start % MINUTE
+                    or not 0 < stop - earlier_start <= 366 * DAY):
+                raise ValueError("Invalid backfill")
+            start = min(start, earlier_start)
         if anchor.exists():
             state = json.loads(anchor.read_text())
             if (type(state["start"]) is not int or type(state["end"]) is not int

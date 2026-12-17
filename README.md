@@ -22,3 +22,5 @@ Automatic cleanup covers only .cache/scratch/apex-<32 lowercase hex>.tmp after s
 Use the scan command for a research-only market snapshot. Run also scans automatically. Review data/scanner.json and configs/scanner.toml. Rank uses the lesser of past move and excess over eligible median, subtracts a two-sided fee, slippage and spread proxy, then scales by top-of-book depth and daily range. No forecast, independent validation or execution is implied.
 
 After a successful default sync, use the replay command to write a development report to reports/. The first run freezes a 1,200-minute window, excluding the latest 240 minutes and all subsequent bars. Later runs reuse the same version and dataset. These are isolated hypothetical benchmarks. No real or paper orders are submitted.
+
+After replay, use verify to backfill the UTC day before the development end date and compare the first native candle of each supported larger timeframe per pair. This command uses the network. It records SHA-256 values under reports/ and fails if a previously verified day changes.

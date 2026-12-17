@@ -7,3 +7,5 @@ Daily Zstd Parquet partitions contain t, o, h, l, c, v. History.bars reads half-
 No historical depth, trade flow, global dominance, derivatives, liquidations, sentiment, on-chain, news or economic data ingested. Venue restrictions and outages can interrupt collection. Never route around restrictions.
 
 The scanner reads public ticker/24hr once per refresh, using a single bulk request and a five-minute local TTL by default. data/scanner.json holds only the latest screened universe and watchlist. closeTime bounds freshness of the rolling statistics, not necessarily the last trade. Avoid historical inference from this survivor set. Rolling turnover, depth, price and range changes compare nearby observations. Turnover change is not interval trade volume.
+
+Verify samples one native kline for each of 5m, 15m, 1h, 4h and 1d per pair at UTC midnight. Require exact open time and OHLC, volume within relative tolerance 1e-10 or absolute 1e-8. Only daily minute data and digests persist. The exchange serves both feeds, so this checks aggregation, not independent price provenance.

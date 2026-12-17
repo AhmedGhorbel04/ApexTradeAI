@@ -9,6 +9,7 @@ from dataclasses import replace
 from .market import DAY, MINUTE, PAIRS, candle
 from .risk import Account, authorize
 from .storage import publish
+from .validation import split as fold_indices, summarize
 
 STRATEGIES = ("cash", "hold", "sma", "momentum")
 
@@ -80,10 +81,13 @@ def evaluate(pair, rows):
         raise ValueError("Need 720 or more contiguous minute bars")
     trials = []
     for split, end in ((len(rows)//2, 3*len(rows)//4), (3*len(rows)//4, len(rows))):
-        first = split + 21
+        train, score = fold_indices(len(rows), split, end)
+        first = score.start
         for strategy in STRATEGIES:
             for stress in (1, 2):
                 result = simulate(pair, rows, strategy, first, end, stress)
+                result.update(summarize(result, rows, first, end))
+                result["training_eligible"] = len(train)
                 result.pop("returns")
                 trials.append(dict(strategy=strategy, stress=stress, prior_bars=split,
                                    start=rows[first][0], last=rows[end-1][0], **result))
@@ -110,9 +114,9 @@ def experiment(history):
     digest = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
     folder = storage.root / "reports"
     folder.mkdir(exist_ok=True)
-    path = folder / f"baseline-v1-{digest}.json"
+    path = folder / f"baseline-v2-{digest}.json"
     if not path.exists():
-        report = dict(version=1, dataset=digest, stop_exclusive=stop,
+        report = dict(version=2, dataset=digest, stop_exclusive=stop,
                       results=[evaluate(pair, rows) for pair, rows in data.items()])
         publish(path, json.dumps(report, allow_nan=False).encode())
     return path.name

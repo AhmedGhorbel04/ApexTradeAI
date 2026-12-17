@@ -7,3 +7,4 @@
 - Added incremental public spot history, daily Parquet, UTC aggregation, quote snapshots, storage controls, recovery commands and 14 offline tests.
 - Added a cached, configurable USDT research watchlist with abstention and quote-quality filters.
 - Added limited historical benchmark replay, independent single-asset simulation vetoes and seeded block risk analysis.
+- Verified native aggregate samples and added purged fold boundaries, descriptive performance statistics, a Holm correction helper and regression checks.
