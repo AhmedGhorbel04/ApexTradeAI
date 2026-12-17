@@ -1,0 +1,77 @@
+"""Finite declarative research. No generated source or runtime execution path."""
+import json
+from itertools import product
+
+from .archive import MODEL_START, digest, read
+from .features import features
+from .market import PAIRS
+from .replay import simulate
+from .storage import publish
+from .study import block_test, metrics
+from .validation import holm
+
+BUDGET = 24
+
+
+def hypotheses():
+    return list(product(("trend","revert","breakout"), (0.8,1.2), (False,True)))
+
+
+def rule(params, observation):
+    family, volume, relative = params
+    x, zone, vol = observation
+    if zone in ("thin","abnormal","uncertain") or x[8] < volume or (relative and x[13] < 0):
+        return False
+    if family == "trend":
+        return x[1] > 0 and x[2] > 0 and x[4] > 0
+    if family == "revert":
+        return x[5] < 0.3 and x[10] < 0 and vol != "high"
+    if family == "breakout":
+        return x[11] > 0 and x[7] > 1
+    raise ValueError("Unknown research family")
+
+
+def discover(history, stopped=lambda:False):
+    storage = history.storage
+    folder = storage.root / "reports/discovery-v1"
+    folder.mkdir(exist_ok=True, parents=True)
+    path = folder / "summary.json"
+    if path.exists():
+        return json.loads(path.read_text())["summary"]
+    menu = hypotheses()
+    if len(menu)*len(PAIRS) > BUDGET:
+        raise ValueError("Trial budget exceeded")
+    data = [read(history,p,0,180,MODEL_START) for p in PAIRS]
+    dataset = digest(data)
+    results = []
+    for i,p in enumerate(PAIRS):
+        rows = data[i]
+        observations = {j:features(rows, data[1-i], j) for j in range(48,len(rows)-2)}
+        for params in menu:
+            if stopped():
+                return dict(interrupted=True, trials=len(results))
+            storage.admit()
+            trial = digest([dataset,p,params,"v1"])
+            record = folder / (trial+".json")
+            if record.exists():
+                results.append(json.loads(record.read_text()))
+                continue
+            targets = {j:rule(params,o) for j,o in observations.items()}
+            item = dict(id=trial,pair=p,parameters=params,deploy=False)
+            for name,first,stop,cost in (("train",50,120*24,1), ("validation",121*24,len(rows),1),
+                                          ("stress",121*24,len(rows),2)):
+                sim = simulate(p,rows,"research",first,stop,cost,targets=targets)
+                stats, changes = metrics(sim,rows,first,stop,cost)
+                item[name] = dict(net=stats["net"],drawdown=stats["drawdown"],fills=stats["fills"])
+                if name == "validation":
+                    item["p"] = max(block_test(changes,k) for k in (24,72))
+            publish(record,json.dumps(item,allow_nan=False).encode())
+            results.append(item)
+    for r,pvalue in zip(results,holm([r["p"] for r in results])):
+        r["adjusted"] = pvalue
+        r["review"] = pvalue <= 0.05 and min(r[k]["net"] for k in ("train","validation","stress")) > 0
+    results.sort(key=lambda r:r["train"]["net"]-r["train"]["drawdown"], reverse=True)
+    summary = dict(dataset=dataset,trials=len(results),further_review=sum(r["review"] for r in results),
+                   approved=0,positive_validation=sum(r["validation"]["net"]>0 for r in results))
+    publish(path,json.dumps(dict(summary=summary,results=results),allow_nan=False).encode())
+    return summary

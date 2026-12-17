@@ -25,3 +25,5 @@ Study A acquisition plus full cached recheck 77.95 s, identical hashes, 495.7 KB
 50 tests in 1.445 s. Two imports plus tests in 5.73 s. Four stable rejections and one cash champion.
 
 52 tests in 1.442 s. Rehearsal and tests took 8.32 s. Cached rerun 0.97 s. Seed 42 stationary fixture yielded zero alarms over 905 overlapping windows. Artificial sustained shift detected after 8 hourly errors.
+
+54 tests in 1.54 s. Suite and discovery 8.4 s. 24 candidates, three positive validation results, zero after screening.

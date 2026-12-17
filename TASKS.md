@@ -19,3 +19,4 @@
 - [x] Evaluate Phase 7 blends. No evidence of superior return. Keep allocation research offline.
 - [x] Import B1 challengers, test synthetic shadow, retirement and rollback. Real shadow deployment pending eligibility.
 - [x] Phase 9 schedule, drift, cooldown and replay recovery. Live 30-day observation window pending.
+- [x] First bounded hypothesis search. Do not recycle unsuccessful trials or inspect sealed final periods.

@@ -39,3 +39,7 @@ Lower is better. Only one fold beats prevalence. No strategy authorization.
 ## B final, no qualifying model
 
 Sealed report a0c64e7da15c5648c51a5c6be7f0d815b5154ddae0d5cd9049d72c27d712b8d9. Final net percent after costs, logistic, forest, equal blend and regime blend respectively. BTC −0.37472, −0.15253, −0.10386, −0.10386. ETH −0.08367, −0.03555, −0.19593, −0.19593. All eight comparisons failed. No shadow candidate. Last six hours lack complete outcomes, hence no new targets. These hypothetical results do not establish future performance.
+
+## Discovery v1
+
+Run discover for 12 combinations per pair over the first 180 development days of B. Trend, reversal or breakout with volume 0.8 or 1.2 times recent and optional peer-relative confirmation. Rank training net less drawdown over 120 days. Leave one day out, check 59 days plus stress, Holm across 24 tests. Three positive validation returns, none met all gates. Reused development data precludes independent validation. Do not rerun rejected ideas without new evidence. A finite grid avoids unbounded genetic or symbolic search and never loads generated code.

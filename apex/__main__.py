@@ -14,7 +14,7 @@ def main():
     args = argparse.ArgumentParser(description="ApexTrade public data collector")
     args.add_argument("command", choices=("sync", "run", "stop", "status", "scan", "replay", "verify",
                                           "backfill", "study", "paper", "halt", "resume", "archive-b", "features",
-                                          "models", "ensemble", "registry", "learning"),
+                                          "models", "ensemble", "registry", "learning", "discover"),
                       nargs="?", default="sync")
     command = args.parse_args().command
     storage = Storage()
@@ -53,12 +53,15 @@ def main():
             from .registry import import_b
             print(json.dumps(import_b(storage)))
             return 0
-        if command in ("replay", "verify", "backfill", "study", "archive-b", "features", "models", "ensemble", "learning"):
+        if command not in ("scan", "run", "sync", "paper"):
             from .replay import experiment
             from .verify import verify
             history = History(storage)
             try:
-                if command == "learning":
+                if command == "discover":
+                    from .discovery import discover
+                    print(json.dumps(discover(history, lambda: done.is_set() or stop.exists())))
+                elif command == "learning":
                     from .learning import rehearsal
                     print(json.dumps(rehearsal(history)))
                 elif command == "ensemble":

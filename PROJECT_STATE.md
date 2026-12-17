@@ -23,3 +23,5 @@ Phase 7 evaluation completed, performance gate failed, cash retained. Both histo
 Phase 8 ledger operational with cash research champion. No challenger qualified. Synthetic shadow and rollback tests only. Next integrate bounded drift/retraining research in isolation.
 
 Phase 9 rehearsal completed, no deployed challenger. Next implement bounded search on development-only data.
+
+Phase 10 fixed research budget exhausted. No surviving hypotheses. Next interval calibration, anomaly and downside analysis.
