@@ -13,7 +13,7 @@ def main():
     configure()
     args = argparse.ArgumentParser(description="ApexTrade public data collector")
     args.add_argument("command", choices=("sync", "run", "stop", "status", "scan", "replay", "verify",
-                                          "backfill", "study", "paper", "halt", "resume"),
+                                          "backfill", "study", "paper", "halt", "resume", "archive-b"),
                       nargs="?", default="sync")
     command = args.parse_args().command
     storage = Storage()
@@ -48,7 +48,7 @@ def main():
         if interrupted:
             log.warning("Unclean exit detected, rechecking history")
         stop.unlink(missing_ok=True)
-        if command in ("replay", "verify", "backfill", "study"):
+        if command in ("replay", "verify", "backfill", "study", "archive-b"):
             from .replay import experiment
             from .verify import verify
             history = History(storage)
@@ -56,9 +56,10 @@ def main():
                 if command == "study":
                     from .study import study
                     print(json.dumps(study(history)))
-                elif command == "backfill":
-                    from .archive import backfill
-                    result = backfill(history, Spot(), lambda: done.is_set() or stop.exists())
+                elif command in ("backfill", "archive-b"):
+                    from .archive import MODEL_START, START, backfill
+                    origin = MODEL_START if command == "archive-b" else START
+                    result = backfill(history, Spot(), lambda: done.is_set() or stop.exists(), origin)
                     print(json.dumps(result))
                     return int(bool(result.get("interrupted")))
                 elif command == "replay":

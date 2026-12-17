@@ -10,6 +10,7 @@ from .storage import publish
 HOUR = MINUTE * 60
 START = int(datetime(2025, 12, 1, tzinfo=UTC).timestamp() * 1000)
 PAGE = 480
+MODEL_START = START - 360 * DAY
 
 
 def digest(obj):

@@ -11,3 +11,4 @@
 - Preregistered fixed historical folds, costs and family correction in PROTOCOL.md.
 - Added resumable hourly Parquet archive, daily hashes and protocol A decision record.
 - Added independent multi-asset guard and atomic SQLite paper ledger.
+- Registered model evaluation B with separate archive entry point.
