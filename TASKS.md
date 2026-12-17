@@ -24,3 +24,4 @@
 - [x] Validate depth snapshots and event time. Broader news and independent corroboration remain open.
 - [x] Validate offline council fallback, schema, no data leakage and cache. Real model evaluation pending local availability.
 - [x] Evaluate isolated one-step control baseline. Heavier RL deferred, no activation.
+- [x] Inject database loss, corrupted state, memory and disk failures, crashes and stop persistence. Extended real-world soak outstanding.

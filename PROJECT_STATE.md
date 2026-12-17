@@ -33,3 +33,5 @@ Phase 12 public context subset verified. Single primary institution, heuristic t
 Phase 13 local interface and fallback tested without a provider. External services disabled. Next isolated RL experiment.
 
 Phase 14 CPU bandit did not beat cash. No RL approval. Next test recovery under stress.
+
+Phase 15 local resilience checks passed. Next implement loopback monitoring and run a bounded operational check.

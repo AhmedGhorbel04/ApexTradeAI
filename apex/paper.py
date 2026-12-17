@@ -10,6 +10,7 @@ from dataclasses import asdict
 
 from .guard import FEE, Intent, decide, equity, validate_market
 from .market import DAY, MINUTE, PAIRS
+from .storage import publish
 
 
 def initial(balance):
@@ -48,6 +49,11 @@ def apply(state, pair, decision, now):
 
 
 def reconcile(state):
+    if (not set(state["positions"]).issubset(PAIRS)
+            or min(state["peak"],state["initial"],state["day_open"],state["equity"]) <= 0
+            or state["peak"] < state["equity"] or state["fees"] < 0
+            or not all(math.isfinite(state[k]) for k in ("initial","peak","day_open","equity","fees","cash"))):
+        raise ValueError("Invalid ledger")
     cost = sum(p["units"] * p["entry"] * (1+FEE) for p in state["positions"].values())
     if (not math.isclose(state["initial"] + state["realized"], state["cash"] + cost,
                          rel_tol=1e-10, abs_tol=1e-7) or state["cash"] < 0
@@ -68,12 +74,19 @@ def step(storage, snapshot, intents, vol, now, balance):
     quotes = validate_market(snapshot, now)
     cutoff = snapshot["cutoff_ms"]
     path = storage.data / "paper.sqlite"
+    marker = storage.data / "paper-head.json"
+    head = json.loads(marker.read_text()) if marker.exists() else None
+    if head and not path.is_file():
+        raise ValueError("Missing paper ledger")
     with closing(sqlite3.connect(path, timeout=2)) as db, db:
         db.execute("PRAGMA synchronous=FULL")
         db.execute("BEGIN IMMEDIATE")
         db.execute("CREATE TABLE IF NOT EXISTS cycles(t INTEGER PRIMARY KEY, state TEXT, audit TEXT)")
-        prior = db.execute("SELECT state FROM cycles ORDER BY t DESC LIMIT 1").fetchone()
+        prior = db.execute("SELECT state,t FROM cycles ORDER BY t DESC LIMIT 1").fetchone()
         state = json.loads(prior[0]) if prior else initial(balance)
+        if ((prior and state["cutoff"] != prior[1]) or
+                (head and (head["cutoff"] > state["cutoff"] or head["initial"] != state["initial"]))):
+            raise ValueError("Stale or mismatched ledger")
         reconcile(state)
         if state["cutoff"] == cutoff:
             return dict(duplicate=True, equity=state["equity"])
@@ -99,6 +112,7 @@ def step(storage, snapshot, intents, vol, now, balance):
             raise ValueError("Halted before commit")
         db.execute("INSERT INTO cycles VALUES(?,?,?)",
                    (cutoff, json.dumps(state, allow_nan=False), json.dumps(events, allow_nan=False)))
+    publish(marker,json.dumps(dict(initial=state["initial"],cutoff=cutoff)).encode())
     return dict(equity=state["equity"], pnl=state["pnl"], drawdown=state["drawdown"],
                 positions=len(state["positions"]), decisions={k:v["order"]["reason"] for k,v in events.items()})
 

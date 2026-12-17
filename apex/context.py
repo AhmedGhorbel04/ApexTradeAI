@@ -83,7 +83,7 @@ def collect(storage, source):
             if prior and 0 < b["observed"]-prior["observed"] <= 3600000:
                 b["change"] = b["depth_usdt"]/prior["depth_usdt"]-1
             books[p] = b
-        except (Exception,) as exc:
+        except Exception as exc:
             errors[p] = type(exc).__name__
     with requests.Session() as client:
         client.trust_env = False

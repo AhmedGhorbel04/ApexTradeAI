@@ -22,3 +22,4 @@
 - Added public depth checks and point-in-time macro event ingestion.
 - Isolated opt-in loopback council behind strict research schemas.
 - Evaluated a small risk-penalized contextual bandit and counted unfilled exits.
+- Tested abrupt termination, recovery and missing or inconsistent ledger vetoes.

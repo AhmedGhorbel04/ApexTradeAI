@@ -35,3 +35,5 @@ Study A acquisition plus full cached recheck 77.95 s, identical hashes, 495.7 KB
 59 tests in 1.487 s. Default council reports disabled. Tests used provider fixtures, no AI spend.
 
 61 tests in 1.479 s. Tests plus 202 evaluation episodes and control arms took 5.48 s.
+
+66 tests in 1.947 s. Forced child exit 77 with uncommitted transaction recovered original state. Tests plus live paper catch-up 8.60 s. Both pairs added 18 bars. Cash unchanged.
