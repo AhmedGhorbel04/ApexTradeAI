@@ -16,7 +16,7 @@ def main():
                                           "backfill", "study", "paper", "halt", "resume", "archive-b", "features",
                                           "models", "ensemble", "registry", "learning", "discover", "intervals",
                                           "context", "council", "episodes", "dashboard", "rehearse", "relative",
-                                          "backup", "forward", "observe", "stop-observer"),
+                                          "backup", "forward", "observe", "stop-observer", "archive-d", "allocation"),
                       nargs="?", default="sync")
     command = args.parse_args().command
     if command == "dashboard":
@@ -70,6 +70,20 @@ def main():
     done = Event()
     for sig in (signal.SIGINT, signal.SIGTERM):
         signal.signal(sig, lambda *_: done.set())
+    if command in ("archive-d","allocation"):
+        from .archive import ALLOCATION_START, backfill
+        with storage.lock("allocation"):
+            history = History(storage)
+            try:
+                if command=="allocation":
+                    from .allocation import study as compare_allocations
+                    print(json.dumps(compare_allocations(history)))
+                    return 0
+                result = backfill(history, Spot(), done.is_set, ALLOCATION_START)
+                print(json.dumps(result))
+                return int(bool(result.get("interrupted")))
+            finally:
+                history.db.close()
     with storage.writer(command) as interrupted:
         log = storage.logger()
         if interrupted:

@@ -48,3 +48,5 @@ The backup command uses SQLite online backups and a separate lock. It verifies o
 Use forward for protocol C status. No comparative access until 2027-01-15 00:00 UTC. Missing snapshots and disappearing symbols count against the screen. Only the scheduled end permits writing reports/study-C.json and no trading authorization follows.
 
 Start observe in another terminal for five-minute local reviews of the heartbeat, ledger, baseline results and daily backup. It writes reports/operations/latest.json, an hourly history, and first-window.json only after the rolling operational gate and checks pass. It also checks study C after the registered end. Use stop-observer to end this process. It cannot start the collector, submit orders, or clear a halt. No system service is installed.
+
+The completed allocation study used `archive-d` then `allocation`. Keep the sealed results. Use `scripts/verify_results.py` to reconcile them locally.

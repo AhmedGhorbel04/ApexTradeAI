@@ -73,6 +73,25 @@ def verify(root=ROOT):
         require(all(r.get("base",r)["net"]<=0 and r["adjusted_p"]==1 for r in records),
                 "Recheck decision")
         results[name] = len(records)
+    if (root/"data/study-D.json").exists():
+        d = json.loads((root/"reports/study-D.json").read_text())
+        seal = json.loads((root/"data/study-D.json").read_text())
+        require(hashlib.sha256(json.dumps(d,sort_keys=True).encode()).hexdigest()==seal["report"],
+                "Allocation record changed")
+        require(set(d["outcomes"])=={"parity","equal","minimum_variance","target"},"Allocation family")
+        for name,episodes in d["outcomes"].items():
+            require([e["day"] for e in episodes]==list(range(270,360)),"Allocation days")
+            require(all(len(e["weights"])==2 and min(e["weights"])>=0
+                        and max(e["weights"])<=0.8 and sum(e["weights"])<=1 for e in episodes),
+                    "Invalid capital funding")
+            stats = seal["comparison"][name]
+            for mode,metric in (("base","mean"),("stress","stress")):
+                value = math.fsum(e[mode]["net"] for e in episodes)/len(episodes)
+                require(math.isclose(value,stats[metric]),"Allocation mean mismatch")
+            missing = sum(e[k]["unresolved"] for e in episodes for k in ("base","stress"))
+            require(missing==stats["unresolved"] and not (missing and stats["follow_up"]),
+                    "Disallowed unresolved exits")
+        results["D"] = len(d["outcomes"])
     results["paper_cycles"] = check_ledger(root/"data/paper.sqlite")
     return results
 

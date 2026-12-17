@@ -16,3 +16,5 @@ archive-b collects the preceding 360 days in separate hourly pages. features use
 
 context collects top ten levels per side via Binance depth and two [Federal Reserve feeds](https://www.federalreserve.gov/feeds/feeds.htm) for monetary and banking releases. First receipt determines availability. Only event fingerprints, timing, category and simple signed title word counts persist. This is one institution without independent corroboration. No FinBERT deployment, crypto news archive or historical order-book simulation. Run caches snapshots for 15 minutes. Do not use this slow sample as execution data.
 data/universe/day-*.parquet preserves timestamped filtered USDT snapshots from scanner observation onward. As-of retrieval rejects later observations and expires old snapshots. This history excludes symbols that failed the contemporaneous filter.
+
+Study D uses the separate UTC interval [2023-12-12, 2024-12-06) for 17,280 hourly BTC and ETH records. Input digest `093c77459eabab35cabe2b2e42c9b0c6461213057556979592a1612bcbe6638e`. This interval is consumed.

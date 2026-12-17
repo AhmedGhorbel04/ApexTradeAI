@@ -26,10 +26,12 @@ def signal(name, closes):
     raise ValueError("Unknown benchmark")
 
 
-def simulate(pair, rows, strategy, first, stop, stress=1, *, targets=None):
+def simulate(pair, rows, strategy, first, stop, stress=1, *, targets=None, balance=10000):
     if not 21 <= first < stop <= len(rows) or stress not in (1, 2):
         raise ValueError("Replay bounds")
-    account = Account(10000, 0, 10000, 10000)
+    if not 0 < balance <= 10000:
+        raise ValueError("Invalid simulated funding")
+    account = Account(balance, 0, balance, balance)
     reasons = Counter()
     fills = []
     equity = account.cash
@@ -71,8 +73,8 @@ def simulate(pair, rows, strategy, first, stop, stress=1, *, targets=None):
         exposure += account.units * close / new
         returns.append(new / equity - 1)
         equity = new
-    return dict(net_marked_return=equity / 10000 - 1, drawdown=drawdown, fees=fees,
-                turnover=turnover / 10000, mean_exposure=exposure / (stop-first),
+    return dict(net_marked_return=equity / balance - 1, drawdown=drawdown, fees=fees,
+                turnover=turnover / balance, mean_exposure=exposure / (stop-first),
                 open_units=account.units, fills=fills, reasons=dict(reasons), returns=returns)
 
 

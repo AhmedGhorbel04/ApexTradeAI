@@ -18,3 +18,5 @@ apex.guard authorizes every virtual fill. Both assets count toward a conservativ
 
 Use intervals for descriptive split-calibrated absolute ridge residuals on B development. Train 90 days, calibrate until day 120, score to day 180. Skip 24 hours at each boundary and sample every six hours. Nominal 90% coverage fell to 89.09% of 55 high-volatility BTC windows and 77.78% of 45 ETH. No guarantee under dependence or drift. reports/intervals.json includes block risk on 179 daily asset returns for 3, 7 and 14-day blocks. These are asset scenarios, not portfolio results.
 apex.opportunities.rank excludes unvalidated, uncertain, stale or thin estimates before adjusting net edge for downside, volatility, quality, strategy reliability, regime, correlation and liquidity. There are currently no eligible estimates. The watchlist remains descriptive.
+
+Study D splits virtual funding before sizing each asset. No borrowing across accounts. Unused capital stays in cash. Unresolved exits incur a marking reserve and disqualify follow-up. No allocation policy has deployment rights.

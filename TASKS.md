@@ -24,3 +24,4 @@
 - [x] Implement C with tests for future rows, early access, missing endpoints and idempotent sealing.
 - [x] Automate checkpoint health, ledger integrity and prospective C scheduling. Real 24-hour and 30-day gates remain open.
 - [x] Register study D with a finite allocation family, delayed execution, rejection gates and a new historical interval.
+- [x] Evaluate and reconcile study D. Preserve unresolved exits and reject unqualified policies.

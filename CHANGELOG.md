@@ -33,3 +33,4 @@
 - Time-locked study C with censored outcomes and fixed four-way correction.
 - Started an independent local observer for scheduled integrity, uptime and prospective study checks.
 - Registered a disjoint costed two-asset allocation comparison before download.
+- Compared four costed portfolio rules and verified their sealed records.

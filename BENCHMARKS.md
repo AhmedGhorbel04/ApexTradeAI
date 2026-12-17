@@ -55,3 +55,5 @@ Phase 17 check at registration had 64 matching successful minutes without gaps. 
 
 84 tests in 3.157 s on Windows and 16.400 s via WSL. Observer standalone audit including startup took 1.15 s. First monitored review found no errors.
 Confirmed D ends exactly at B start with no temporal overlap. No D observations accessed before registration.
+
+Study D collected 17,280 hourly records in 16.03 s. Development and final evaluation took 3.312 s wall, 2.75 s CPU, 110.62 MiB peak working set on Windows. Windows 87 tests in 2.608 s, Ubuntu WSL 87 in 16.992 s. Independent report checker counted A 6, B 8 and D 4.
