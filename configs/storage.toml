@@ -1,0 +1,7 @@
+budget_mib = 10240
+reserve_mib = 20480
+cache_days = 7
+log_copies = 5
+rolling_checkpoints = 3
+history_minutes = 1440
+pages_per_cycle = 6

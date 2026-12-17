@@ -1,0 +1,96 @@
+"""Read-only Binance spot endpoints. Times are UTC milliseconds."""
+import math
+import time
+from dataclasses import dataclass
+
+import ccxt
+
+MINUTE = 60_000
+DAY = 1440 * MINUTE
+PAIRS = ("BTC/USDT", "ETH/USDT")
+
+
+def symbol(pair):
+    if pair not in PAIRS:
+        raise ValueError("Unsupported pair")
+    return pair.replace("/", "")
+
+
+def candle(raw):
+    t, o, h, low, c, v = raw[:6]
+    if type(t) is not int or t <= 0 or t % MINUTE:
+        raise ValueError("Invalid open time")
+    values = (o, h, low, c, v)
+    if any(type(x) not in (str, float, int) for x in values):
+        raise ValueError("Invalid number")
+    o, h, low, c, v = map(float, values)
+    if not (all(map(math.isfinite, (o, h, low, c, v))) and v >= 0
+            and 0 < low <= min(o, c) <= max(o, c) <= h):
+        raise ValueError("Invalid OHLCV")
+    return t, o, h, low, c, v
+
+
+@dataclass(frozen=True)
+class Quote:
+    observed_ms: int
+    bid: float
+    ask: float
+    bid_qty: float
+    ask_qty: float
+
+    def __post_init__(self):
+        if not (0 < self.bid <= self.ask and all(math.isfinite(x) and x > 0
+                for x in (self.ask, self.bid_qty, self.ask_qty))):
+            raise ValueError("Invalid quote")
+
+    @property
+    def spread_bps(self):
+        return 20_000 * (self.ask - self.bid) / (self.ask + self.bid)
+
+
+class Spot:
+    def __init__(self):
+        self._exchange = ccxt.binance({"enableRateLimit": True, "timeout": 10000})
+        self._exchange.urls["api"]["public"] = "https://data-api.binance.vision/api/v3"
+        self._exchange.session.trust_env = False
+        self.retry_after = 0.0
+
+    def _get(self, method, params):
+        if time.monotonic() < self.retry_after:
+            raise ccxt.RateLimitExceeded("Paused")
+        for delay in (1, 2, None):
+            try:
+                return method(params)
+            except (ccxt.RateLimitExceeded, ccxt.DDoSProtection):
+                headers = self._exchange.last_response_headers or {}
+                seconds = str(headers.get("Retry-After", ""))
+                self.retry_after = time.monotonic() + max(300, int(seconds) if seconds.isdigit() else 0)
+                raise
+            except ccxt.NetworkError:
+                if delay is None:
+                    raise
+                time.sleep(delay)
+
+    def cutoff(self):
+        ts = self._get(self._exchange.publicGetTime, {})["serverTime"]
+        if type(ts) is not int or abs(ts - time.time() * 1000) > 10000:
+            raise ValueError("Exchange clock mismatch")
+        return (ts - 2000) // MINUTE * MINUTE
+
+    def candles(self, pair, start, stop):
+        params = dict(symbol=symbol(pair), interval="1m", startTime=start, endTime=stop - 1,
+                      limit=(stop - start) // MINUTE)
+        rows = self._get(self._exchange.publicGetKlines, params)
+        if not isinstance(rows, list) or len(rows) > 1000:
+            raise ValueError("Unexpected klines")
+        for row in rows:
+            if row[6] != row[0] + MINUTE - 1:
+                raise ValueError("Wrong bar duration")
+        return rows
+
+    def quote(self, pair):
+        before = time.time_ns() // 1_000_000
+        raw = self._get(self._exchange.publicGetTickerBookTicker, {"symbol": symbol(pair)})
+        if raw["symbol"] != symbol(pair) or time.time_ns() // 1_000_000 - before > 5000:
+            raise ValueError("Quote delayed or mismatched")
+        return Quote(before, *(float(raw[k]) for k in ("bidPrice", "askPrice", "bidQty", "askQty")))

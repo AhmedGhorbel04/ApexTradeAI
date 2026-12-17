@@ -1,0 +1,7 @@
+# Market data
+
+CCXT Binance public spot adapter at https://data-api.binance.vision/api/v3 reads time, klines and ticker/bookTicker. BTCUSDT and ETHUSDT. No authentication. A minute is keyed by UTC open milliseconds. Require alignment, finite positive prices, valid extremes, nonnegative base volume, consistent duplicates and the entire requested range. Never fill gaps with invented candles. A two-second safety lag excludes forming bars. Reject server drift above ten seconds. Quote time is local request start, not an exchange event timestamp. Top of book alone cannot reconstruct fills.
+
+Daily Zstd Parquet partitions contain t, o, h, l, c, v. History.bars reads half-open ranges, grouping by UTC buckets of 1, 5, 15, 60, 240 or 1440 minutes. Call after successful sync. Default backfill 1440 minutes per pair. At most 500 rows per request, six pages per pair per cycle, fewer under disk pressure. One rate-limited adapter, two transient retries, minimum five-minute in-process pause on throttling. On reconnect, recheck anchored history and fill missing ranges.
+
+No historical depth, trade flow, global dominance, derivatives, liquidations, sentiment, on-chain, news or economic data ingested. Venue restrictions and outages can interrupt collection. Never route around restrictions.

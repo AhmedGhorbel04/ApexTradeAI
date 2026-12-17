@@ -1,0 +1,20 @@
+# ApexTrade AI
+
+Local public spot collector and research workspace. No exchange keys, orders or real trading. Use 64-bit CPython 3.13 on Windows or glibc Linux x86-64. From the project root run the launcher with one command.
+
+| Task | Windows | Linux |
+|---|---|---|
+| Install reviewed wheels | `scripts\apex.cmd setup` | `sh scripts/apex.sh setup` |
+| Offline verification | `scripts\apex.cmd test` | `sh scripts/apex.sh test` |
+| One live sync or recover gaps | `scripts\apex.cmd sync` | `sh scripts/apex.sh sync` |
+| Foreground monitoring | `scripts\apex.cmd run` | `sh scripts/apex.sh run` |
+| Last observation and disk | `scripts\apex.cmd status` | `sh scripts/apex.sh status` |
+| Request stop from another terminal | `scripts\apex.cmd stop` | `sh scripts/apex.sh stop` |
+
+Ctrl+C also requests shutdown. A request in progress can finish. Restart with run. A leftover marker triggers recovery logging. Status is a snapshot and a marker can outlive a process. Check timestamps. Sync returns 1 on an incomplete cycle. Repeat for large backfills. Check data source permissions for your location.
+
+## Storage
+
+Keep the checkout on D:/ApexTradeAI. Launchers set project-local temp and pip caches. Runtime also sets HF_HOME, TORCH_HOME, OLLAMA_MODELS and XDG_CACHE_HOME within the checkout. Source, .agents/skills, .venv and Git remain local to the checkout. No system environment changes. configs/storage.toml controls the logical data budget and free-space floor. Measured folders are data (daily Parquet and JSON state), .cache (including DuckDB spill and temporary work), reports, logs, checkpoints and models. Source and environment count against volume free space only.
+
+Automatic cleanup covers only .cache/scratch/apex-<32 lowercase hex>.tmp after seven days, rotating compressed collector logs and disposable checkpoints/rolling/step-<12 digits>.ckpt beyond the newest three. Keep approved artifacts outside those namespaces. Market history is retained. If storage admission fails, review usage and resume after making space. See PROJECT_STATE.md for current limitations.

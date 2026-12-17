@@ -1,0 +1,77 @@
+"""python -m apex [sync|run|stop|status]"""
+import argparse
+import json
+import signal
+import time
+from dataclasses import asdict
+from threading import Event
+
+from .storage import Storage, configure, publish
+
+
+def main():
+    configure()
+    args = argparse.ArgumentParser(description="ApexTrade public data collector")
+    args.add_argument("command", choices=("sync", "run", "stop", "status"), nargs="?", default="sync")
+    command = args.parse_args().command
+    storage = Storage()
+    stop = storage.data / "STOP"
+    snapshot = storage.data / "status.json"
+    if command == "stop":
+        stop.touch()
+        return 0
+    if command == "status":
+        print(json.dumps(dict(storage=storage.measure(), marker=(storage.data / "running.json").exists(),
+                              last_cycle=json.loads(snapshot.read_text()) if snapshot.exists() else None)))
+        return 0
+
+    from .history import History
+    from .market import PAIRS, Spot
+
+    done = Event()
+    for sig in (signal.SIGINT, signal.SIGTERM):
+        signal.signal(sig, lambda *_: done.set())
+    with storage.writer() as interrupted:
+        log = storage.logger()
+        if interrupted:
+            log.warning("Unclean exit detected, rechecking history")
+        stop.unlink(missing_ok=True)
+        source = Spot()
+        history = History(storage)
+        try:
+            while not done.is_set() and not stop.exists():
+                result = {"started": time.time(), "pairs": {}, "complete": False}
+                try:
+                    storage.maintain()
+                    storage.admit()
+                    cutoff = result["cutoff_ms"] = source.cutoff()
+                    for pair in PAIRS:
+                        if done.is_set() or stop.exists():
+                            break
+                        count, complete = history.sync(source, pair, cutoff)
+                        quote = source.quote(pair)
+                        result["pairs"][pair] = dict(inserted=count, complete=complete,
+                                                     quote=asdict(quote), spread_bps=quote.spread_bps)
+                    result["complete"] = (len(result["pairs"]) == len(PAIRS)
+                                          and all(p["complete"] for p in result["pairs"].values())
+                                          and time.time() * 1000 - cutoff < 90000)
+                except Exception as exc:
+                    result["error"] = type(exc).__name__
+                    log.error("Cycle suspended %s", result["error"])
+                result["storage"] = storage.measure()
+                payload = json.dumps(result, allow_nan=False)
+                publish(snapshot, payload.encode())
+                print(payload, flush=True)
+                log.info("Complete=%s", result["complete"])
+                if command == "sync":
+                    return 0 if result["complete"] else 1
+                deadline = time.monotonic() + 60
+                while time.monotonic() < deadline and not stop.exists() and not done.wait(1):
+                    pass
+        finally:
+            history.db.close()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
