@@ -30,6 +30,10 @@ nav{justify-content:flex-start;gap:8px}.alert{color:#ffc184}#msg:empty{display:n
 <canvas id="chart" width="1000" height="240" aria-label="Virtual equity history"></canvas><div class="row sub" id="times"></div></section>
 <section><h2>Risk &amp; policy</h2><div id="risk"></div></section></div>
 <section><div class="row"><h2>Spot markets</h2><small id="fresh"></small></div><div id="market"></div></section>
+ <details><summary>Trend confirmation &amp; research forecasts</summary>
+ <section><h2>Closed candle signals</h2><p id="sample"></p><div id="trend"></div></section>
+ <section><h2>Six-hour research forecasts</h2><p id="predicted"></p><div id="forecast"></div>
+ <p>Low entropy indicates a more decisive model. Accuracy requires separate evaluation. These estimates cannot submit orders.</p></section></details>
 <div class="grid"><section><h2>Paper account</h2><div id="positions"></div><h2>Recent fills</h2><div id="trades"></div></section>
 <section><h2>Research watchlist</h2><p id="observed"></p><div id="watch"></div></section></div>
 <div class="grid"><section><h2>Research &amp; validation</h2><div id="research"></div></section>
@@ -82,7 +86,12 @@ function render(d){
  text('soak',a.soak? a.soak.observed_minutes+' / '+a.soak.expected+' minutes · '+pct(a.soak.coverage)+' unique successful cycles · '+a.soak.halts+' halted · '+(e.verified?'Verified':'Pending'):'Awaiting a monitored run');
  text('checked','Observer · '+e.observer+' · '+when(e.observed*1000));
  text('audit',number(e.cycles,0)+' records checked · Backup '+(e.backup?'verified':'unconfirmed')+' · Forward screen '+(e.study_c||'unavailable'));
- text('issues',e.errors.concat(Object.keys(a).filter(k=>k.endsWith('_error'))).join(' · '));
+ text('issues',e.errors.concat(e.research_alerts||[],Object.keys(a).filter(k=>k.endsWith('_error'))).join(' · '));
+ const label=n=>n===1?'Up':n===-1?'Down':'Abstain';
+ text('sample',e.trends?'Observed '+when(e.trends.observed_ms):'No recent observation');
+ table('trend',['Market','1 min','5 min','15 min','Consensus'],Object.entries(e.trends?.pairs||{}).map(([p,v])=>[p,...['1','5','15'].map(k=>label(v.frames[k].direction)),label(v.consensus)]));
+ text('predicted',(e.forecast?'Through '+when(e.forecast.end):'No current forecast')+' · '+number(e.scored,0)+' scored windows in 30 days');
+ table('forecast',['Market','P(up)','Entropy (bits)','Mean move','Downside','Volatility'],Object.entries(e.forecast?.pairs||{}).map(([p,v])=>[p,pct(v.p_up),number(v.entropy,3),pct(v.mean),pct(v.downside),pct(v.volatility)]));
  table('board',['Version','Status','Stress net','Excess','Brier gain'],(b.models||[]).map(m=>[m.name,m.status,pct(m.stress),pct(m.excess),number(m.gain,5)]));
  table('zones',['Study','Pair','Regime','Ranked forecast errors'],(b.groups||[]).map(g=>[g.study,g.pair,g.regime,g.scores.map(([v,n])=>n+' '+number(v,5)).join('  ·  ')]));
  table('allocation',['Policy','Normal','Double cost','Open exits','Follow up'],Object.entries(e.allocation||{}).map(([name,v])=>[name.replaceAll('_',' '),number(v.mean*10000,3),number(v.stress*10000,3),v.unresolved,v.follow_up?'Yes':'No']));

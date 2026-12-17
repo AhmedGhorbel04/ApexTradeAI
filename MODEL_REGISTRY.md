@@ -11,3 +11,9 @@ Use registry after ensemble. data/research.sqlite records unique versions, evide
 Daily check compares 24 settled logistic squared errors against preceding 72. Increase above 0.12 schedules CPU training after a minimum three days, otherwise every 14 days. A 30-day rolling sample trains both baselines, stores validation scores and safe JSON logistic parameters. In rehearsal days 30–45, both series triggered at day 40. No activation. Overlapping targets and changing regimes complicate alarm interpretation.
 
 The dashboard ranks held-out direction Brier scores separately by study fingerprint, asset and market regime. The table is descriptive. It cannot select a winner, change research status or approve a trade.
+
+## Scheduled forecast evidence
+
+After 30 full live days the daily job saves logistic and ridge weights, scaling parameters and training prevalence as JSON. The observer accepts only a current-day training review and an artifact less than 14 days old, with matching version and digest. Record BTC and ETH forecasts during the first ten minutes of the 00, 08 and 16 UTC hours when data are fresh. Do not reconstruct missed issuance. The six-hour measurement begins at the open of the first full minute after issuance. This shifts the target slightly from the close-to-close training convention. The observer requires all 360 subsequent bars before scoring and retries missing settlements for 30 days.
+
+Brier errors use the training prevalence as a control. Also record absolute errors of the estimated return, negative part of return and root sum of squared hourly changes. Binary entropy describes decisiveness, without measuring calibration or model uncertainty. These estimates are research observations of asset changes. They have no deployment rights, simulated fills or implied portfolio returns. No real forward scores yet.

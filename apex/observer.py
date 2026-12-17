@@ -33,6 +33,11 @@ def inspect(storage, clock=time.time):
         # Optional research must not change operational eligibility.
         evidence["trend_error"] = type(exc).__name__
     try:
+        from .forecast import monitor as forecasts
+        evidence["forecast"] = forecasts(storage,clock)
+    except Exception as exc:
+        evidence["forecast_error"] = type(exc).__name__
+    try:
         evidence["checks"] = verify_results(storage.root)
     except (OSError, sqlite3.Error, ValueError, TypeError, KeyError) as exc:
         evidence["errors"]["audit"] = type(exc).__name__

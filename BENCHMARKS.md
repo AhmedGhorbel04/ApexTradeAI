@@ -71,3 +71,5 @@ Windows 103 tests passed in 2.926 s and Ubuntu WSL in 18.206 s. A deterministic 
 Windows 107 tests in 3.256 s, Ubuntu WSL in 19.314 s. Median 41.27 ms over 11 projection calls on local BTC and ETH partitions. First rising fixture was too smooth and triggered the uncertainty veto. Added explicit coverage for this case and confirmed a higher-variation trend.
 
 Windows 114 tests in 4.297 s and Ubuntu WSL in 20.050 s. Median supervisor disk and paper preflight 104.20 ms over eleven Windows checks with concurrent test workloads. The production paper restart had 91 healthy of 93 elapsed minutes and retained the previous cutoff.
+
+117 tests passed in 4.755 s on Windows and 20.659 s on Ubuntu WSL. JSON inference averaged 21.4 microseconds over 1,000 calls on an existing B development sample, excluding model training, feature construction and storage. Reconstructed estimates matched the pinned estimators to ten decimal places in a deterministic fixture. Edge rendered trend votes and the empty forecast state.

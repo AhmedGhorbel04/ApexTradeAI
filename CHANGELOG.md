@@ -41,3 +41,4 @@
 - Aligned repeated collection to UTC and consolidated restart instructions.
 - Added forward multi-timeframe trend diagnostics with causal time checks and delayed scoring.
 - Added supervised paper and observer launchers with bounded crash retries, ledger checks and persistent stop controls.
+- Linked scheduled logistic and ridge models to independent prospective forecast receipts and subsequent scoring.

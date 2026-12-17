@@ -36,7 +36,10 @@ def train(rows, peer):
     val, _ = matrix(rows, peer, end-24, end-6)
     truth = labels(rows, end-24, end)
     logit = models["logistic"]
+    ridge = models["ridge"]
     return dict(scores={k:score(v,truth) for k,v in predict(models,val).items()},
+                ridge=ridge[-1].coef_.tolist(),offset=ridge[-1].intercept_.tolist(),
+                prevalence=models["prevalence"].tolist(),
                 intercept=float(logit[-1].intercept_[0]), coef=logit[-1].coef_[0].tolist(),
                 center=logit[0].mean_.tolist(), scale=logit[0].scale_.tolist())
 

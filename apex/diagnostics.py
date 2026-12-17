@@ -54,6 +54,15 @@ def evidence(storage,now,load,running):
             info["observer"] = "Stale or inconsistent"
             return info
         info["errors"].extend(sorted(set(latest["errors"])|set(marker["errors"])))
+        info["research_alerts"] = [key for key in ("trend_error","forecast_error") if key in latest]
+        trends = (latest.get("trends") or {}).get("latest")
+        if trends and 0<=now*1000-trends["observed_ms"]<=360000:
+            info["trends"] = trends
+        forecast = latest.get("forecast") or {}
+        info["scored"] = forecast.get("recent_scored",0)
+        item = forecast.get("latest")
+        if item and item["research_only"] is True and item["observed"]<=now*1000<item["end"]:
+            info["forecast"] = item
         info.update(observed=latest["observed"],cycles=latest.get("checks",{}).get("paper_cycles"),
                     backup=bool(latest.get("backup")),study_c=latest.get("study_c"),
                     observer="Check alerts" if info["errors"] else "Current")
