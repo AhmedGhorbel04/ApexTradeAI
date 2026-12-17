@@ -16,3 +16,4 @@
 - [x] Register disjoint study B and protect final 60 days.
 - [x] Phase 5 prefix invariance and scanner rule ablations. Both ML4T skills recognized.
 - [x] Phase 6 fit training-only pipelines, test label purging and future insensitivity, compare probability and magnitude errors.
+- [x] Evaluate Phase 7 blends. No evidence of superior return. Keep allocation research offline.

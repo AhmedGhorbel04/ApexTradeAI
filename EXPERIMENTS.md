@@ -35,3 +35,7 @@ Dataset 141e065e7e4b281f98f62eb17132ed15d94242cc3f13282de6d58a7b70079b45. In fir
 | ETH 240 | .249845 | .253751 | .250352 |
 
 Lower is better. Only one fold beats prevalence. No strategy authorization.
+
+## B final, no qualifying model
+
+Sealed report a0c64e7da15c5648c51a5c6be7f0d815b5154ddae0d5cd9049d72c27d712b8d9. Final net percent after costs, logistic, forest, equal blend and regime blend respectively. BTC −0.37472, −0.15253, −0.10386, −0.10386. ETH −0.08367, −0.03555, −0.19593, −0.19593. All eight comparisons failed. No shadow candidate. Last six hours lack complete outcomes, hence no new targets. These hypothetical results do not establish future performance.

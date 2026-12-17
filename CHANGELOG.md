@@ -14,3 +14,4 @@
 - Registered model evaluation B with separate archive entry point.
 - Implemented causal regime features and ablations, pinned CPU model dependencies.
 - Benchmarked purged walk-forward probability, return, downside and volatility models.
+- Evaluated fixed and regime-weighted blends with delayed, costed replay.

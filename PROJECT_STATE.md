@@ -17,3 +17,5 @@ Study B registered before collecting older hourly data. Validate causal feature 
 Phase 5 passed prefix and screening diagnostics. Next train protocol B on expanding prefixes, keep days 300–359 untouched. 42 tests passed.
 
 Phase 6 baseline comparison completed. Only BTC fold 2 improved Brier. Next Phase 7 frozen blends, risk-capped replay and final B assessment. No promotion.
+
+Phase 7 evaluation completed, performance gate failed, cash retained. Both historical study holdouts consumed. Next build isolated challenger history and fail-safe rollback with fixture qualification only.

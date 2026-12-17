@@ -26,7 +26,7 @@ def signal(name, closes):
     raise ValueError("Unknown benchmark")
 
 
-def simulate(pair, rows, strategy, first, stop, stress=1):
+def simulate(pair, rows, strategy, first, stop, stress=1, *, targets=None):
     if not 21 <= first < stop <= len(rows) or stress not in (1, 2):
         raise ValueError("Replay bounds")
     account = Account(10000, 0, 10000, 10000)
@@ -38,7 +38,8 @@ def simulate(pair, rows, strategy, first, stop, stress=1):
     for i in range(first, stop):
         # Latest signal bar ends one full bar before the fill interval.
         window = rows[i-21:i-1]
-        target = signal(strategy, [r[4] for r in window])
+        target = (signal(strategy, [r[4] for r in window]) if targets is None
+                  else targets.get(i-2, False))
         t, o, high, low, close, volume = rows[i]
         if t // DAY != rows[i-1][0] // DAY:
             account = replace(account, day_open=equity)
