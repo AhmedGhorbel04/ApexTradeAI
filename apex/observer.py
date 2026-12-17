@@ -1,0 +1,83 @@
+"""Bounded local audits alongside the paper process. No orders or strategy changes."""
+import json
+import os
+import signal
+import sqlite3
+import time
+from threading import Event
+
+from scripts.check_uptime import assess
+from scripts.verify_results import verify as verify_results
+from .archive import digest
+from .forward import END, review
+from .history import History
+from .recovery import backup
+from .storage import Storage, configure, publish
+
+
+def inspect(storage, clock=time.time):
+    storage.admit()
+    folder = storage.root/"reports"/"operations"
+    folder.mkdir(parents=True,exist_ok=True)
+    now = int(clock())
+    evidence = dict(observed=now, uptime=assess(storage.root,now), errors={})
+    try:
+        evidence["checks"] = verify_results(storage.root)
+    except (OSError, sqlite3.Error, ValueError, TypeError, KeyError) as exc:
+        evidence["errors"]["audit"] = type(exc).__name__
+    try:
+        evidence["backup"] = digest(backup(storage,now))
+    except (OSError,sqlite3.Error,ValueError,RuntimeError,KeyError) as exc:
+        evidence["errors"]["backup"] = type(exc).__name__
+    if now*1000>=END:
+        history = History(storage)
+        try:
+            evidence["study_c"] = review(history)["status"]
+        except Exception as exc:
+            evidence["errors"]["study_c"] = type(exc).__name__
+        finally:
+            history.db.close()
+    else:
+        evidence["study_c"] = "pending"
+    evidence["storage"] = storage.measure()
+    evidence["verified_window"] = bool(evidence["uptime"]["passed"] and not evidence["errors"])
+    payload = json.dumps(evidence,allow_nan=False).encode()
+    publish(folder/"latest.json",payload)
+    bucket = folder/f"hour-{now//3600}.json"
+    if not bucket.exists():
+        publish(bucket,payload)
+    if evidence["verified_window"] and not (folder/"first-window.json").exists():
+        publish(folder/"first-window.json",payload)
+    return evidence
+
+
+def main():
+    configure()
+    storage = Storage()
+    done = Event()
+    for sig in (signal.SIGTERM,signal.SIGINT):
+        signal.signal(sig,lambda *_:done.set())
+    stop = storage.data/"STOP-OBSERVER"
+    marker = storage.data/"observer.json"
+    with storage.lock("maintenance"):
+        stop.unlink(missing_ok=True)
+        try:
+            while not done.is_set() and not stop.exists():
+                heartbeat = dict(pid=os.getpid(),time=int(time.time()))
+                try:
+                    result = inspect(storage)
+                    heartbeat["checks"] = result["checks"] if "checks" in result else {}
+                    heartbeat["errors"] = result["errors"]
+                except Exception as exc:
+                    heartbeat["errors"] = {"observer":type(exc).__name__}
+                publish(marker,json.dumps(heartbeat).encode())
+                print(json.dumps(heartbeat),flush=True)
+                deadline = time.monotonic()+300
+                while time.monotonic()<deadline and not done.wait(2) and not stop.exists():
+                    pass
+        finally:
+            marker.unlink(missing_ok=True)
+
+
+if __name__ == "__main__":
+    main()

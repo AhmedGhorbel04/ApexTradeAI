@@ -31,3 +31,4 @@
 - Added independently locked, integrity-checked local SQLite backups.
 - Registered first prospective, time-locked scanner comparison with missing-outcome bounds.
 - Time-locked study C with censored outcomes and fixed four-way correction.
+- Started an independent local observer for scheduled integrity, uptime and prospective study checks.

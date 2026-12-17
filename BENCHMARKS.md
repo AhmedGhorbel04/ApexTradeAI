@@ -52,3 +52,5 @@ Windows CPython 3.13 passed 69 tests in 2.847 s and WSL Ubuntu CPython 3.14 in 1
 Phase 17 check at registration had 64 matching successful minutes without gaps. No prospective comparisons made.
 
 82 tests in 3.139 s. Forward before start returned pending and zero finished windows. Live reconciliation now 66/66.
+
+84 tests in 3.157 s on Windows and 16.400 s via WSL. Observer standalone audit including startup took 1.15 s. First monitored review found no errors.

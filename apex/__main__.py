@@ -16,7 +16,7 @@ def main():
                                           "backfill", "study", "paper", "halt", "resume", "archive-b", "features",
                                           "models", "ensemble", "registry", "learning", "discover", "intervals",
                                           "context", "council", "episodes", "dashboard", "rehearse", "relative",
-                                          "backup", "forward"),
+                                          "backup", "forward", "observe", "stop-observer"),
                       nargs="?", default="sync")
     command = args.parse_args().command
     if command == "dashboard":
@@ -27,6 +27,13 @@ def main():
     stop = storage.data / "STOP"
     snapshot = storage.data / "status.json"
     halt = storage.data / "HALT"
+    if command=="observe":
+        from .observer import main as observe
+        observe()
+        return 0
+    if command=="stop-observer":
+        (storage.data / "STOP-OBSERVER").touch()
+        return 0
     if command == "forward":
         from .history import History
         from .forward import review
