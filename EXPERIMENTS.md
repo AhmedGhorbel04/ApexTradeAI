@@ -43,3 +43,7 @@ Sealed report a0c64e7da15c5648c51a5c6be7f0d815b5154ddae0d5cd9049d72c27d712b8d9. 
 ## Discovery v1
 
 Run discover for 12 combinations per pair over the first 180 development days of B. Trend, reversal or breakout with volume 0.8 or 1.2 times recent and optional peer-relative confirmation. Rank training net less drawdown over 120 days. Leave one day out, check 59 days plus stress, Holm across 24 tests. Three positive validation returns, none met all gates. Reused development data precludes independent validation. Do not rerun rejected ideas without new evidence. A finite grid avoids unbounded genetic or symbolic search and never loads generated code.
+
+## Experimental control
+
+episodes fits one-step Monte Carlo action values with bounded exploration on 120 B development days, with earlier cost and risk rules. After one gap day, 101 fixed 12-hour evaluation episodes per pair. Reward penalizes drawdown, turnover, exposure and unresolved exits. First tests found a wrong exposure key and actual data showed some exits could not fill. Fixed the key and report independent terminal marked returns with reserves and unresolved counts instead of compounding. Capped long had 3 unresolved BTC and 1 ETH exits. Learned policy stayed in cash. No improvement or authorization. No tuning on the final holdout. DQN and PPO would require a heavier sequential environment and additional evaluation. SAC does not match this binary action space.

@@ -23,3 +23,4 @@
 - [x] Evaluate interval coverage by regime and bootstrap asset risk. No interval approval.
 - [x] Validate depth snapshots and event time. Broader news and independent corroboration remain open.
 - [x] Validate offline council fallback, schema, no data leakage and cache. Real model evaluation pending local availability.
+- [x] Evaluate isolated one-step control baseline. Heavier RL deferred, no activation.

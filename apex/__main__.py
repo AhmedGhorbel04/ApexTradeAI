@@ -15,7 +15,7 @@ def main():
     args.add_argument("command", choices=("sync", "run", "stop", "status", "scan", "replay", "verify",
                                           "backfill", "study", "paper", "halt", "resume", "archive-b", "features",
                                           "models", "ensemble", "registry", "learning", "discover", "intervals",
-                                          "context", "council"),
+                                          "context", "council", "episodes"),
                       nargs="?", default="sync")
     command = args.parse_args().command
     storage = Storage()
@@ -67,7 +67,10 @@ def main():
             from .verify import verify
             history = History(storage)
             try:
-                if command == "intervals":
+                if command == "episodes":
+                    from .agent_lab import experiment as episodes
+                    print(json.dumps(episodes(history)))
+                elif command == "intervals":
                     from .uncertainty import assess
                     print(json.dumps(assess(history)))
                 elif command == "discover":

@@ -31,3 +31,5 @@ Phase 11 diagnostics completed. ETH misses nominal coverage. Treat forecasts as 
 Phase 12 public context subset verified. Single primary institution, heuristic tone, no news trading. Next optional local research provider interface.
 
 Phase 13 local interface and fallback tested without a provider. External services disabled. Next isolated RL experiment.
+
+Phase 14 CPU bandit did not beat cash. No RL approval. Next test recovery under stress.

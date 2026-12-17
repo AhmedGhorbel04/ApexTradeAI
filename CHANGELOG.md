@@ -21,3 +21,4 @@
 - Measured six-hour interval coverage and block sensitivity without activating signals.
 - Added public depth checks and point-in-time macro event ingestion.
 - Isolated opt-in loopback council behind strict research schemas.
+- Evaluated a small risk-penalized contextual bandit and counted unfilled exits.
