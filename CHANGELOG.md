@@ -27,3 +27,4 @@
 - Instrumented wall-clock reliability separately from accelerated simulation.
 - Verified Linux compatibility, added independent arithmetic checks and accelerated warm historical verification.
 - Archived screened universes and added conservative research scoring and relative-value diagnostics.
+- Cross-checked live health records against committed paper cycles.

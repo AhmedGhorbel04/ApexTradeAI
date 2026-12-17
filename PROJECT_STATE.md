@@ -15,3 +15,5 @@ Read AGENTS.md and TASKS.md, inspect local status, recent commits, origin visibi
 - Preliminary cross-check verifies seals, rejection rationale and cash reconciliation. This is a second implementation by the same developer, not an outside audit. Review TASKS.md before extending functionality.
 
 Both platforms passed 73 tests. AODE research includes a scoring function and costed triangular discrepancy screen. Neither has any approved live inputs. Seeded the screened archive from the last observed snapshot.
+
+Windows and Ubuntu WSL both passed 74 tests. Background dashboard and paper loop restarted on the updated collector. First twelve recorded minutes matched ledger entries. Next verify scripts/check_uptime.py at the end of the observation period.

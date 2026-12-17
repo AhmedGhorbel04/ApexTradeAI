@@ -18,3 +18,4 @@
 3. Check live training after 30 full UTC days. Require independent later data and a real shadow period before any noncash eligibility. Neither A nor B final data may be recycled. New hypotheses require a preregistered budget and a new sealed interval.
 4. Further research needs point-in-time broad universes, stronger microstructure and sentiment evidence, richer portfolio comparisons and ablations. Keep optional models offline unless verified free and safe. See KNOWN_ISSUES.md for scope.
 - [x] Archive forward screened snapshots and measure spread diagnostics. No pre-observation universe reconstructed.
+- [x] Added independent read-only reconciliation of actual heartbeats and ledger records.
