@@ -49,3 +49,4 @@ Windows CPython 3.13 passed 69 tests in 2.847 s and WSL Ubuntu CPython 3.14 in 1
 74 tests in 2.814 s Windows and 13.160 s WSL. First 12/12 heartbeat checks matched unique committed paper records on both systems.
 
 78 tests took 2.588 s on Windows and 16.534 s on Ubuntu WSL. Two online snapshot calls returned identical checksums, 66 ledger rows, 63 health minutes and five models, 114,688 bytes across three SQLite files.
+Phase 17 check at registration had 64 matching successful minutes without gaps. No prospective comparisons made.

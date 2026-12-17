@@ -19,3 +19,4 @@ Both platforms passed 73 tests. AODE research includes a scoring function and co
 Windows and Ubuntu WSL both passed 74 tests. Background dashboard and paper loop restarted on the updated collector. First twelve recorded minutes matched ledger entries. Next verify scripts/check_uptime.py at the end of the observation period.
 
 78 tests passed on Windows and Ubuntu WSL. First online snapshot at checkpoints/safety/utc-20804 independently reconciled. Existing writer left running, new daily backup hook loads at next restart.
+Study C registered for 2026-12-18 through 2027-01-15 UTC. Next implement the evaluation against point-in-time data with censoring, embargoed output and a fixed hypothesis family.

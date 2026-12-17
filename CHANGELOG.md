@@ -29,3 +29,4 @@
 - Archived screened universes and added conservative research scoring and relative-value diagnostics.
 - Cross-checked live health records against committed paper cycles.
 - Added independently locked, integrity-checked local SQLite backups.
+- Registered first prospective, time-locked scanner comparison with missing-outcome bounds.
