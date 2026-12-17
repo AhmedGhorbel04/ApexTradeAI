@@ -1,6 +1,7 @@
 """python -m apex [sync|run|stop|status]"""
 import argparse
 import json
+import os
 import signal
 import time
 from dataclasses import asdict
@@ -37,7 +38,7 @@ def main():
                                           "models", "ensemble", "registry", "learning", "discover", "intervals",
                                           "context", "council", "episodes", "dashboard", "rehearse", "relative",
                                           "backup", "forward", "observe", "stop-observer", "archive-d", "allocation",
-                                          "tail-risk"),
+                                          "tail-risk","watch-run","watch-observe"),
                       nargs="?", default="sync")
     command = args.parse_args().command
     if command == "dashboard":
@@ -45,6 +46,9 @@ def main():
         dashboard()
         return 0
     storage = Storage()
+    if command in ("watch-run","watch-observe"):
+        from .supervisor import main as supervise
+        return supervise(storage,command.removeprefix("watch-"))
     stop = storage.data / "STOP"
     snapshot = storage.data / "status.json"
     halt = storage.data / "HALT"
@@ -113,7 +117,9 @@ def main():
         log = storage.logger()
         if interrupted:
             log.warning("Unclean exit detected, rechecking history")
-        stop.unlink(missing_ok=True)
+        if os.environ.get("APEX_SUPERVISED")!="1":
+            with storage.lock("watch-run"):
+                stop.unlink(missing_ok=True)
         if command == "council":
             from .council import review
             print(json.dumps(review(storage)))

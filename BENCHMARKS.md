@@ -69,3 +69,5 @@ Windows 100 tests in 3.592 s, Ubuntu WSL in 18.217 s. First context partition 2,
 Windows 103 tests passed in 2.926 s and Ubuntu WSL in 18.206 s. A deterministic simulation of 1,440 wakeups with 650 ms lateness left 16 uncovered minutes under the previous relative cadence and zero with the UTC schedule. Real wall-clock verification remains pending.
 
 Windows 107 tests in 3.256 s, Ubuntu WSL in 19.314 s. Median 41.27 ms over 11 projection calls on local BTC and ETH partitions. First rising fixture was too smooth and triggered the uncertainty veto. Added explicit coverage for this case and confirmed a higher-variation trend.
+
+Windows 114 tests in 4.297 s and Ubuntu WSL in 20.050 s. Median supervisor disk and paper preflight 104.20 ms over eleven Windows checks with concurrent test workloads. The production paper restart had 91 healthy of 93 elapsed minutes and retained the previous cutoff.

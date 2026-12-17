@@ -40,3 +40,4 @@
 - Archived validated book metrics and event summaries in daily Zstd Parquet with causal lookups.
 - Aligned repeated collection to UTC and consolidated restart instructions.
 - Added forward multi-timeframe trend diagnostics with causal time checks and delayed scoring.
+- Added supervised paper and observer launchers with bounded crash retries, ledger checks and persistent stop controls.

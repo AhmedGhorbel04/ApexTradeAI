@@ -71,7 +71,9 @@ def main():
     stop = storage.data/"STOP-OBSERVER"
     marker = storage.data/"observer.json"
     with storage.lock("maintenance"):
-        stop.unlink(missing_ok=True)
+        if os.environ.get("APEX_SUPERVISED")!="1":
+            with storage.lock("watch-observe"):
+                stop.unlink(missing_ok=True)
         try:
             while not done.is_set() and not stop.exists():
                 heartbeat = dict(pid=os.getpid(),time=int(time.time()))

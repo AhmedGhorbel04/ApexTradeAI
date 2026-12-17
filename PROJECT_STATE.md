@@ -21,3 +21,5 @@ Phase 17 live observation is open. The first record was at 20:28 UTC. Only the c
 Windows and Ubuntu WSL passed 103 tests. Writer restarted with UTC scheduling. At 86 elapsed minutes the verifier counted 84 distinct healthy observations and no halt. Next check actual timestamps and continue causal market research while the 24-hour gate runs.
 
 107 tests passed on Windows and Ubuntu WSL. First trend snapshot stored at 1797544613741 ms UTC with two abstentions. Observer reconciled 92 paper cycles. Next inspect settled scores after at least one full hour, coverage and data gaps. Keep real-time acceptance separate.
+
+114 tests passed on both platforms. Switched to watch-run and watch-observe, with dashboard separate. The paper writer detected a repeat cutoff and recorded no duplicate. Observer reconciled 96 unique rows. Use supervised commands instead of standalone run and observe for automatic restart after an unexpected worker exit. Next check data/supervise-run.json and data/supervise-observe.json alongside the heartbeat and receipt.

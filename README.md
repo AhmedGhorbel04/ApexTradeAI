@@ -56,3 +56,9 @@ Expand Model leaderboard & regime scores or Portfolio allocation experiments on 
 `tail-risk` uses already cached development pages from archive-b and writes `reports/risk-development.json`. No network, portfolio changes or holdout scoring.
 
 The writer runs its first cycle immediately, then targets 15 seconds past each UTC minute. If an operation runs late, the scheduler avoids catch-up bursts. Real gaps and partial cycles remain in the reliability record.
+
+## Automatic worker recovery
+
+Launch `watch-run` and `watch-observe` in two project terminals instead of run and observe. Use the usual platform launcher. Keep dashboard in a separate terminal. An explicit launch consumes the previous stop request for its worker. The supervisor never clears HALT. Recovery preflights disk space, verifies the paper ledger if present and checks the local anchor. Unexpected nonzero exits retry after 10, 60 and 300 seconds. A run lasting 30 minutes resets the retry count. Clean exit, stop, emergency halt, failed preflight or exhausted retries end supervision. Check data/supervise-run.json and data/supervise-observe.json for the last 64 events each.
+
+The regular stop and stop-observer commands shut down the respective supervised workers. The dashboard Start button launches a standalone collector. Use the launchers to restore supervision after an intentional stop or reboot. No operating system service is installed.

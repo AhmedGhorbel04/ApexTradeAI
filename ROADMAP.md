@@ -25,3 +25,5 @@ Advance only after reproducible tests, resource checks and a private checkpoint.
 | 18 | Independent replication, performance and security review |
 
 Current status is summarized in PROJECT_STATE.md. Phase 7 and 14 performance gates failed and no dependent trading functionality was activated. Later modules can run isolated experiments and cash monitoring. Phase 17 wall-clock evidence remains pending. Preliminary Phase 18 checks are engineering diagnostics only.
+
+Phase 15 restart coverage now includes supervisor backoff and integrity refusal. Phase 17 remains open under supervised Windows paper monitoring. The Phase 18 review still needs longer operational records and independent replication.

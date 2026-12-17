@@ -21,3 +21,4 @@
 - [x] Dashboard observer status and regime scores. Measure conditional asset risk. Archive context with point-in-time checks.
 - [x] Replace cumulative sleep drift with UTC-aligned polling and preserve original failed and missing minutes.
 - [x] Save three closed trend frames for each pair and compare single-frame alerts against consensus on subsequent hourly moves.
+- [x] Exercise controlled process restarts, failure limits, stop and halt behavior, and the actual supervised workers.
