@@ -16,7 +16,7 @@ def main():
                                           "backfill", "study", "paper", "halt", "resume", "archive-b", "features",
                                           "models", "ensemble", "registry", "learning", "discover", "intervals",
                                           "context", "council", "episodes", "dashboard", "rehearse", "relative",
-                                          "backup"),
+                                          "backup", "forward"),
                       nargs="?", default="sync")
     command = args.parse_args().command
     if command == "dashboard":
@@ -27,6 +27,15 @@ def main():
     stop = storage.data / "STOP"
     snapshot = storage.data / "status.json"
     halt = storage.data / "HALT"
+    if command == "forward":
+        from .history import History
+        from .forward import review
+        history = History(storage)
+        try:
+            print(json.dumps(review(history)))
+        finally:
+            history.db.close()
+        return 0
     if command == "backup":
         from .recovery import backup
         print(json.dumps(backup(storage)))

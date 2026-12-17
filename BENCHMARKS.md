@@ -50,3 +50,5 @@ Windows CPython 3.13 passed 69 tests in 2.847 s and WSL Ubuntu CPython 3.14 in 1
 
 78 tests took 2.588 s on Windows and 16.534 s on Ubuntu WSL. Two online snapshot calls returned identical checksums, 66 ledger rows, 63 health minutes and five models, 114,688 bytes across three SQLite files.
 Phase 17 check at registration had 64 matching successful minutes without gaps. No prospective comparisons made.
+
+82 tests in 3.139 s. Forward before start returned pending and zero finished windows. Live reconciliation now 66/66.

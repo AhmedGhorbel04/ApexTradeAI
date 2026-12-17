@@ -20,3 +20,5 @@ Windows and Ubuntu WSL both passed 74 tests. Background dashboard and paper loop
 
 78 tests passed on Windows and Ubuntu WSL. First online snapshot at checkpoints/safety/utc-20804 independently reconciled. Existing writer left running, new daily backup hook loads at next restart.
 Study C registered for 2026-12-18 through 2027-01-15 UTC. Next implement the evaluation against point-in-time data with censoring, embargoed output and a fixed hypothesis family.
+
+82 Windows tests. Study C forward reports pending. No comparisons before 2027-01-15 UTC. Next automate read-only reliability evidence and C scheduling.

@@ -21,3 +21,4 @@
 - [x] Added independent read-only reconciliation of actual heartbeats and ledger records.
 - [x] Add daily local ledger, health and research snapshot verification without touching live records.
 - [x] Freeze study C before first evaluation boundary. Preserve screened archive and protect held-out comparisons.
+- [x] Implement C with tests for future rows, early access, missing endpoints and idempotent sealing.
