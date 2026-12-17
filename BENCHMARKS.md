@@ -39,3 +39,5 @@ Study A acquisition plus full cached recheck 77.95 s, identical hashes, 495.7 KB
 66 tests in 1.947 s. Forced child exit 77 with uncommitted transaction recovered original state. Tests plus live paper catch-up 8.60 s. Both pairs added 18 bars. Cash unchanged.
 
 67 tests in 2.516 s. Local HTTP integration rejected bad host and missing token. Edge rendered 1400px and 520px captures. Start returned HTTP 200 with fresh prices and both minute regimes. Stop accepted.
+
+68 offline tests passed in 2.591 s. Suite plus 720 simulated hours completed in 13.87 s. All 30 duplicates rejected. No changes to the live ledger from rehearsal.

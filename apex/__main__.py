@@ -15,7 +15,7 @@ def main():
     args.add_argument("command", choices=("sync", "run", "stop", "status", "scan", "replay", "verify",
                                           "backfill", "study", "paper", "halt", "resume", "archive-b", "features",
                                           "models", "ensemble", "registry", "learning", "discover", "intervals",
-                                          "context", "council", "episodes", "dashboard"),
+                                          "context", "council", "episodes", "dashboard", "rehearse"),
                       nargs="?", default="sync")
     command = args.parse_args().command
     if command == "dashboard":
@@ -71,7 +71,10 @@ def main():
             from .verify import verify
             history = History(storage)
             try:
-                if command == "episodes":
+                if command == "rehearse":
+                    from .soak import rehearsal as run_soak
+                    print(json.dumps(run_soak(history)))
+                elif command == "episodes":
                     from .agent_lab import experiment as episodes
                     print(json.dumps(episodes(history)))
                 elif command == "intervals":
@@ -115,6 +118,7 @@ def main():
         history = History(storage)
         try:
             while not done.is_set() and not stop.exists():
+                deadline = time.monotonic() + 60
                 result = {"started": time.time(), "pairs": {}, "complete": False}
                 try:
                     storage.maintain()
@@ -164,6 +168,13 @@ def main():
                     except Exception as exc:
                         result["context_error"] = type(exc).__name__
                         log.warning("Context unavailable %s", result["context_error"])
+                if command == "run":
+                    from .soak import record
+                    try:
+                        result["soak"] = record(storage, result)
+                    except Exception as exc:
+                        log.error("Health record failed %s", type(exc).__name__)
+                        result["health_error"] = type(exc).__name__
                 result["storage"] = storage.measure()
                 payload = json.dumps(result, allow_nan=False)
                 publish(snapshot, payload.encode())
@@ -171,7 +182,6 @@ def main():
                 log.info("Complete=%s", result["complete"])
                 if command in ("sync", "paper"):
                     return 0 if result["complete"] and (command == "sync" or "paper" in result) else 1
-                deadline = time.monotonic() + 60
                 while time.monotonic() < deadline and not stop.exists() and not done.wait(1):
                     pass
         finally:

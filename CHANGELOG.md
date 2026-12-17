@@ -24,3 +24,4 @@
 - Evaluated a small risk-penalized contextual bandit and counted unfilled exits.
 - Tested abrupt termination, recovery and missing or inconsistent ledger vetoes.
 - Added a local paper dashboard, market regimes and guarded process controls.
+- Instrumented wall-clock reliability separately from accelerated simulation.

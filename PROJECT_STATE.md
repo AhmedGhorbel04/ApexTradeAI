@@ -37,3 +37,5 @@ Phase 14 CPU bandit did not beat cash. No RL approval. Next test recovery under 
 Phase 15 local resilience checks passed. Next implement loopback monitoring and run a bounded operational check.
 
 Phase 16 dashboard verified on Windows Edge and live public data. Next instrument operational soak and independent replay audit.
+
+Phase 17 live observation started 2026-12-17 20:28 UTC. Initial fresh cash cycle passed. 24-hour reliability test pending. Use status and dashboard. Do not mistake the accelerated rehearsal for elapsed live operation.

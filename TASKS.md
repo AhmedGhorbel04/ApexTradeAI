@@ -26,3 +26,5 @@
 - [x] Evaluate isolated one-step control baseline. Heavier RL deferred, no activation.
 - [x] Inject database loss, corrupted state, memory and disk failures, crashes and stop persistence. Extended real-world soak outstanding.
 - [x] Phase 16 local display and controls with desktop and narrow-window checks.
+- [x] Accelerated 720-hour recovery rehearsal.
+- [ ] Verify 1,440 observed minutes and uptime, retain evidence and report outages.

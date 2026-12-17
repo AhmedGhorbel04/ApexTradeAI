@@ -34,6 +34,7 @@ nav{justify-content:flex-start;gap:8px}.alert{color:#ffc184}#msg:empty{display:n
 <section><h2>Research watchlist</h2><p id="observed"></p><div id="watch"></div></section></div>
 <div class="grid"><section><h2>Research &amp; validation</h2><div id="research"></div></section>
 <section><h2>System health</h2><div id="system"></div></section></div>
+<section><h2>Live reliability check</h2><p id="soak"></p></section>
 <details><summary>Collector logs</summary><pre id="logs"></pre></details>
 <p>All account values and fills are hypothetical. Market observations can be delayed. Research ranks cannot place orders.</p>
 </main>
@@ -71,6 +72,7 @@ function render(d){
  text('observed',when(d.watch_time)+' · descriptive only');table('watch',['Symbol','Score','Relative move'],d.watch.map(v=>[v.symbol,number(v.score,3),pct(v.relative)]));
  table('research',['Study','Status'],[['Baseline scenarios',d.archive.scenarios],['Model comparisons',d.models.tests],['Qualified challengers',d.models.shadow_candidates?.length],['Discovery trials',d.search.trials],['Prediction / confidence','No approved model'],['Fresh training days',a.learning?.full_days!=null?a.learning.full_days+' of 30':a.learning?.active]]);
  table('system',['Resource','Latest'],[['Host CPU',pct(r.cpu)],['Host memory',pct(r.ram)],['Managed files',number(r.used/1048576)+' MiB'],['Drive free',number(r.free/1073741824)+' GiB'],['Public market API',a.error||(a.complete?'Last request OK':'Unknown')],['Paper alerts',a.paper_error||'None'],['Feed errors',Object.keys(a.context?.errors||{}).join(', ')||a.context_error||'None']]);
+ text('soak',a.soak? a.soak.observed_minutes+' / '+a.soak.expected+' minutes · '+pct(a.soak.coverage)+' unique successful cycles · '+a.soak.halts+' halted · '+(a.soak.passed?'Passed':'Pending'):'Awaiting a monitored run');
  text('logs',d.logs.join('\n'));
 }
 let timer;async function refresh(){clearTimeout(timer);try{let r=await fetch('/api');if(!r.ok)throw Error();render(await r.json())}catch{text('status','Monitor unavailable · values may be stale')}timer=setTimeout(refresh,Number($('refresh').value)*1000)}
