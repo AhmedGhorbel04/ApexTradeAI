@@ -18,3 +18,5 @@ apex.market → apex.history → apex.replay with every simulated proposal evalu
 
 apex.paper persists state and both quote, intent, reason, fill, fee and volatility records in data/paper.sqlite keyed by UTC cutoff. Only a successful fresh cycle can enter the ledger. Errors suspend the cycle. Discretionary risk changes are excluded from the strategy interface.
 The optional observer holds a separate maintenance lock. It reads SQLite and sealed results, writes local inspection evidence, invokes the daily backup using an exclusive backup lock, and schedules the forward comparison after its observation window.
+
+Point histories share an atomic Parquet writer and separate directories. The collector owns universe and the observer owns context-history. A duplicate timestamp must match the first payload. Context may be used for offline measurements only.
