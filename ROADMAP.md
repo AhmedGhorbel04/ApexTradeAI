@@ -23,3 +23,5 @@ Advance only after reproducible tests, resource checks and a private checkpoint.
 | 16 | Loopback dashboard, storage, simulated P&L, status and safe controls |
 | 17 | Long paper soak with auditable downtime and veto records |
 | 18 | Independent replication, performance and security review |
+
+Current status is summarized in PROJECT_STATE.md. Phase 7 and 14 performance gates failed and no dependent trading functionality was activated. Later modules can run isolated experiments and cash monitoring. Phase 17 wall-clock evidence remains pending. Preliminary Phase 18 checks are engineering diagnostics only.

@@ -23,10 +23,11 @@ def check(pin):
                      if not f["yanked"] and f["filename"].endswith(".whl")
                      and any(x in f["filename"] for x in ("win_amd64", "manylinux", "none-any"))
                      and ("x86_64" in f["filename"] or "manylinux" not in f["filename"])
-                     and any(x in f["filename"] for x in ("cp313-", "abi3-", "py3-", "py2.py3-"))})
+                     and any(x in f["filename"] for x in ("cp313-", "cp314-", "abi3-", "py3-", "py2.py3-"))})
     if not hashes:
         raise ValueError(f"No wheels for {pin}")
-    marker = {"winloop": ' ; sys_platform == "win32"', "uvloop": ' ; sys_platform == "linux"'}
+    marker = {"winloop": ' ; sys_platform == "win32"', "uvloop": ' ; sys_platform == "linux"',
+              "coincurve": ' ; python_version < "3.14"'}
     return " ".join([pin + marker.get(name, ""), *hashes])
 
 
@@ -49,6 +50,12 @@ def main():
             if item["download_info"]["archive_info"]["hashes"]["sha256"] not in output:
                 raise ValueError("Unknown wheel")
         LOCK.write_text(output, newline="\n")
+    elif sys.argv[1:] == ["--refresh-wheels"]:
+        # Keep the reviewed version set. Never include unreviewed package names.
+        mapping = {s.split()[0]:s for s in output.splitlines()}
+        for path in locks:
+            updated = [mapping[s.split()[0]] for s in path.read_text().splitlines()]
+            path.write_text("\n".join(updated)+"\n", newline="\n")
     elif sorted(output.splitlines()) != sorted(lines):
         raise ValueError("Wheel set changed, review lock")
     print(len(pins), "releases checked")

@@ -1,6 +1,8 @@
 # ApexTrade AI
 
-Local public spot collector and research workspace. No exchange keys, orders or real trading. Use 64-bit CPython 3.13 on Windows or glibc Linux x86-64. From the project root run the launcher with one command.
+Local public spot collector, simulation and research workspace. Cash is the only approved policy. No exchange keys or real trading. Use 64-bit CPython 3.13 on Windows or CPython 3.13 or 3.14 on glibc Linux x86-64. Linux setup uses .venv-linux unless an existing Linux .venv is available. Never start two OS writers on a shared checkout.
+
+Start with setup and test, then dashboard. The dashboard opens at http://127.0.0.1:8787/ in a browser on this machine. Use the same launcher with a command name below. Use the environment's Python for scripts/verify_results.py to check local reports and paper reconciliation. Historical research commands need the writer lock. Run them when the collector is stopped.
 
 | Task | Windows | Linux |
 |---|---|---|

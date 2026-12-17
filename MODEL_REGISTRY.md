@@ -1,6 +1,6 @@
 # Model registry
 
-No trained, deployed or approved model. Future entries need code, dataset fingerprint, time splits, seed, parameters, calibration, costs, uncertainty, validation results, approval and rollback history.
+Several models were trained for research. None is approved for paper execution. Retain code, dataset fingerprint, time splits, seed, parameters, calibration, costs, uncertainty, validation results and transition history.
 
 ## B1 · research only
 

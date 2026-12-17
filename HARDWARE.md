@@ -5,3 +5,5 @@ Inspected before installation on 2026-12-17 UTC. Windows 11 x64 build 26300, Int
 64-bit CPython 3.13.5, Git 2.49.0.windows.1, gh 2.108.0, Codex CLI 0.178.0, Docker CLI 29.8.1, Node 22.16.0 and RTK on PATH. No uv, gcc, pip-audit or gitleaks on PATH. Avoid the separate 32-bit Python 3.10. Require prebuilt wheels for native modules. System Python and developer tools already on C: stay there.
 
 Start with one collector, DuckDB with two threads and a 256 MiB buffer limit, one CPU research job at a time, no local LLM or GPU training. Measure resident memory separately from database limits. Reserve 20 GiB free and cap managed data at 10 GiB initially. Recheck headroom at runtime.
+
+Ubuntu WSL x86-64 provides Python 3.14.4 without system pip or ensurepip. Local .venv-linux on D: uses a verified pip wheel and CPython 3.14 wheel hashes. No Linux OS packages or C: applications installed. Existing WSL system remains in its original location.

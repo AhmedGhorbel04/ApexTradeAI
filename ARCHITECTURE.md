@@ -14,6 +14,6 @@ One local Python process owns collection. CCXT supplies public spot requests. Du
 
 ## Implemented research path
 
-apex.market → apex.history → apex.replay with every simulated proposal evaluated by apex.risk. No model has write access to limits. apex.scanner is a separate descriptive screen. apex.statistics processes daily net returns offline only. apex.storage controls disk admission and writer exclusion. No paper account yet.
+apex.market → apex.history → apex.replay with every simulated proposal evaluated by apex.risk. No model has write access to limits. apex.scanner is a separate descriptive screen. apex.statistics processes daily net returns offline only. apex.storage controls disk admission and writer exclusion. apex.archive stores immutable hourly research pages. apex.guard and apex.paper own the separate virtual account.
 
 apex.paper persists state and both quote, intent, reason, fill, fee and volatility records in data/paper.sqlite keyed by UTC cutoff. Only a successful fresh cycle can enter the ledger. Errors suspend the cycle. Discretionary risk changes are excluded from the strategy interface.

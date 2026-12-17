@@ -1,30 +1,19 @@
-# Tasks
+# Persistent tasks
 
-- [x] Inspect hardware, Git and existing private origin. Audit ML4T guides and dependency metadata. Pin isolated environment.
-- [x] Verify incremental public BTC and ETH data, UTC aggregates, storage, lock, restart and gap recovery.
-- [x] Measure bulk spot snapshot filtering, abstention and caching. No predictive validation.
-- [x] Run fixed development benchmarks with delayed fills, independent single-asset limits and doubled costs.
-- [x] Test moving-block statistics on synthetic returns.
-- [x] Extend initial history backwards, hash a UTC day, check ten native aggregate samples, add passive price comparison, round-trip metrics, purged split and Holm helpers.
-- [ ] Phase 3 in progress. Preregister horizons, costs, strategy family, required history, block lengths and a new untouched test interval before running statistical comparisons. Preserve the frozen dataset. Add a bounded resumable older-history job with daily hashes and profile multi-month sync.
-- [ ] Validate a passive total-return benchmark after costs and evaluate independent chronological folds with multiple-testing correction. Require sufficient history before inference.
-- [ ] Validate multi-asset risk, correlated exposure, persistent paper ledger, exact-once recovery and kill switch before any autonomous paper proposals.
-- [ ] Follow ROADMAP.md for regimes, prediction, shadow competition, allocation, retraining, wider opportunity discovery, monitoring and soak tests. Verify Linux startup and skill discovery.
-- [x] Register hourly study A before downloading candidate data.
-- [x] Phase 3 study A with sealed hourly archive, purged folds, final costed tests and family correction. No promotion.
-- [x] Phase 4 transaction, veto, correlation cap, duplicate, loss lock, halt, and restart tests.
-- [x] Register disjoint study B and protect final 60 days.
-- [x] Phase 5 prefix invariance and scanner rule ablations. Both ML4T skills recognized.
-- [x] Phase 6 fit training-only pipelines, test label purging and future insensitivity, compare probability and magnitude errors.
-- [x] Evaluate Phase 7 blends. No evidence of superior return. Keep allocation research offline.
-- [x] Import B1 challengers, test synthetic shadow, retirement and rollback. Real shadow deployment pending eligibility.
-- [x] Phase 9 schedule, drift, cooldown and replay recovery. Live 30-day observation window pending.
-- [x] First bounded hypothesis search. Do not recycle unsuccessful trials or inspect sealed final periods.
-- [x] Evaluate interval coverage by regime and bootstrap asset risk. No interval approval.
-- [x] Validate depth snapshots and event time. Broader news and independent corroboration remain open.
-- [x] Validate offline council fallback, schema, no data leakage and cache. Real model evaluation pending local availability.
-- [x] Evaluate isolated one-step control baseline. Heavier RL deferred, no activation.
-- [x] Inject database loss, corrupted state, memory and disk failures, crashes and stop persistence. Extended real-world soak outstanding.
-- [x] Phase 16 local display and controls with desktop and narrow-window checks.
-- [x] Accelerated 720-hour recovery rehearsal.
-- [ ] Verify 1,440 observed minutes and uptime, retain evidence and report outages.
+## Verified
+
+- [x] Inventory, private Git, local skills, dependency locks and D: environment. Windows and WSL test runs.
+- [x] Incremental spot data, UTC aggregation, daily hashes, gap recovery and broad cached scanner.
+- [x] Study A fixed baselines, independent final folds and cost stress. Rejected all noncash rules.
+- [x] Multi-asset paper accounting, simulated risk limits, duplicate, outage, halt and crash tests.
+- [x] Study B causal features, diagnostics, logistic and forest comparisons, ensemble and allocation research. Performance gate failed. Preserve cash.
+- [x] Challenger history, synthetic shadow and rollback tests, controlled training rehearsal, 24-trial discovery and uncertainty diagnosis.
+- [x] Initial public macro and book context, disabled local advisory adapter, isolated bandit trial and local dashboard.
+- [x] Accelerated cash rehearsal and preliminary performance measurements.
+
+## Open, in dependency order
+
+1. Monitor the Phase 17 wall-clock test via status. Record outage minutes and duplicate or missed cutoffs. Verify the running release and preserve health.sqlite. Do not claim an operational pass from a replay.
+2. After the observation gate, rerun both native test suites and scripts/verify_results.py and inspect resource trends. Record final audit status. Seek independent replication before claims. No bypass of failed performance gates.
+3. Check live training after 30 full UTC days. Require independent later data and a real shadow period before any noncash eligibility. Neither A nor B final data may be recycled. New hypotheses require a preregistered budget and a new sealed interval.
+4. Further research needs point-in-time broad universes, stronger microstructure and sentiment evidence, richer portfolio comparisons and ablations. Keep optional models offline unless verified free and safe. See KNOWN_ISSUES.md for scope.

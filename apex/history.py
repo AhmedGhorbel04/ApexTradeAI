@@ -1,4 +1,5 @@
 """One canonical Parquet file per UTC day and pair. Single writer required."""
+import hashlib
 import json
 import os
 
@@ -11,6 +12,7 @@ from .storage import publish
 class History:
     def __init__(self, storage):
         self.storage = storage
+        self._validated = {}
         self.db = duckdb.connect(config={"threads": 2, "memory_limit": "256MB",
                                          "autoload_known_extensions": False,
                                          "autoinstall_known_extensions": False,
@@ -65,6 +67,14 @@ class History:
         publish(anchor, json.dumps(dict(start=start, end=stop)).encode())
         inserted = 0
         for day in range(start // DAY, (stop - 1) // DAY + 1):
+            # Reuse only a full UTC day whose bytes we verified in this process.
+            path = self.path(pair, day)
+            full = (day+1)*DAY <= stop
+            if full and path.exists() and path in self._validated:
+                with path.open("rb") as handle:
+                    if hashlib.file_digest(handle, "sha256").digest() == self._validated[path]:
+                        continue
+            self._validated.pop(path, None)
             records = self.day(pair, day)
             if any(t >= stop for t in records):
                 raise ValueError("Future candle in cache")
@@ -93,6 +103,9 @@ class History:
                 inserted += len(new)
                 pages -= 1
                 cursor = until
+            if full and len(records)==1440:
+                with path.open("rb") as handle:
+                    self._validated[path] = hashlib.file_digest(handle, "sha256").digest()
         return inserted, True
 
     def bars(self, pair, start, stop, minutes=1):

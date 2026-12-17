@@ -1,0 +1,81 @@
+"""Read-only cross-check independent of the trading, training and simulation code."""
+import hashlib
+import json
+import math
+import sqlite3
+from contextlib import closing
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def require(test, message):
+    if not test:
+        raise ValueError(message)
+
+
+def check_ledger(path):
+    positions = {}
+    cash = None
+    count = 0
+    with closing(sqlite3.connect(path.as_uri()+"?mode=ro",uri=True)) as db:
+        db.execute("BEGIN")
+        require(db.execute("PRAGMA quick_check").fetchone()[0]=="ok","Database corruption")
+        last = 0
+        for t,encoded,audit in db.execute("SELECT t,state,audit FROM cycles ORDER BY t"):
+            state,events = json.loads(encoded),json.loads(audit)
+            if cash is None:
+                cash = state["initial"]
+            require(t>last and t==state["cutoff"] and t%60000==0,"Bad chronology")
+            require(set(events)=={"BTC/USDT","ETH/USDT"},"Bad market coverage")
+            last = t
+            for p,e in events.items():
+                order = e["order"]
+                price,qty = order["price"],order["units"]
+                require(math.isclose(e["fee"],abs(qty*price)*0.001),"Fee mismatch")
+                if qty:
+                    side = "ask" if qty>0 else "bid"
+                    reference = e["quote"][side]*(1+math.copysign(0.0005,qty))
+                    require(math.isclose(price,reference),"Unexpected simulated price")
+                cash -= price*qty+e["fee"]
+                positions[p] = positions.get(p,0)+qty
+                require(positions[p]>=0 and cash>=0,"Borrowing")
+                recorded = state["positions"].get(p,{}).get("units",0)
+                require(math.isclose(positions[p],recorded),"Position mismatch")
+            value = cash+sum(positions[p]*e["quote"]["bid"] for p,e in events.items())
+            require(math.isclose(cash,state["cash"]) and math.isclose(value,state["equity"]),"Equity mismatch")
+            count += 1
+    require(count>0,"Empty ledger")
+    return count
+
+
+def verify(root=ROOT):
+    results = {}
+    for name in ("A","B"):
+        filename = f"study-{name}.json"
+        content = json.loads((root/"reports"/filename).read_text())
+        seal = json.loads((root/"data"/filename).read_text())
+        require(hashlib.sha256(json.dumps(content,sort_keys=True).encode()).hexdigest()==seal["report"],
+                "Changed study")
+        if name=="A":
+            records = [s for s in content["folds"] if "adjusted_p" in s]
+            require(len(content["folds"])==64 and len(records)==6,"Unexpected study A count")
+            for r in records:
+                fee, slip = 0.001*r["stress"],0.0007*r["stress"]
+                independent = (1+r["passive_price_change"])*(1-fee)/(1+fee)*(1-slip)/(1+slip)-1
+                require(math.isclose(independent,r["passive_net"],abs_tol=1e-12),"Passive return mismatch")
+        else:
+            records = [v for f in content if f["training_days"]==300 for v in f["candidates"].values()]
+            require(len(content)==6 and len(records)==8,"Unexpected study B count")
+            for r in records:
+                require(sum(b["count"] for b in r["calibration"])==r["count"],"Calibration mismatch")
+        # Validate the rejection rationale for these specific immutable studies.
+        require(all(r.get("base",r)["net"]<=0 and r["adjusted_p"]==1 for r in records),
+                "Recheck decision")
+        results[name] = len(records)
+    results["paper_cycles"] = check_ledger(root/"data/paper.sqlite")
+    return results
+
+
+if __name__ == "__main__":
+    print(json.dumps(verify()))
