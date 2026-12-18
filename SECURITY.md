@@ -22,3 +22,5 @@ The scheduled task uses the current interactive token, limited run level, fixed 
 Read the [Microsoft task registration reference](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks-create) for interactive limited tasks. Observed the ApexTradeAI registration with an interactive token and IgnoreNew instance policy. Static inventory checks reject certain unsafe call names and direct dependencies and require the empty approval set. These checks are intentionally narrow. They do not prove absence of arbitrary code paths or replace code review.
 
 Optional spot aggregate reads use CCXT public GET for two fixed pairs, seven bounded page calls per pair per minute plus connector retries. Keep Parquet and integrity receipts local. A digest detects accidental modification, not a hostile local user able to rewrite both files. No scheduled calls or trading permissions.
+
+H1 reads only the three fixed public ticker symbols. Stop the sample burst on any transport or schema error and keep the failure. Do not replace missing sealed samples. The report cannot authorize a paper order.

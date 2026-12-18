@@ -95,3 +95,5 @@ Spot flow sample at 2026-12-18 02:20 UTC. BTC 3,256 and ETH 1,381 aggregate reco
 Readiness CLI 0.886 s with 215 reconciled cash cycles. 210 distinct successes in 393 elapsed minutes with 182 missing and no halt. No full fresh UTC day yet. Windows 150 tests in 5.917 s and WSL 150 in 26.184 s. Matrix inventory covers 110 code, config and test files.
 
 G1 Windows focused tests plus cold study 7.250 s, saved fold recheck 3.145 s. 153 tests passed on Windows in 5.769 s and WSL in 26.206 s. The independent checker reconciled 219 cash cycles.
+
+H1 Windows pilot 17.439 seconds for 12 reads. Saved evidence SHA recheck 1.139 s including output filter. Windows 157 tests in 6.005 s, WSL 157 in 26.651 s. Verified 227 cash cycles. Matrix accounts for 114 project source, test and configuration files.

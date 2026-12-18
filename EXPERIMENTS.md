@@ -136,3 +136,7 @@ Zero of 30 comparisons passed correction. The original inputs remain unchanged. 
 ## G1 · delayed calibration
 
 Across 1,170 non-overlapping six-hour labels within six development folds, rolling 90% intervals reduced mean width from 5.1593 to 4.7289 percentage points. Coverage fell from 91.28% to 90.43%. Downside misses changed from 46 to 45 and upside misses from 56 to 67. Mean interval score improved from 0.073706 to 0.072955, with gains on three folds. Two ETH windows covered only 88.2%. Direction Brier worsened from 0.256520 to 0.256922 with online adjustment. Best adjusted p about 0.06. No significant improvement in 12 comparisons and no model change. Synchronized asset outcomes can be dependent. No independence or future coverage guarantee. Run `python -m apex.calibration` after E1 to verify the archived evidence.
+
+## H1 · public triangle quotes
+
+Twelve three-symbol public book responses produced four sets. One exceeded the one-second request limit and stayed in the data as slow. Three sets yielded six directional observations. Same-receipt raw differences were all negative. The highest delayed raw difference was +2.26 bps, falling to −42.66 bps after assumed costs and −87.42 bps under double cost. All costed differences were negative. These are arithmetic screens, with no fill, profit or statistical evidence. A single response cannot establish simultaneous exchange timestamps. No tick rounding, order queue, partial fill, residual inventory or cross-venue transfer simulation. Check the fixed retained inputs with `python -m apex.triangle`.

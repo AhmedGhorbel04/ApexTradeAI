@@ -28,3 +28,5 @@ The observer reads three contiguous local scanner snapshots spaced 4–8 minutes
 The streaming diagnostic uses 12/26 close EMAs and a nine-step signal, a 20-close population standard deviation and two-standard-deviation bands, and fourteen-period smoothed directional movement. ADX is a fraction. The first 48 bars initialize the stream. Hourly gaps invalidate the sequence.
 
 `apex.flow` uses the [Binance spot aggregate trades endpoint](https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market) on the existing public data host. Buyer as maker means seller initiated. Aggregate records can combine multiple fills. Use actual receipt time for availability. Reject a partial minute, gaps, ambiguous saturation or a mismatch with stored OHLCV. This sample cannot establish historical fills or an edge.
+
+H1 uses the existing public spot ticker/bookTicker route with a fixed three-symbol list. ETHBTC is a research cross only. Store the request and receipt clock bounds and best bid, ask and sizes under reports/H1. No continuous calls or change to the collector universe.

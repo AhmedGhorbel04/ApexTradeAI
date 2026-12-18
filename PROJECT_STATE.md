@@ -51,3 +51,5 @@ Public aggregate trade sample verified for both assets at 2026-12-18 02:20 UTC. 
 At 03:00 UTC the separate audit, backup, watchdog, observer and collector checks passed. The rolling window and complete training days did not. Recheck with the project Python and -m apex.readiness. Use the 145-row matrix and TASKS.md to distinguish pending engineering from prospective measurements. Never change deployment on a time check.
 
 G1 reproduced the E1 baseline and rejected adaptation. Only three of six interval scores improved and none passed Holm. Keep the current forecaster unchanged. Review risk and data readiness independently.
+
+H1 finished. No quote path remained positive after cost assumptions. No change to the two paper symbols. Next check -m apex.readiness, inspect prospective trend coverage without looking at C comparisons, then follow TASKS.md. Live monitoring runs outside Codex. See REQUIREMENTS_MATRIX.md for limitations. All 157 tests passed on both platforms.

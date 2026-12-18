@@ -121,6 +121,10 @@ class Spot:
     def tickers(self):
         return self._get(self._exchange.publicGetTicker24hr, {})
 
+    def triangle_quotes(self):
+        return self._get(self._exchange.publicGetTickerBookTicker,
+                         {"symbols":'["BTCUSDT","ETHBTC","ETHUSDT"]'})
+
     def quote(self, pair):
         before = time.time_ns() // 1_000_000
         raw = self._get(self._exchange.publicGetTickerBookTicker, {"symbol": symbol(pair)})

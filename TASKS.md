@@ -39,3 +39,4 @@
 - [x] Reconcile a sample of historical trades, reject gaps, malformed fields and changed digests, and confirm cached restart.
 - [x] Independently verify operating evidence and actual closed training partitions without opening C or touching strategy permissions.
 - [x] Check delayed online calibration against fixed forecasts, including prefix perturbation and tail misses.
+- [x] Check both directions of a public spot quote triangle, including depth limits, elapsed time and stressed costs.

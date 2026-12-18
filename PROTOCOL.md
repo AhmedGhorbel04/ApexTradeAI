@@ -39,3 +39,7 @@ Development B days 0–259 only. Use E's three chronological folds and purged tr
 ## G · delayed calibration challenge
 
 Development-only B days 0–259, six E folds. Refit full fixed logistic and ridge on training prefixes and verify E1 Brier and interval coverage. Sample every sixth hour. Compare fixed 90% symmetric bands to a rolling absolute-error radius with the same number of calibration residuals. Compare fixed direction probabilities with an online logistic intercept correction starting at zero, step 0.1 and bound ±1. At issue i only release test outcomes through i−2, allowing one additional six-hour delay after label maturity. Reset each fold. Measure coverage, width, both tails, Brier and mean interval score (width plus 20 times distance outside). Compare loss improvements with 4 and 12 observation circular blocks, 2,000 draws and Holm across 12 challenges. No optimization, deployment or final data.
+
+## H · quote consistency pilot
+
+Collect four sets of three public book-ticker snapshots for BTCUSDT, ETHBTC and ETHUSDT one second apart or slower. Inspect each direction at the first receipt and at consecutive receipts for successive legs. Require request times no longer than one second and report gaps over five seconds as unavailable. Compute raw bid/ask discrepancy and a 10 USDT depth screen with at most 5% of each side, 10 bps fees and 5 bps impact per conversion, then double costs. Retain unavailable samples. No significance test, fills, asset eligibility or profit inference. No retrospective selection.
