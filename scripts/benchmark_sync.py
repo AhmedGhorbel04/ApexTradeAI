@@ -10,12 +10,14 @@ from apex.market import DAY, MINUTE, PAIRS
 from apex.storage import Policy, Storage, configure
 
 
-def benchmark():
+def benchmark(days=60):
+    if type(days) is not int or not 1<=days<=60:
+        raise ValueError("Invalid benchmark window")
     configure()
     with tempfile.TemporaryDirectory() as tmp:
-        history = History(Storage(Path(tmp),Policy(history_minutes=60*1440)))
+        history = History(Storage(Path(tmp),Policy(history_minutes=days*1440)))
         try:
-            for d in range(20000,20060):
+            for d in range(20060-days,20060):
                 rows = {t:(t,100,101,99,100+0.001*(i%900),300+i)
                         for i,t in enumerate(range(d*DAY,(d+1)*DAY,MINUTE))}
                 history.write(PAIRS[0],d,rows)
@@ -25,7 +27,7 @@ def benchmark():
                 if history.sync(None,PAIRS[0],20060*DAY)!=(0,True):
                     raise ValueError("Unexpected data change")
                 elapsed.append(time.perf_counter()-start)
-            return dict(rows=86400,first=elapsed[0],warm_median=statistics.median(elapsed[1:]))
+            return dict(rows=days*1440,first=elapsed[0],warm_median=statistics.median(elapsed[1:]))
         finally:
             history.db.close()
 

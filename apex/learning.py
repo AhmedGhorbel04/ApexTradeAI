@@ -3,8 +3,8 @@ import json
 import math
 import random
 
-from .archive import MODEL_START, digest, read
-from .market import DAY, PAIRS
+from .archive import HOUR, MODEL_START, digest, read
+from .market import DAY, PAIRS, candle
 from .storage import publish
 
 
@@ -54,9 +54,11 @@ def settled(rows, peer, model):
     return ((1/(1+np.exp(-np.clip(z,-40,40)))-y)**2).tolist()
 
 
-def advance(storage, folder, day, rows):
+def advance(storage, folder, day, rows, *, origin=0):
     storage.admit()
-    if any(len(r) != 720 for r in rows):
+    start = origin+(day-30)*DAY
+    if (len(rows)!=len(PAIRS) or any(len(r)!=720 for r in rows)
+            or any(candle(bar)[0]!=start+i*HOUR for series in rows for i,bar in enumerate(series))):
         raise ValueError("Need 30 contiguous days")
     folder.mkdir(exist_ok=True, parents=True)
     checkpoint = folder / "state.json"
@@ -114,6 +116,6 @@ def rehearsal(history):
             days.append(json.loads(file.read_text()))
             continue
         rows = [read(history,p,day-30,day,MODEL_START) for p in PAIRS]
-        days.append(advance(history.storage,folder,day,rows))
+        days.append(advance(history.storage,folder,day,rows,origin=MODEL_START))
     return dict(detector=detector_check(), reviews=len(days),
                 training_days=[d["day"] for d in days if d["retrained"]])

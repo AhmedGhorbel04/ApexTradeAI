@@ -20,6 +20,16 @@ def require(ok,why):
 def static_check(path):
     tree = ast.parse(path.read_text(encoding="utf8"),filename=str(path))
     for node in ast.walk(tree):
+        if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef)):
+            body = node.body[1:] if ast.get_docstring(node) is not None else node.body
+            empty = not body or all(isinstance(v,ast.Pass) or
+                (isinstance(v,ast.Expr) and isinstance(v.value,ast.Constant)
+                 and v.value.value is Ellipsis) for v in body)
+            require(not empty,f"Empty implementation {path.name}.{node.name}")
+        if isinstance(node,ast.Raise):
+            exc = node.exc.func if isinstance(node.exc,ast.Call) else node.exc
+            require(getattr(exc,"id",None)!="NotImplementedError",
+                    f"Unimplemented branch in {path.name} at {node.lineno}")
         if isinstance(node,ast.Call):
             name = getattr(node.func,"attr",getattr(node.func,"id",""))
             require(name.lower().replace("_","") not in LIVE_NAMES|{"eval","exec"},
@@ -46,6 +56,7 @@ def audit(root=ROOT):
         fields = [v.strip() for v in line.strip("|").split("|")]
         require(len(fields)==6 and all(fields),"Malformed evidence row")
         code,_,status,sources,tests,_ = fields
+        require(status!="Done" or tests!="None",code+" needs verification")
         require(code not in ids and re.fullmatch(r"[1-9][0-9]?(?:[.][0-9]+)?-[0-9]{2}",code),code)
         ids.add(code)
         require(status in STATES,code)
@@ -63,6 +74,13 @@ def audit(root=ROOT):
                 refs.add(name)
     expected = {str(i) for i in range(1,41)}
     sections = {code.split("-")[0] for code in ids}
+    # Protect individual rows against accidental loss within a still-present section.
+    minimum = (1,3,4,1,2,4,6,6,3,4,3,3,3,2,3,3,5,2,2,6,4,4,3,2,5,4,3,2,1,2,9,2,1,1,4,0,2,3,2,6)
+    groups = {str(i):n for i,n in enumerate(minimum,1)}
+    groups.update({f"36.{i}":n for i,n in enumerate((1,2,2,1,2,1,2,1,1,2,1,1,2),1)})
+    for group,n in groups.items():
+        for i in range(1,n+1):
+            require(f"{group}-{i:02}" in ids,f"Missing requirement {group}-{i:02}")
     require({s.split(".")[0] for s in sections}==expected,"Missing or unexpected section")
     require({s for s in sections if "." in s}=={f"36.{i}" for i in range(1,14)},"Missing AODE clause")
     files = set()

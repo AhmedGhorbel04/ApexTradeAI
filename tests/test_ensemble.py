@@ -8,6 +8,18 @@ from apex.archive import START, HOUR
 
 
 class BlendTests(unittest.TestCase):
+    def test_regime_weights_purge_maturing_labels(self):
+        from unittest.mock import patch
+        from apex.ensemble import weights
+        x = np.arange(1000).reshape(-1,1)
+        y = np.ones((1000,2))
+        scores = {"logistic":np.ones((200,2)), "forest":np.zeros((200,2))}
+        with patch("apex.ensemble.fit") as fit, patch("apex.ensemble.predict",return_value=scores) as predict:
+            rank = weights((x,y,np.repeat("trend",1000)))
+            self.assertEqual(fit.call_args.args[0][-1,0],793)
+            self.assertEqual(predict.call_args.args[1][0,0],800)
+            self.assertGreater(rank["trend"],0.5)
+
     def test_abstain_and_concentration(self):
         vol = dict.fromkeys(PAIRS, 0.001)
         error = dict.fromkeys(PAIRS, 0.1)

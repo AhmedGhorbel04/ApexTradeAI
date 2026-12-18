@@ -103,7 +103,8 @@ def server(storage, port=8787):
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args):
-            pass
+            # Request paths and headers can contain control values. Never emit them.
+            return None
 
         def reply(self,payload,status=200,kind="application/json"):
             body = (payload if kind.startswith("text/") else json.dumps(payload,allow_nan=False)).encode()

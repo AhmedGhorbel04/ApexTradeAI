@@ -1,5 +1,7 @@
 # Evidence gates
 
+The cc22100 follow-up ran restricted historical model competition, the K1 rule and allocation tests, L1 ongoing scorekeeping and R1 cross-platform accounting replication. No performance gate changed. Current implementation and evidence gaps are tracked by original section in REQUIREMENTS_MATRIX.md.
+
 Advance only after reproducible tests, resource checks and a private checkpoint. Keep independent work experimental until the preceding dependencies pass.
 
 | Phase | Required evidence |

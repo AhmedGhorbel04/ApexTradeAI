@@ -2,6 +2,10 @@
 
 Phase 17 live observation is open. The first record was at 20:28 UTC. Only the cash policy is approved. No credentialed interface, leverage, real orders or noncash approval. Phases 7 and 14 did not pass their performance gates. Later work remains isolated research and operational monitoring. Phase 18 has engineering checks only.
 
+## Latest verification
+
+The cc22100 follow-up added I1, R1, J1, K1 and L1, public context, storage scan optimization and a per-requirement test audit. Use REQUIREMENTS_MATRIX.md as the index. The observer has the updated dashboard data and competitions. The pre-existing collector was kept running during the soak. Its next normal launch will pick up the updated disk scanner and stricter training timestamp guard. Ensure this happens before the first scheduled fit. No noncash model is authorized.
+
 ## Resume safely
 
 1. Read AGENTS.md, this file, TASKS.md and ROADMAP.md. Inspect Git status, recent log, private visibility of AhmedGhorbel04/ApexTradeAI and origin/main before changes. Preserve uncommitted work.
@@ -67,3 +71,5 @@ L1 live code installed. Watchdog relaunched the observer cleanly after a control
 Storage scans optimized and checked on both operating systems. Keep both long-lived workers active. The optimization loads on the next normal process start. Next add bounded public context and repeat the audit.
 
 New hourly enrichment activated on the Windows observer and verified in the dashboard API. No retained data can be backdated. Next audit every matrix group, runtime placeholders and evidence before further experiments.
+
+Section audit passed on Windows and WSL with 188 tests and 137 inventoried files. No skipped cases. Focused checks included the task launcher and isolated stop flags without interrupting the live worker. 32 pinned releases passed the current local advisory and wheel audit. Next implement a persistent deduplication check for overlapping research hypotheses.

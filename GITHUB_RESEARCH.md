@@ -61,3 +61,5 @@ Use [CCXT's rate limiter](https://github.com/ccxt/ccxt/wiki/Manual#rate-limit) a
 Adopted scikit-learn 1.10.0 for single-worker CPU baselines. Reviewed package metadata including NumPy, SciPy, Narwhals, threadpoolctl, cloudpickle and joblib, locked seven extra wheel releases. Both locks passed the 32-release PyPI check. No untrusted model deserialization. Project skills were discovered on resumption.
 
 2026-12-18 verification found the two installed ML4T skills in the session and checked 32 locked PyPI releases again. Local tests, static checks, dependency audit, environment checks and staged secret review ran without enabling a hosted workflow. Hosted CI could run those commands on a private runner allocation but no paid allowance was assumed.
+
+The 2026-12-18 follow-up reused pinned NumPy, SciPy and scikit-learn for small recurrent and histogram boosting trials. No vendor booster or deep runtime was installed. The trials failed the evidence gate and do not establish whether any untested framework would perform better. The advisory check still covers 32 pinned releases. Coverage checks run locally with CPython monitoring.

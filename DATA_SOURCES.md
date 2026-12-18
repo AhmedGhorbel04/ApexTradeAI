@@ -4,7 +4,7 @@ CCXT Binance public spot adapter at https://data-api.binance.vision/api/v3 reads
 
 Daily Zstd Parquet partitions contain t, o, h, l, c, v. History.bars reads half-open ranges, grouping by UTC buckets of 1, 5, 15, 60, 240 or 1440 minutes. Call after successful sync. Default backfill 1440 minutes per pair. At most 500 rows per request, six pages per pair per cycle, fewer under disk pressure. One rate-limited adapter, two transient retries, minimum five-minute in-process pause on throttling. On reconnect, recheck anchored history and fill missing ranges.
 
-No pre-collection depth history, continuous trade tape, global dominance, derivatives, liquidations, on-chain data or broad news coverage. Venue restrictions and outages can interrupt collection. Never route around restrictions.
+No pre-collection depth history, continuous trade tape, derivatives, liquidations or broad news coverage. On-chain data is limited to recent Bitcoin blocks. The global summary is a single vendor estimate. Venue restrictions and outages can interrupt collection. Never route around restrictions.
 
 The scanner reads public ticker/24hr once per refresh, using a single bulk request and a five-minute local TTL by default. data/scanner.json holds only the latest screened universe and watchlist. closeTime bounds freshness of the rolling statistics, not necessarily the last trade. Avoid historical inference from this survivor set. Rolling turnover, depth, price and range changes compare nearby observations. Turnover change is not interval trade volume.
 

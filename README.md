@@ -87,3 +87,5 @@ Use `python -m apex.readiness` in the project environment to check the supervise
 The local dashboard displays market breadth, turnover of positive leaders and changes in volatility and correlation. Forecast competition tables populate after live models and complete outcomes exist. Live evidence remains stored under reports/operations and reports/monitor. `python -m apex.rehearse` is a separate L1 historical exercise.
 
 Hourly public market context appears under Market acceleration & liquidity. Use `python -m apex.intelligence` for a cached inspection. Create `data/DISABLE-CONTEXT` to disable these additional automatic requests. Existing ledger, order policy and collector operate without them.
+
+`python -m scripts.evidence` runs the tests with Python call tracing and compares observed module calls with the matrix. The platform-specific JSON stays in reports. The isolated script uses the CPython monitoring API without installing packages or changing global settings.

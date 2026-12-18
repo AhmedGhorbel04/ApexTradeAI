@@ -6,6 +6,14 @@ from scripts.check_matrix import audit,static_check
 
 
 class MatrixTests(unittest.TestCase):
+    def test_placeholders(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/"unfinished.py"
+            for body in ("...", "pass", "raise NotImplementedError()", "'doc only'"):
+                path.write_text("def pending(): "+body)
+                with self.assertRaises(ValueError):
+                    static_check(path)
+
     def test_inventory_and_scopes(self):
         report = audit()
         self.assertEqual(report["sections"],40)
