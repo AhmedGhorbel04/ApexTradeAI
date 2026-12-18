@@ -103,3 +103,5 @@ I1 cold CLI 8.326 s wall, 7.594 s CPU. Initial peak memory probe failed. Cached 
 R1 Windows 2.273 s wall, 2.047 s CPU and 102.82 MiB peak. WSL CLI including startup 8.493 s. Both platforms matched all 48 controls with maximum absolute differences 6.34e-15 net or smaller, 2.28e-13 fees, 1.96e-14 turnover and 3.04e-15 drawdown. Two focused tests passed plus the 120-file matrix check.
 
 J1 first pass Windows 2.757 s wall, 0.797 s CPU, 113.68 MiB peak. Cached verification with output selection 1.083 s. Windows and WSL each passed two new tests. Matrix checked 122 files.
+
+K1 Windows CLI 4.155 s wall, 3.781 s CPU, 198.81 MiB peak. Both platforms passed 168 tests, Windows 5.987 s and WSL 29.627 s. Rechecked 679 cash cycles.

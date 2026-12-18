@@ -12,3 +12,5 @@ Use 49 complete bars per frame at 1, 5 and 15 minutes. Each direction requires a
 At most one observation per nonoverlapping hour counts. Measure the asset move from the open of the next full minute through the 60th minute close. The 34 bps hurdle is descriptive. No fills, executable spread or profit assumed. Report direction errors among alerts and positive calls among nonpositive labels after the hurdle. Missing bars count separately. Sparse rolling samples are unsuitable for model selection.
 
 E1 adds positive-trend pullback, compression breakout and one-sided residual dislocation. All three were negative on every development fold. The version is closed. No reuse of a reserved final sample or change in cash policy.
+
+K1 bounded threshold search and daily conditional allocation retained only as rejected research evidence. Inputs, parent scores, mutation direction, calibration count, vetoed simulations and adjusted comparisons are in reports/K1 on the local machine.

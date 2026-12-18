@@ -59,3 +59,5 @@ I1 completed from cc22100. No improvement over prevalence. Next independently re
 R1 matched all 48 fixed controls including double costs on both platforms. Same veto and dataset. External performance audit remains open. Next collect bounded J1 public OHLC observations.
 
 J1 is sealed locally. Four price anomalies failed the assumed cost hurdle. No new streaming dependency. Next investigate drift and portfolio constraints on archived folds.
+
+K1 tested 90 distinct combinations and retained 18 parents without redundant work. None qualified. No actual deployment or model approval. Next implement scheduled drift and prospective model competition.
