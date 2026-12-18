@@ -6,6 +6,7 @@ import time
 from .archive import HOUR, digest
 from .features import features
 from .history import History
+from .league import board, record as record_result, ticket
 from .market import DAY, MINUTE, PAIRS, candle
 from .storage import publish
 
@@ -98,14 +99,10 @@ def update(history,folder,cutoff,clock):
     t = now//PERIOD*PERIOD
     if not 0<=now-cutoff<=90000:
         return dict(status="stale")
-    path = dest/f"{t}.json"
-    if not path.exists() and cutoff>=t and now-t<WINDOW:
-        new = issue(history,folder,t,clock)
-        if new:
-            save(path,new)
     summary = dict(status="waiting",recent_scored=0)
+    completed = {pair:[] for pair in PAIRS}
     # Revisit a bounded 30-day history. Missing windows cannot gain forecasts later.
-    for key in range(t,t-30*DAY,-PERIOD):
+    for key in range(t-30*DAY+PERIOD,t+PERIOD,PERIOD):
         path = dest/f"{key}.json"
         if not path.exists():
             continue
@@ -123,10 +120,22 @@ def update(history,folder,cutoff,clock):
             actual = settle(history,record,cutoff)
             if actual is None:
                 continue
+            actual["settled_ms"] = int(clock()*1000)
+            if actual["settled_ms"]<record["end"]:
+                raise ValueError("Unsettled result")
             save(result,actual)
+        record_result(completed,record,actual,int(clock()*1000))
         summary["recent_scored"] += 1
-        if "last_score" not in summary:
-            summary["last_score"] = actual["scores"]
+        summary["last_score"] = actual["scores"]
+    path = dest/f"{t}.json"
+    if not path.exists() and cutoff>=t and now-t<WINDOW:
+        new = issue(history,folder,t,clock)
+        if new:
+            for pair,p in new["pairs"].items():
+                p["league"] = ticket(p,completed[pair],new["observed"])
+            save(path,new)
+            summary.update(status="recorded",latest=new)
+    summary["competition"] = {p:board(rows) for p,rows in completed.items()}
     return summary
 
 

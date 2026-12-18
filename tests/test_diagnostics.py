@@ -36,9 +36,12 @@ class DiagnosticsTests(unittest.TestCase):
         self.assertTrue(evidence(self.store,510,load,True)["verified"])
         good.update(forecast=dict(latest=dict(observed=510000,end=560000,research_only=True)),
                     trends=dict(latest=dict(observed_ms=510000)))
+        good.update(shifts=dict(status="measured",end=510000))
         report.write_text(json.dumps(good))
         self.assertNotIn("forecast",evidence(self.store,509,load,True))
         self.assertIn("forecast",evidence(self.store,510,load,True))
+        self.assertIn("shifts",evidence(self.store,510,load,True))
+        self.assertNotIn("shifts",evidence(self.store,509,load,True))
         self.assertNotIn("forecast",evidence(self.store,560,load,True))
         self.assertIn("trends",evidence(self.store,560,load,True))
         for now,eligible in ((510,False),(900,True),(490,True)):

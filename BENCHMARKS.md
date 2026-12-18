@@ -105,3 +105,5 @@ R1 Windows 2.273 s wall, 2.047 s CPU and 102.82 MiB peak. WSL CLI including star
 J1 first pass Windows 2.757 s wall, 0.797 s CPU, 113.68 MiB peak. Cached verification with output selection 1.083 s. Windows and WSL each passed two new tests. Matrix checked 122 files.
 
 K1 Windows CLI 4.155 s wall, 3.781 s CPU, 198.81 MiB peak. Both platforms passed 168 tests, Windows 5.987 s and WSL 29.627 s. Rechecked 679 cash cycles.
+
+L1 Windows rehearsal 11.553 s wall, 10.891 s CPU, 192.83 MiB peak. 173 tests passed on Windows in 6.779 s and WSL in 27.290 s. Dashboard script parsed in Node. First fresh sample covered 57 common markets of 77 eligible. Corrected local test command import and HTML nonce selector during checks. The collector continued and 684 ledger cycles reconciled.

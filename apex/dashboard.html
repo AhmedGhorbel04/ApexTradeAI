@@ -31,11 +31,13 @@ nav{justify-content:flex-start;gap:8px}.alert{color:#ffc184}#msg:empty{display:n
 <section><h2>Risk &amp; policy</h2><div id="risk"></div></section></div>
 <section><div class="row"><h2>Spot markets</h2><small id="fresh"></small></div><div id="market"></div></section>
  <details><summary>Market acceleration &amp; liquidity</summary>
- <section><h2>Short-term observations</h2><p id="breadth"></p><div id="pulse"></div>
+ <section><h2>Short-term observations</h2><p id="breadth"></p><p id="rotation"></p><div id="pulse"></div>
+ <p id="shifts"></p>
  <p>Five-minute normalized log changes. Turnover measures the change in rolling 24-hour quote volume. These observations do not predict returns.</p></section></details>
  <details><summary>Trend confirmation &amp; research forecasts</summary>
  <section><h2>Closed candle signals</h2><p id="sample"></p><div id="trend"></div></section>
  <section><h2>Six-hour research forecasts</h2><p id="predicted"></p><div id="forecast"></div>
+ <h2>Settled forecast competition</h2><p>Lower Brier scores indicate smaller probability errors. Drift alerts are observational.</p><div id="competition"></div>
  <p>Low entropy indicates a more decisive model. Accuracy requires separate evaluation. These estimates cannot submit orders.</p></section></details>
 <div class="grid"><section><h2>Paper account</h2><div id="positions"></div><h2>Recent fills</h2><div id="trades"></div></section>
 <section><h2>Research watchlist</h2><p id="observed"></p><div id="watch"></div></section></div>
@@ -87,6 +89,10 @@ function render(d){
  table('system',['Resource','Latest'],[['Host CPU',pct(r.cpu)],['Host memory',pct(r.ram)],['Managed files',number(r.used/1048576)+' MiB'],['Drive free',number(r.free/1073741824)+' GiB'],['Public market API',a.error||(a.complete?'Last request OK':'Unknown')],['Paper alerts',a.paper_error||'None'],['Feed errors',Object.keys(a.context?.errors||{}).join(', ')||a.context_error||'None']]);
  let e=d.evidence,b=e.board||{};
  const v=e.pulse;
+ const breadth=v?.breadth,shift=e.shifts;
+ text('rotation',breadth?'Advancing '+pct(breadth.advancing)+' · Previous '+pct(breadth.prior)+' · Cohort coverage '+pct(breadth.membership)+' · New leaders '+breadth.new_leaders+' · Retained leaders '+breadth.retained+' · Price, volume and depth confirmations '+breadth.confirmations:'Waiting for comparable markets');
+ text('shifts',shift?'Volatility versus prior window · '+Object.entries(shift.volatility_ratio).map(([k,r])=>k+' '+number(r)+'×').join(' · ')+' · Correlation change '+number(shift.correlation_change,3)+(shift.decoupling?' · Decoupling alert':'')+(shift.changed.length?' · Volatility alert '+shift.changed.join(', '):''):'Waiting for aligned five-minute bars');
+ table('competition',['Market','Scores','Logistic','Prevalence','Conditional','Alerts'],Object.entries(e.competition||{}).map(([k,s])=>[k,s.n,number(s.brier?.logistic,4),number(s.brier?.prevalence,4),number(s.brier?.conditional,4),(s.alerts||[]).join(', ')||'—']));
  text('breadth',v?when(v.observed)+' · '+v.comparable+' comparable of '+v.eligible+' eligible · '+v.thin+' liquidity exclusions · '+v.falling+' downside outliers · '+v.watch.length+' flagged':'Awaiting three fresh samples');
  table('pulse',['Symbol','Price','Acceleration','Turnover','Depth change','Spread (bps)'],(v?.watch||[]).map(r=>[r.symbol,pct(r.change),pct(r.acceleration),pct(r.turnover),pct(r.depth_change),number(r.spread)]));
  text('soak',a.soak? a.soak.observed_minutes+' / '+a.soak.expected+' minutes · '+pct(a.soak.coverage)+' unique successful cycles · '+a.soak.halts+' halted · '+(e.verified?'Verified':'Pending'):'Awaiting a monitored run');

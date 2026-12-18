@@ -57,6 +57,9 @@ class ForecastTests(unittest.TestCase):
                                           for t in range(end-6*HOUR,end,MINUTE)]
         settled = tick(end)
         self.assertEqual(settled["recent_scored"],1)
+        self.assertEqual(settled["competition"][PAIRS[0]]["n"],1)
+        self.assertEqual(forecast["pairs"][PAIRS[0]]["league"]["matched"],0)
+        self.assertFalse(settled["competition"][PAIRS[0]]["approved"])
         self.assertAlmostEqual(settled["last_score"][PAIRS[0]]["move"],0.01)
         self.history.bars.side_effect = AssertionError("re-scored")
         self.assertEqual(settled,tick(end))

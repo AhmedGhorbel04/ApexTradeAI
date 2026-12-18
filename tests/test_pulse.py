@@ -16,6 +16,19 @@ def points(size=12):
 
 
 class PulseTests(unittest.TestCase):
+    def test_rotation_uses_only_common_cohort(self):
+        x = points()
+        x[1]["universe"]["A0USDT"].update(price=101)
+        x[2]["universe"]["A0USDT"].update(price=102)
+        x[2]["universe"]["A2USDT"].update(price=103,volume=2100000)
+        x[0]["universe"].pop("A3USDT")
+        stats = compare(x,DAY)["breadth"]
+        self.assertAlmostEqual(stats["advancing"],2/11)
+        self.assertAlmostEqual(stats["membership"],11/12)
+        self.assertEqual(stats["new_leaders"],1)
+        self.assertEqual(stats["retained"],1)
+        self.assertEqual(stats["confirmations"],1)
+
     def test_confirms_and_preserves(self):
         x = points()
         self.assertEqual(compare(x,DAY)["watch"],[])

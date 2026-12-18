@@ -58,3 +58,4 @@
 - Replicate E1 controls with a second accounting implementation on Windows and Linux.
 - Compare Kraken and Binance public closed spot intervals under delayed cost hurdles.
 - Add two-generation rule search and uncertainty-adjusted allocation in isolated replay.
+- Deploy observational drift, market breadth and prospective research scoring to the supervised observer.

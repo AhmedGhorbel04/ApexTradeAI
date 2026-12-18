@@ -25,3 +25,5 @@ F1 used the matched E1 full logistic reference. No feature variant improved mean
 G1 compares fixed forecasts with a rolling residual radius and a delayed online logit intercept. No challenger qualified. Keep both mechanisms out of prospective predictions and paper decisions.
 
 I1 measures three fixed CPU candidates. Small eight-unit GRU and LSTM models use backpropagation through eight hourly frames with train-only transforms. Histogram boosting uses scikit-learn. All rejected. No model serialization from untrusted sources. No change to live inputs.
+
+L1 records logistic, training prevalence and online conditional probability together. Legacy settlements without availability timestamps cannot inform the conditional update. Rankings and drift alerts remain outside the champion registry. No authority over training cooldown or executable risk limits.

@@ -44,3 +44,4 @@
 - [x] Recompute 48 control paths without importing the production simulator or its metrics.
 - [x] Record cross-venue evidence while excluding provisional, missing and inactive bars.
 - [x] Generate, archive and compare K1 rules. Enforce capital and veto checks for conditional daily funding.
+- [x] Rehearse 1,380 forecasts. Integrate availability-aware scoring, loss and dependence alerts, and breadth displays. Verify the supervised observer and loopback dashboard.

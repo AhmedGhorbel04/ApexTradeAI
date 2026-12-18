@@ -27,6 +27,11 @@ def inspect(storage, clock=time.time):
     except Exception as exc:
         evidence["pulse_error"] = type(exc).__name__
     try:
+        from .shifts import monitor as shifts
+        evidence["shifts"] = shifts(storage,int(clock()*1000))
+    except Exception as exc:
+        evidence["shift_error"] = type(exc).__name__
+    try:
         from .context_history import capture
         evidence["context_ms"] = capture(storage,int(clock()*1000))
     except Exception as exc:

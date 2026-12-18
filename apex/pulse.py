@@ -51,6 +51,22 @@ def compare(points,now):
     out.update(observed=times[-1],eligible=len(markets[-1]),comparable=len(samples))
     if len(samples)<10:
         return out
+    # Rotation uses only the common cohort of these three as-of snapshots.
+    previous = [s["change"]-s["acceleration"] for s in samples]
+    latest = [s["change"] for s in samples]
+    def leaders(changes):
+        k = max(1,len(changes)//5)
+        boundary = sorted(changes,reverse=True)[k-1]
+        return {i for i,v in enumerate(changes) if v>=boundary and v>0}
+    old,new = leaders(previous),leaders(latest)
+    out["breadth"] = dict(
+        advancing=sum(v>0 for v in latest)/len(samples),
+        prior=sum(v>0 for v in previous)/len(samples),
+        membership=len(samples)/len(markets[-1]),
+        median_depth_change=statistics.median(s["depth_change"] for s in samples),
+        new_leaders=len(new-old),retained=len(new&old),
+        confirmations=sum(s["change"]>0 and s["turnover"]>0 and s["depth_change"]>=0
+                          for s in samples))
     center,scale = robust([s["change"] for s in samples],0.0005)
     growth,dispersion = robust([s["turnover"] for s in samples],0.0005)
     movers = []

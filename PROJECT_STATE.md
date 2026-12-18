@@ -61,3 +61,5 @@ R1 matched all 48 fixed controls including double costs on both platforms. Same 
 J1 is sealed locally. Four price anomalies failed the assumed cost hurdle. No new streaming dependency. Next investigate drift and portfolio constraints on archived folds.
 
 K1 tested 90 distinct combinations and retained 18 parents without redundant work. None qualified. No actual deployment or model approval. Next implement scheduled drift and prospective model competition.
+
+L1 live code installed. Watchdog relaunched the observer cleanly after a controlled upgrade. Collector PID stayed unchanged and dashboard reloaded. First shift report measured reduced ETH volatility without trading or retraining. Prospective scores wait for fresh data. Next improve resource usage and repeat the repository-wide audit.
