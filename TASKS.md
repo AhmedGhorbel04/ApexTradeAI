@@ -63,3 +63,5 @@ Check each Q2 receipt after 01:00 UTC on Dec 26, Jan 2, Jan 9 and Jan 16. Retain
 - [x] Test interrupted fit recovery, input conflicts, cash-only execution receipts, partial exits, halted residual inventory and stale worker alert recovery. Review all 40 sections without changing failed or manual dispositions.
 - [x] Audit all 65 partial and six failed groups at 5c0ea4b, reconcile T gates and register V before opening new history.
 - [ ] Check V forecasts independently and preserve prospective transfer periods and all promotion gates.
+- [x] Run both V1 blocks and reconstruct the forecasts and all 48 accounting paths in Windows and WSL.
+- [ ] V2 requires four new 180-day windows after C. No V design can now meet the all-block requirement.

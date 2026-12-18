@@ -70,3 +70,4 @@
 - Explain S1 score differences, run 120 frozen feature and horizon comparisons, check 240 paths independently in code and track 109 additional USDT markets. Show worker and scheduled task receipts on the dashboard and use supervised starts.
 - Save each daily asset fit before training the next, bound failed attempts, persist paper execution status and cross-check worker health from the independent research task. Add a 40-section audit.
 - Reconcile T2/T3, guard against nonfinite metrics and repeated folds, add statistical resolution preflight for future research and audit the 71 incomplete or failed groups.
+- Add V training-only interaction ranking, regime pooling and prospective transfer schedule. Reconcile forecasts and replay paths separately and expose queue priorities and next due time.

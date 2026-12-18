@@ -6,7 +6,7 @@ from contextlib import closing
 from .forecast import read,save
 from .breadth import WEEKS
 from .history import History
-from .rotation import BEGIN,BOOK_BEGIN,BOOK_WEEKS,WEEK,HOUR
+from .rotation import BEGIN,BOOK_BEGIN,BOOK_WEEKS,WEEK,HOUR,DAY
 from .storage import Storage,configure
 
 # Relative research value and initial CPU budget estimate in seconds.
@@ -15,7 +15,10 @@ PLAN.update(T1=(6,1),U1=(4,4),T2=(8,45),T3=(9,20))
 BLOCKS = {f"M2-{i+1}":BEGIN+(i+1)*WEEK+HOUR for i in range(8)}
 BOOKS = {f"Q2-{i+1}":BOOK_BEGIN+(i+1)*WEEK+HOUR for i in range(BOOK_WEEKS)}
 BREADTH = {f"U2-{i+1}":BEGIN+(i+1)*WEEK+HOUR for i in range(WEEKS)}
-DUE = BOOKS|BLOCKS|BREADTH
+PLAN.update({"V1-1":(7,30),"V1-2":(7,30)})
+TRANSFER = {f"V2-{i+1}":BEGIN+(i+1)*180*DAY+HOUR for i in range(4)}
+V_KEYS = ("V1-1","V1-2",*TRANSFER)
+DUE = BOOKS|BLOCKS|BREADTH|TRANSFER
 KEYS = (*PLAN,*DUE)
 
 
@@ -23,14 +26,22 @@ def order(now,completed,failed):
     ready = {k:(9,6) for k,t in DUE.items() if t<=now}
     ready.update(PLAN)
     for name,parent in (("N1","M1"),("O1","N1"),("S1","P1"),("T1","S1"),
-                        ("T2","T1"),("T3","T2")):
+                        ("T2","T1"),("T3","T2"),("V1-1","T3"),
+                        *zip(V_KEYS[1:],V_KEYS)):
         if parent not in completed:
-            ready.pop(name)
+            ready.pop(name,None)
     return sorted((k for k in ready if k not in completed and failed.get(k,0)<2),
                   key=lambda k:-ready[k][0]/ready[k][1])
 
 
 def compute(history,key,now):
+    if key in V_KEYS:
+        # Load both halves of the transaction before spending a trial budget.
+        from .transfer import run, review
+        if not callable(review):
+            raise ValueError("Unavailable registration")
+        parents = [load(folder(history.storage),k)["result"] for k in V_KEYS[:V_KEYS.index(key)]]
+        return run(history,key,now,parents)
     if key=="M1":
         from .postmortem import build
         return dict(rows=build(history),approved=False)
@@ -70,6 +81,10 @@ def compute(history,key,now):
 
 
 def register(store,key,result):
+    if key in V_KEYS:
+        from .transfer import review
+        parents = [load(folder(store),k)["result"] for k in V_KEYS[:V_KEYS.index(key)]]
+        return review(store,[*parents,result])
     if key=="O1":
         from .horizons import index
     elif key=="S1":
@@ -121,6 +136,11 @@ def leaderboard(store):
     latest = load(folder(store),"T3") or load(folder(store),"T2")
     if latest:
         rows.extend(latest["result"]["rows"])
+    for key in reversed(V_KEYS):
+        receipt = load(folder(store),key)
+        if receipt:
+            rows.extend(receipt["result"]["rows"])
+            break
     return sorted(rows,key=lambda r:(r["study"],r["fold"],r["pair"],-r["net"]))
 
 
@@ -150,6 +170,9 @@ def tick(store,now):
                 raise ValueError("Missing completed experiment")
         state.update(completed=completed,checked=now,running=None)
         ready = order(now,completed,state["attempts"])
+        state["ready"] = ready
+        state["next_due"] = min((t for k,t in DUE.items() if k not in completed and t>now),
+                                default=None)
         if not ready:
             save(path,state)
             return "review" if state["errors"] else "waiting"
@@ -181,6 +204,7 @@ def tick(store,now):
                 cpu=time.process_time()-cpu,result=result))
             register(store,key,result)
             completed.append(key)
+            state["ready"] = order(now,completed,state["attempts"])
             del state["errors"][key]
         except Exception as error:
             state["errors"][key] = type(error).__name__

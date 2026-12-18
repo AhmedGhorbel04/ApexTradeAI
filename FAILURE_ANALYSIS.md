@@ -159,3 +159,18 @@ The 120 evaluations cover 30 designs across four folds. Counts pool repeated var
 T2's 1h forecasts frequently improve average loss but only 45 of 35,190 starts generate eligible targets. All 36 zero-fill trials had zero eligible signals. Adjacent targets can extend a single position, and the replay can veto or miss fills. No trial reached 20 closed trades. None breached 5% drawdown or ended with inventory. T3 had 11 positive at base cost and eight positive at double cost, zero beating controls under both. The 24h predictive improvement vanished entirely in replication.
 
 **Design defect.** With plus-one smoothing and 2,000 draws the first Holm step has a lower bound of 120/2001 = .05997. No possible T result could pass .05. Separately the best actual raw p was .07946 and every adjusted p was one. Preserve the sealed outcomes. No extra draws, reduced family, relaxed hurdle or refit. Future V preflight requires at least ten attainable tail ranks at the first Holm boundary. Family reconciliation now rejects duplicate or mismatched designs and invalid cost probabilities. Gate checks reject nonfinite inputs.
+
+## V1 · temporal replication and independent arithmetic
+
+Each 180-day block produced 315 nonoverlapping six-hour forecasts per model and asset. Positive numbers below mean lower Brier loss than that block's training prevalence, multiplied by 10,000. The interaction search includes single features. The relative benchmark always uses the log ratio z-score.
+
+| Block | Asset | Selected feature | Search gain | Relative gain | Highest event probability across policies |
+|---|---|---|---:|---:|---:|
+| First | BTC | Correlation | 26.601 | 9.601 | .41748 |
+| First | ETH | ATR fraction × correlation | −11.978 | −10.817 | .47159 |
+| Second | BTC | Volume ratio × relative z-score | −25.857 | −26.680 | .36904 |
+| Second | ETH | Correlation | −4.073 | −17.117 | .44897 |
+
+Both first-block BTC gains reversed on the disjoint second block. Correlation entered three of four training selections but gave no repeatable gain. Strong pooling kept all probabilities below .55. There were zero signals, trades and net returns, and all p-values equal one. This is evidence of abstention only. No design can now pass every V block. The already registered future transfers measure stability on fresh data only. No threshold change, new optimization on either block or promotion.
+
+The independent calculation starts from candles, rebuilds the winning feature by scalar correlations, verifies the median split, reconstructs probabilities by counting training outcomes and checks two cost paths. It shares feature definitions and the risk veto. Independent code and disjoint periods do not establish external replication.

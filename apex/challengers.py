@@ -91,25 +91,25 @@ def predict(features,opens,spec,end):
         forecasts=prob.tolist(),outcomes=actual.tolist())
 
 
-def replay(rows,pair,window,name,targets=None):
+def replay(rows,pair,window,name,targets=None,*,draws=2000):
     runs = {}
     for label,cost in (("base",1),("stress",2)):
         sim = simulate(pair,rows,name,*window,cost,targets=targets)
         stats,changes = metrics(sim,rows,*window,cost)
         stats["unresolved"] = bool(sim["open_units"])
         if targets is not None:
-            stats["p"] = max(block_test(changes,k) for k in (24,72))
+            stats["p"] = max(block_test(changes,k,draws) for k in (24,72))
         runs[label] = stats
     return runs
 
 
-def checkpoint(store,protocol,source,spec,calculate):
+def checkpoint(store,protocol,source,spec,calculate,*,transfer=""):
     root = store.root/"reports"/"quant"/"trials"/protocol
     if root.resolve()!=root:
         raise ValueError("Linked trial directory")
     root.mkdir(parents=True,exist_ok=True)
     path = valid_path(root/(digest(spec)+".json"))
-    reason = RATIONALE if protocol=="T3" else ""
+    reason = RATIONALE if protocol=="T3" else transfer
     if path.exists():
         item = receipt(path)
         if item["spec"]!=spec or item["source"]!=source or item["protocol"]!=protocol:
@@ -117,6 +117,9 @@ def checkpoint(store,protocol,source,spec,calculate):
     else:
         with catalog(store) as db:
             preflight(db,spec,protocol,reason)
+            if transfer and db.execute("SELECT 1 FROM trials WHERE key=? AND dataset=?",
+                                       (digest(spec),source)).fetchone():
+                raise ValueError("No new evidence")
         item = dict(spec=spec,source=source,protocol=protocol,**calculate())
         store.admit()
         save(path,item)

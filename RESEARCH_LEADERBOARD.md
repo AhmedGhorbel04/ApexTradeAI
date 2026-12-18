@@ -298,3 +298,11 @@ Returns and drawdowns are percentages. Sharpe is per hourly observation, or per 
 | T3 | 120 | ETH/USDT | 1h-full | Lagged open logistic | -0.11042 | -0.07404 | -0.03482 | 0.11304 | 0.22730 | 1.00000 | Negative even adding fees back / Stress nonpositive / Weak evidence |
 | T3 | 120 | ETH/USDT | 6h-full | Lagged open logistic | -0.16469 | -0.33863 | -0.01154 | 0.36397 | 0.68607 | 1.00000 | Negative even adding fees back / Stress nonpositive / No probability gain / Weak evidence |
 | T3 | 120 | ETH/USDT | 6h-without-activity | Lagged open logistic | -0.29996 | -0.46153 | -0.02068 | 0.49016 | 0.33494 | 1.00000 | Negative even adding fees back / Stress nonpositive / No probability gain / Weak evidence |
+| V1-1 | 100 | BTC/USDT | interaction | Pooled regime frequency | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| V1-1 | 100 | BTC/USDT | relative | Pooled regime frequency | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| V1-1 | 100 | ETH/USDT | interaction | Pooled regime frequency | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / No probability gain / Weak evidence |
+| V1-1 | 100 | ETH/USDT | relative | Pooled regime frequency | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / No probability gain / Weak evidence |
+| V1-2 | 100 | BTC/USDT | interaction | Pooled regime frequency | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / No probability gain / Weak evidence |
+| V1-2 | 100 | BTC/USDT | relative | Pooled regime frequency | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / No probability gain / Weak evidence |
+| V1-2 | 100 | ETH/USDT | interaction | Pooled regime frequency | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / No probability gain / Weak evidence |
+| V1-2 | 100 | ETH/USDT | relative | Pooled regime frequency | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / No probability gain / Weak evidence |
