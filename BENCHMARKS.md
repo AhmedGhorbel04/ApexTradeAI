@@ -89,3 +89,5 @@ Protocol E Windows first pass 7.118 s wall, 6.469 s CPU and 198.99 MiB peak work
 Three indicator tests in 0.002 s. Streaming 6,240 BTC hours to 6,192 aligned outputs took 36.85 ms median over eleven runs. No future rows are used in prior outputs.
 
 F completed in 5.602 s including imports. Aligned baseline Brier differences between F and E were zero in every fold. 144 tests passed in 5.955 s on Windows and 24.228 s on Ubuntu WSL.
+
+Spot flow sample at 2026-12-18 02:20 UTC. BTC 3,256 and ETH 1,381 aggregate records matched all OHLCV fields. DuckDB wrote 32,986 bytes of Zstd Parquet total. Cold CLI 5.068 s, cached 1.026 s with identical receipt and digest for each pair. One sample only. 147 tests passed on Windows in 6.223 s and WSL in 24.648 s. 211 cash cycles reconciled.

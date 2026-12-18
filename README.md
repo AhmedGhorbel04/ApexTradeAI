@@ -79,3 +79,5 @@ On Linux the same foreground watchdog can be launched from the project root via 
 Expand Market acceleration & liquidity for the second, research-only view. An empty result is valid. A missing or stale observation never implies a tradable signal.
 
 See [REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md) for scope, tests, remaining development and time-dependent evidence. Run the environment Python with scripts/check_matrix.py to verify the inventory.
+
+For an optional one-minute research sample run `python -m apex.flow 1797560400000` from the configured environment. Supply a settled UTC minute in milliseconds already present in both local spot archives. Files in `data/aggregate-trades/` are rechecked on repeat calls. A missing or changed sealed file requires investigation.

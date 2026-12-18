@@ -50,3 +50,4 @@
 - Reconciled all 24 discovery trials and computed retrospective selection-bias diagnostics.
 - Implemented streaming MACD, Bollinger diagnostics and ADX and froze the matched feature comparison.
 - Measured feature and regime ablations against the matching logistic baseline without changing production inputs.
+- Add bounded spot aggregate history and reconcile every sampled minute with local candles.

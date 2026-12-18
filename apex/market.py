@@ -112,6 +112,12 @@ class Spot:
     def depth(self, pair):
         return self._get(self._exchange.publicGetDepth, {"symbol":symbol(pair),"limit":10})
 
+    def aggregates(self,pair,start,stop):
+        if not 0<stop-start<=MINUTE:
+            raise ValueError("Invalid aggregate window")
+        return self._get(self._exchange.publicGetAggTrades,dict(
+            symbol=symbol(pair),startTime=start,endTime=stop-1,limit=1000))
+
     def tickers(self):
         return self._get(self._exchange.publicGetTicker24hr, {})
 

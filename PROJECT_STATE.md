@@ -43,3 +43,5 @@ The requirements audit mapped 145 grouped requirements and 100 source, configura
 Three technical indicator tests passed with prefix, gap, flat and monotone controls. Next run exploratory F as registered before opening its forecast comparisons.
 
 Protocol F completed. All five additions worsened mean Brier. All six controls exactly matched protocol E. No deployment. 144 tests passed on both platforms. Next review supervisor evidence and reconcile task priorities against the matrix.
+
+Public aggregate trade sample verified for both assets at 2026-12-18 02:20 UTC. The later receipt time prevents backdating. Keep flow out of decisions. Next verify recovery notes and observation gates.

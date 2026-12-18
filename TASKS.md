@@ -31,3 +31,4 @@
 - [x] Evaluate deflated Sharpe and sensitivity of backtest overfitting estimates to the number of blocks.
 - [x] Add incremental technical features with continuity checks. Freeze F before comparing outcomes.
 - [x] Measure MACD, Bollinger, ADX, combined technical and clustering/shift features with matched chronological windows.
+- [x] Reconcile a sample of historical trades, reject gaps, malformed fields and changed digests, and confirm cached restart.

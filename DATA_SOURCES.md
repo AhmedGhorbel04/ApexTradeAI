@@ -4,7 +4,7 @@ CCXT Binance public spot adapter at https://data-api.binance.vision/api/v3 reads
 
 Daily Zstd Parquet partitions contain t, o, h, l, c, v. History.bars reads half-open ranges, grouping by UTC buckets of 1, 5, 15, 60, 240 or 1440 minutes. Call after successful sync. Default backfill 1440 minutes per pair. At most 500 rows per request, six pages per pair per cycle, fewer under disk pressure. One rate-limited adapter, two transient retries, minimum five-minute in-process pause on throttling. On reconnect, recheck anchored history and fill missing ranges.
 
-No pre-collection depth history, trade flow, global dominance, derivatives, liquidations, on-chain data or broad news coverage. Venue restrictions and outages can interrupt collection. Never route around restrictions.
+No pre-collection depth history, continuous trade tape, global dominance, derivatives, liquidations, on-chain data or broad news coverage. Venue restrictions and outages can interrupt collection. Never route around restrictions.
 
 The scanner reads public ticker/24hr once per refresh, using a single bulk request and a five-minute local TTL by default. data/scanner.json holds only the latest screened universe and watchlist. closeTime bounds freshness of the rolling statistics, not necessarily the last trade. Avoid historical inference from this survivor set. Rolling turnover, depth, price and range changes compare nearby observations. Turnover change is not interval trade volume.
 
@@ -26,3 +26,5 @@ The observer samples closed BTC and ETH windows at approximately five-minute int
 The observer reads three contiguous local scanner snapshots spaced 4–8 minutes apart and compares only overlapping eligible markets with fresh data. Short-term price acceleration uses log changes normalized to five minutes. Abnormal turnover refers to changes in rolling quote volume. Thin or collapsing depth and large spreads disqualify names. Median and scaled median absolute deviation reduce outlier sensitivity. Missing samples and fewer than ten overlapping names cause abstention. The display is separate from the locked C screen.
 
 The streaming diagnostic uses 12/26 close EMAs and a nine-step signal, a 20-close population standard deviation and two-standard-deviation bands, and fourteen-period smoothed directional movement. ADX is a fraction. The first 48 bars initialize the stream. Hourly gaps invalidate the sequence.
+
+`apex.flow` uses the [Binance spot aggregate trades endpoint](https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market) on the existing public data host. Buyer as maker means seller initiated. Aggregate records can combine multiple fills. Use actual receipt time for availability. Reject a partial minute, gaps, ambiguous saturation or a mismatch with stored OHLCV. This sample cannot establish historical fills or an edge.
