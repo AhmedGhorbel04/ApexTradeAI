@@ -65,3 +65,4 @@ Check each Q2 receipt after 01:00 UTC on Dec 26, Jan 2, Jan 9 and Jan 16. Retain
 - [ ] Check V forecasts independently and preserve prospective transfer periods and all promotion gates.
 - [x] Run both V1 blocks and reconstruct the forecasts and all 48 accounting paths in Windows and WSL.
 - [ ] V2 requires four new 180-day windows after C. No V design can now meet the all-block requirement.
+- [x] Verify checksummed public depth samples and partial IOC simulation under base and stressed costs. Passive queue calibration still needs independent data.

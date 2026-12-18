@@ -71,3 +71,4 @@
 - Save each daily asset fit before training the next, bound failed attempts, persist paper execution status and cross-check worker health from the independent research task. Add a 40-section audit.
 - Reconcile T2/T3, guard against nonfinite metrics and repeated folds, add statistical resolution preflight for future research and audit the 71 incomplete or failed groups.
 - Add V training-only interaction ranking, regime pooling and prospective transfer schedule. Reconcile forecasts and replay paths separately and expose queue priorities and next due time.
+- Add optional fixed public BTC and ETH partial depth capture and delayed IOC simulation with independent preflight and fill-time vetoes. No order interface or changes to scheduler network access.
