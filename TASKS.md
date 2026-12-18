@@ -1,12 +1,17 @@
 # Persistent tasks
 
-## Open in dependency order
+## Engineering and research independent of elapsed time
+
+- Recheck `python -m apex.readiness` and both test suites at each resume. Resolve any stale supervisor or failed receipt before relying on new observations. Do not restart healthy processes.
+- Use REQUIREMENTS_MATRIX.md for incomplete implementation and evidence. Prioritize point-in-time data quality, prospective forecast scoring, transaction-cost stress and independent replication. Never count passing software checks as evidence of predictive performance.
+- Pre-register any new research family, budget and comparison before measuring. Hold A, B and D finals closed. Keep optional AI and RL isolated.
+
+## Evidence that requires elapsed time
 
 1. Check the run and observer timestamps and compare uptime with the committed paper ledger. Keep the original 20:28 UTC start, record outages, and verify the new UTC schedule. Require a 1,440-minute window, at least 95% distinct successes, no halt, no unverified successes and a clean observer receipt.
 2. Preserve point-in-time universe and context data. Inspect coverage without inspecting protocol C comparative outcomes. Keep the fixed scanner filters. Check the sealed result after 2027-01-15 00:00 UTC.
 3. After the uptime gate rerun both suites, cross-check reports and resource trends, and arrange independent replication before any performance claim. Preserve cash regardless of uptime.
 4. Verify the daily training job after 30 full UTC days from 2026-12-18, then measure new independent outcomes. Do not feed rejected strategies into paper trading. Require separate shadow evidence and risk review before any change.
-5. Continue research on microstructure, multi-timeframe signals, event data, calibration and costed allocation. Register a new interval and budget before any confirmatory test. Never recycle A, B or D final results. Keep optional AI and RL isolated.
 
 ## Completed checkpoints
 
@@ -32,3 +37,4 @@
 - [x] Add incremental technical features with continuity checks. Freeze F before comparing outcomes.
 - [x] Measure MACD, Bollinger, ADX, combined technical and clustering/shift features with matched chronological windows.
 - [x] Reconcile a sample of historical trades, reject gaps, malformed fields and changed digests, and confirm cached restart.
+- [x] Independently verify operating evidence and actual closed training partitions without opening C or touching strategy permissions.

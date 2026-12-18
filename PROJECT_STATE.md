@@ -1,4 +1,4 @@
-# ApexTrade AI · 2026-12-17
+# ApexTrade AI · 2026-12-18
 
 Phase 17 live observation is open. The first record was at 20:28 UTC. Only the cash policy is approved. No credentialed interface, leverage, real orders or noncash approval. Phases 7 and 14 did not pass their performance gates. Later work remains isolated research and operational monitoring. Phase 18 has engineering checks only.
 
@@ -6,11 +6,13 @@ Phase 17 live observation is open. The first record was at 20:28 UTC. Only the c
 
 1. Read AGENTS.md, this file, TASKS.md and ROADMAP.md. Inspect Git status, recent log, private visibility of AhmedGhorbel04/ApexTradeAI and origin/main before changes. Preserve uncommitted work.
 2. Check `scripts/apex.cmd status`, `data/observer.json`, and `reports/operations/latest.json`. Confirm process liveness and fresh timestamps. Never start a second writer or observer. Keep HALT until deliberate review. The active host is Windows. Never run concurrent Windows and WSL writers.
-3. Recheck with the environment Python and scripts/check_uptime.py and scripts/verify_results.py. Compare the first verified receipt under reports/operations if present. A missing minute and an incomplete restart minute remain on record. Do not edit or reset the history.
-4. On shutdown use the launchers with stop and stop-observer. After a reboot run dashboard, run and observe in separate project terminals if inactive. A locked launch detects stale state. No global startup task or service. Local sessions can end when the host stops.
+3. Run `python -m apex.readiness` from the project environment and compare with reports/operations/first-window.json if present. Preserve all outages. See the incident below. Check the observer, backup and ledger even when scripts/check_uptime.py passes.
+4. The Windows ApexTradeAI user task supervises both workers. Confirm the machine is awake, signed in and on AC, check data/worker-health.json and verify actual progress before any intervention. Stop flags persist. See README.md for deliberate shutdown and recovery. The dashboard is launched separately.
 5. Run the suites before extending the code. CPython 3.13 Windows in .venv and CPython 3.14 Ubuntu WSL in .venv-linux. Dependencies, hardware limits and storage locations are in HARDWARE.md, README.md and the lock files. Preserve D: caches and ignored local evidence. No GPU requirement.
 
-## Evidence so far
+## Checkpoint history
+
+The newest entries are at the end. Follow the open list in TASKS.md in preference to historical next steps.
 
 - Public two-asset spot monitoring, causal daily partitions, scanner snapshots, book metrics and sanitized event metadata. Two distinct context snapshots verified. No reconstructed historic depth or news.
 - Sealed studies A, B and D each used 17,280 hourly records. All 14 final noncash tests in A/B failed. No allocation in D passed. Never reuse these final windows for selection. Protocol C has fixed prospective dates. See PROTOCOL.md and EXPERIMENTS.md.
@@ -45,3 +47,5 @@ Three technical indicator tests passed with prefix, gap, flat and monotone contr
 Protocol F completed. All five additions worsened mean Brier. All six controls exactly matched protocol E. No deployment. 144 tests passed on both platforms. Next review supervisor evidence and reconcile task priorities against the matrix.
 
 Public aggregate trade sample verified for both assets at 2026-12-18 02:20 UTC. The later receipt time prevents backdating. Keep flow out of decisions. Next verify recovery notes and observation gates.
+
+At 03:00 UTC the separate audit, backup, watchdog, observer and collector checks passed. The rolling window and complete training days did not. Recheck with the project Python and -m apex.readiness. Use the 145-row matrix and TASKS.md to distinguish pending engineering from prospective measurements. Never change deployment on a time check.

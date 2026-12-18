@@ -91,3 +91,5 @@ Three indicator tests in 0.002 s. Streaming 6,240 BTC hours to 6,192 aligned out
 F completed in 5.602 s including imports. Aligned baseline Brier differences between F and E were zero in every fold. 144 tests passed in 5.955 s on Windows and 24.228 s on Ubuntu WSL.
 
 Spot flow sample at 2026-12-18 02:20 UTC. BTC 3,256 and ETH 1,381 aggregate records matched all OHLCV fields. DuckDB wrote 32,986 bytes of Zstd Parquet total. Cold CLI 5.068 s, cached 1.026 s with identical receipt and digest for each pair. One sample only. 147 tests passed on Windows in 6.223 s and WSL in 24.648 s. 211 cash cycles reconciled.
+
+Readiness CLI 0.886 s with 215 reconciled cash cycles. 210 distinct successes in 393 elapsed minutes with 182 missing and no halt. No full fresh UTC day yet. Windows 150 tests in 5.917 s and WSL 150 in 26.184 s. Matrix inventory covers 110 code, config and test files.

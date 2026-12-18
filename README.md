@@ -81,3 +81,5 @@ Expand Market acceleration & liquidity for the second, research-only view. An em
 See [REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md) for scope, tests, remaining development and time-dependent evidence. Run the environment Python with scripts/check_matrix.py to verify the inventory.
 
 For an optional one-minute research sample run `python -m apex.flow 1797560400000` from the configured environment. Supply a settled UTC minute in milliseconds already present in both local spot archives. Files in `data/aggregate-trades/` are rechecked on repeat calls. A missing or changed sealed file requires investigation.
+
+Use `python -m apex.readiness` in the project environment to check the supervised installation. The uptime-only script checks a narrower condition. The combined check requires fresh worker receipts, actual snapshots and observer confirmation of the passing window. An error or an overlapping update may temporarily refuse readiness. Recheck on the next cycle. Training availability counts complete closed UTC partitions and permits recovered candles. It does not imply continuous observation or approval to trade.

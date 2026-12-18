@@ -20,3 +20,5 @@ apex.paper persists state and both quote, intent, reason, fill, fee and volatili
 The optional observer holds a separate maintenance lock. It reads SQLite and sealed results, writes local inspection evidence, invokes the daily backup using an exclusive backup lock, and schedules the forward comparison after its observation window.
 
 Point histories share an atomic Parquet writer and separate directories. The collector owns universe and the observer owns context-history. A duplicate timestamp must match the first payload. Context may be used for offline measurements only.
+
+The interactive Windows task invokes scripts/worker_service.py independently of the editor. apex.watchdog monitors both supervisor roles. apex.readiness is a separate read-only cross-check of live receipts, stored backups and fresh partitions. The observer continues its own scheduled checks. No availability report can change the allowlist. Sampled aggregate trades stay under data/aggregate-trades and have no paper execution path.
