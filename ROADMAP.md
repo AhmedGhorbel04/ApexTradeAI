@@ -33,3 +33,5 @@ Phase 15 restart coverage now includes supervisor backoff and integrity refusal.
 The 2026-12-18 checkpoint adds Windows scheduling and independent evidence checks. Require 1,440 elapsed minutes, at least 95% verified distinct coverage, zero halted minutes, no unverified successes, valid observer and backup evidence. C remains sealed until 2027-01-15 00:00 UTC. A full local 30-day training set is first possible 2027-01-17 00:00 UTC. Inspect partitions and subsequent outcomes separately. Development studies E and F did not authorize a new strategy.
 
 M1 through Q1 are complete as development studies. M2 will record eight weekly blocks of contemporaneous universe rotation and imbalance after C. Require missingness and turnover reporting and later independent evaluation. No statistical promotion from these blocks.
+
+S1 provided one exploratory BTC distribution score improvement with undercoverage and no corresponding ETH improvement. Independent confirmation and reliable tail estimates remain open. Q2's four weeks of book monitoring are separate from the scanner study. Preserve the Phase 17 gate after both observed outages.

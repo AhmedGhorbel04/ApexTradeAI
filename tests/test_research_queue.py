@@ -5,8 +5,8 @@ from unittest.mock import patch
 
 from apex.forecast import read,save
 from apex.market import MINUTE,PAIRS,DAY
-from apex.research_queue import BLOCKS,KEYS,compute,folder,order,tick
-from apex.rotation import cross_section,weekly,books
+from apex.research_queue import BLOCKS,BOOKS,PLAN,compute,folder,order,tick
+from apex.rotation import BOOK_BEGIN,HOUR,WEEK,cross_section,weekly,books
 from apex.storage import Policy,Storage
 from scripts import research_worker
 
@@ -27,7 +27,14 @@ class ResearchQueueTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             weekly(None,0,BLOCKS["M2-1"]-1)
         self.assertNotIn("O1",order(0,["M1"],{}))
-        self.assertEqual(order(BLOCKS["M2-1"],KEYS[:5],{}),["M2-1"])
+        self.assertNotIn("S1",order(0,[],{}))
+        self.assertEqual(order(0,[k for k in PLAN if k!="S1"],{}),["S1"])
+        self.assertEqual(order(BLOCKS["M2-1"],[*PLAN,*BOOKS],{}),["M2-1"])
+        self.assertEqual(order(BOOKS["Q2-1"]-1,PLAN,{}),[])
+        self.assertEqual(order(BOOKS["Q2-1"],PLAN,{}),["Q2-1"])
+        self.assertEqual(BOOKS["Q2-4"],BOOK_BEGIN+4*WEEK+HOUR)
+        with self.assertRaises(ValueError):
+            compute(None,"Q2-1",BOOKS["Q2-1"]-1)
         with patch("apex.research_queue.main",return_value="waiting"),patch("os.chdir"),\
                 patch("sys.path",[]),patch.dict("os.environ",{}):
             self.assertEqual(research_worker.run(),"waiting")
@@ -85,3 +92,33 @@ class ResearchQueueTests(unittest.TestCase):
             self.assertTrue(out["points"][PAIRS[0]][0]["clears"])
             del bars[MINUTE]
             self.assertFalse(books(history,0,DAY,15*MINUTE)["points"][PAIRS[0]])
+
+    def test_book_week_strict_availability_and_joint_coverage(self):
+        from apex.history import History
+        history = History(self.store)
+        self.addCleanup(history.db.close)
+        def day(pair,number):
+            start = number*DAY
+            return {t:(t,100,102,99,101,10) for t in range(start,start+DAY,MINUTE)}
+
+        def point(h,t):
+            i = (t-BOOK_BEGIN)//(15*MINUTE)
+            lag = {0:0,1:-1,2:15*MINUTE+1}.get(i,15*MINUTE)
+            return dict(observed_ms=t+int(i==3),books={
+                p:dict(observed=t-lag,imbalance=0 if i%2 else 1,spread_bps=1,depth_usdt=100)
+                for p in PAIRS if p==PAIRS[0] or i>=skip})
+
+        with patch.object(history,"day",side_effect=day),patch("apex.rotation.context",point),\
+                patch("apex.rotation.as_of",side_effect=AssertionError):
+            skip = 68
+            result = compute(history,"Q2-1",BOOKS["Q2-1"])
+            self.assertEqual(result["missing"],dict(zip(PAIRS,[4,68])))
+            self.assertIsNone(result["groups"])
+            skip = 67
+            result = compute(history,"Q2-1",BOOKS["Q2-1"])
+            self.assertEqual(result["expected"],672)
+            groups = result["groups"][PAIRS[1]]
+            self.assertEqual(groups["positive"]["n"],302)
+            self.assertEqual(groups["nonpositive"]["n"],303)
+            self.assertEqual(groups["positive"]["clearance"],1)
+            self.assertAlmostEqual(groups["nonpositive"]["change"],0.01)

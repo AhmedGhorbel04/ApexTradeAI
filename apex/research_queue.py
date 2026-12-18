@@ -5,20 +5,21 @@ from contextlib import closing
 
 from .forecast import read,save
 from .history import History
-from .rotation import BEGIN,WEEK,HOUR
+from .rotation import BEGIN,BOOK_BEGIN,BOOK_WEEKS,WEEK,HOUR
 from .storage import Storage,configure
 
 # Relative research value and initial CPU budget estimate in seconds.
-PLAN = {"M1":(10,3),"N1":(10,12),"O1":(8,10),"P1":(6,2),"Q1":(4,1)}
+PLAN = {"M1":(10,3),"N1":(10,12),"O1":(8,10),"P1":(6,2),"Q1":(4,1),"S1":(5,3)}
 BLOCKS = {f"M2-{i+1}":BEGIN+(i+1)*WEEK+HOUR for i in range(8)}
-KEYS = (*PLAN,*BLOCKS)
+BOOKS = {f"Q2-{i+1}":BOOK_BEGIN+(i+1)*WEEK+HOUR for i in range(BOOK_WEEKS)}
+KEYS = (*PLAN,*BOOKS,*BLOCKS)
 
 
 def order(now,completed,failed):
-    ready = {k:(9,6) for k,t in BLOCKS.items() if t<=now}
+    ready = {k:(9,6) for k,t in (BOOKS|BLOCKS).items() if t<=now}
     ready.update(PLAN)
-    for name in ("N1","O1"):
-        if ("M1" if name=="N1" else "N1") not in completed:
+    for name,parent in (("N1","M1"),("O1","N1"),("S1","P1")):
+        if parent not in completed:
             ready.pop(name)
     return sorted((k for k in ready if k not in completed and failed.get(k,0)<2),
                   key=lambda k:-ready[k][0]/ready[k][1])
@@ -36,12 +37,31 @@ def compute(history,key,now):
         from .horizons import run
     elif key=="Q1":
         from .rotation import pilot as run
+    elif key=="S1":
+        from .distributions import run
+        parent = load(folder(history.storage),"P1")
+        if not parent:
+            raise ValueError("Missing P1 receipt")
+        return run(history,parent["result"])
+    elif key in BOOKS:
+        from .rotation import book_week
+        return book_week(history,list(BOOKS).index(key),now)
     elif key in BLOCKS:
         from .rotation import weekly
         return weekly(history,list(BLOCKS).index(key),now)
     else:
         raise ValueError("Unregistered experiment")
     return run(history)
+
+
+def register(store,key,result):
+    if key=="O1":
+        from .horizons import index
+    elif key=="S1":
+        from .distributions import index
+    else:
+        return
+    index(store,result)
 
 
 def available():
@@ -104,9 +124,8 @@ def tick(store,now):
         for key in KEYS:
             receipt = load(root,key)
             if receipt:
-                if key=="O1" and key not in state["completed"]:
-                    from .horizons import index
-                    index(store,receipt["result"])
+                if key not in state["completed"]:
+                    register(store,key,receipt["result"])
                 completed.append(key)
                 state["errors"].pop(key,None)
             elif key in state["completed"]:
@@ -132,9 +151,7 @@ def tick(store,now):
             store.admit()
             save(root/(key+".json"),dict(key=key,started=now,seconds=time.perf_counter()-start,
                 cpu=time.process_time()-cpu,result=result))
-            if key=="O1":
-                from .horizons import index
-                index(store,result)
+            register(store,key,result)
             completed.append(key)
             del state["errors"][key]
         except Exception as error:

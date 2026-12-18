@@ -12,6 +12,8 @@
 
 ## Evidence that requires elapsed time
 
+Check each Q2 receipt after 01:00 UTC on Dec 26, Jan 2, Jan 9 and Jan 16. Retain low-coverage weeks and suppress directional summaries if either pair misses 90%. Keep weekly findings separate from C.
+
 1. Check the run and observer timestamps and compare uptime with the committed paper ledger. Keep the original 20:28 UTC start, record outages, and verify the new UTC schedule. Require a 1,440-minute window, at least 95% distinct successes, no halt, no unverified successes and a clean observer receipt.
 2. Preserve point-in-time universe and context data. Inspect coverage without inspecting protocol C comparative outcomes. Keep the fixed scanner filters. Check the sealed result after 2027-01-15 00:00 UTC.
 3. After the uptime gate rerun both suites, cross-check reports and resource trends, and arrange independent replication before any performance claim. Preserve cash regardless of uptime.
@@ -55,3 +57,4 @@
 - [x] Add transactional experiment deduplication and evidence-conflict tests. Recheck integrity and ensure the active collector loads the updated training admission guard.
 - [x] Run M1/N1/O1/P1/Q1, verify the 170-row leaderboard, monitor 15-minute scheduler and seal M2's post-C blocks in the protocol.
 - [x] Reconcile the second gap against the ledger and freeze S1 and Q2. Check the next research task receipt.
+- [x] Verify the recovered research schedule, reproduce P1 paired losses and seal S1. Add weekly Q2 evaluation with joint coverage checks.

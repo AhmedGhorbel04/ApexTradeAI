@@ -70,6 +70,25 @@ Across 319 disjoint forecast starts per asset, six-hour variance QLIKE improved 
 
 Q1 had seven usable 15-minute starts of 96 on each asset before C. With positive imbalance, one of three BTC and zero of three ETH changes exceeded spread plus 30 bp. Zero of four remaining observations per asset cleared it. Missing coverage dominates. No historical queue reconstruction. M2 must wait for its eight precommitted weeks after C.
 
+## S1 · which forecast improvements held up
+
+S1 used the same 260 development days as P1. The archive hash, variance losses and win counts matched before evaluation. Each asset had 711 training returns and 319 later six-hour observations. For variance loss the comparison is rolling versus EWMA. For distribution and event scores it is a fixed empirical distribution versus EWMA-rescaled training returns. The event is a simple gain above 34 bp.
+
+Positive reductions favor EWMA. Intervals are marginal 95% circular bootstrap percentiles for blocks of four and 28 observations. The adjusted p uses the larger one-sided p from the two block lengths and Holm correction across six comparisons. The last two columns omit the largest absolute difference or the 16 largest, respectively.
+
+| Asset and loss | Mean reduction | 4 observations | 28 observations | Adjusted p | Drop one | Drop 5% |
+|---|---:|---:|---:|---:|---:|---:|
+| BTC QLIKE | .05664 | [−.00547, .13101] | [.00645, .11068] | .2559 | .04003 | −.01495 |
+| BTC CRPS | .000122 | [.000029, .000212] | [.000053, .000208] | .0420 | .000132 | .000241 |
+| BTC Brier | .00543 | [−.00360, .01402] | [−.00315, .01327] | .3523 | .00655 | .01856 |
+| ETH QLIKE | .08895 | [.00686, .19065] | [.01938, .16806] | .2174 | .05775 | −.01451 |
+| ETH CRPS | −.000121 | [−.000239, −.000008] | [−.000204, −.000031] | 1 | −.000104 | −.000022 |
+| ETH Brier | −.00317 | [−.00705, .000256] | [−.00627, −.000065] | 1 | −.00248 | .000867 |
+
+The apparent variance advantage on both assets reversed after excluding the largest 5% of differences. This sensitivity check illustrates the influence of extreme observations. The full sample remains primary. Neither variance comparison survived correction.
+
+BTC continuous ranked probability score (CRPS) fell from .004561 to .004439. Only this comparison cleared .05 within the family. ETH rose from .009273 to .009394. Nominal 90% interval coverage fell from 95.61% to 86.52% on BTC and from 92.79% to 88.40% on ETH. Both scaled forecasts missed more observations than intended. Neither event score showed a corrected improvement. The reused development period and earlier examination of QLIKE make these exploratory findings. A separate pre-registered sample would be needed to assess reproducibility.
+
 ## Decision
 
 Maintain the cash champion, immutable risk checks and original eligibility criteria. The ledger covers policy trials. Training-screen rejections, pure forecast ablations and quote arithmetic have no legitimate realized return or Sharpe. Their diagnostics are separate here. Family-wise corrections do not correct the entire adaptive research history. Neither the blocked diagnostics nor cross-platform replay substitutes for new data and independent replication.
