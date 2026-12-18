@@ -55,3 +55,5 @@ G1 reproduced the E1 baseline and rejected adaptation. Only three of six interva
 H1 finished. No quote path remained positive after cost assumptions. No change to the two paper symbols. Next check -m apex.readiness, inspect prospective trend coverage without looking at C comparisons, then follow TASKS.md. Live monitoring runs outside Codex. See REQUIREMENTS_MATRIX.md for limitations. All 157 tests passed on both platforms.
 
 I1 completed from cc22100. No improvement over prevalence. Next independently reconstruct the four historical controls and run research-only cross-venue diagnostics. Preserve all final partitions.
+
+R1 matched all 48 fixed controls including double costs on both platforms. Same veto and dataset. External performance audit remains open. Next collect bounded J1 public OHLC observations.

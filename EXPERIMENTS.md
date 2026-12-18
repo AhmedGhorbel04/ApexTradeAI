@@ -144,3 +144,5 @@ Twelve three-symbol public book responses produced four sets. One exceeded the o
 ## I1 · fixed CPU challengers
 
 Run `python -m apex.competition` with local E1 evidence. Fold Brier means were 0.250022 training prevalence, 0.255010 logistic, 0.259930 histogram boosting, 0.251999 GRU and 0.254140 LSTM. Respective challenger mean simulated net returns were −5.99, −1.10 and −1.15 bp per 49-day asset window and −11.99, −4.82 and −3.92 bp under stress. Mean 90% interval coverage was 91.88%, 91.37% and 90.68%. Each had only one positive base window. None of 18 comparisons passed. These are development observations using overlapping labels and correlated markets. No model promotion.
+
+R1 uses `python -m apex.replication` to accumulate P&L from carried quantity and incremental changes between marks. It independently reconstructs all E1 control signals, execution, costs and reserves while calling the same mandatory `authorize` veto. The two operating systems matched counts and terminal inventory flags in 48 of 48 cases. This cannot detect a shared policy or input error or substitute for an independent external evaluation.

@@ -99,3 +99,5 @@ G1 Windows focused tests plus cold study 7.250 s, saved fold recheck 3.145 s. 15
 H1 Windows pilot 17.439 seconds for 12 reads. Saved evidence SHA recheck 1.139 s including output filter. Windows 157 tests in 6.005 s, WSL 157 in 26.651 s. Verified 227 cash cycles. Matrix accounts for 114 project source, test and configuration files.
 
 I1 cold CLI 8.326 s wall, 7.594 s CPU. Initial peak memory probe failed. Cached verification 2.455 s wall, 193.63 MiB peak working set after fixing the process handle. Six fit and inference times totaled 0.367 s histogram boosting, 1.579 s GRU, 1.564 s LSTM. Windows and WSL 161 tests in 6.185 and 26.764 s. 672 ledger cycles verified.
+
+R1 Windows 2.273 s wall, 2.047 s CPU and 102.82 MiB peak. WSL CLI including startup 8.493 s. Both platforms matched all 48 controls with maximum absolute differences 6.34e-15 net or smaller, 2.28e-13 fees, 1.96e-14 turnover and 3.04e-15 drawdown. Two focused tests passed plus the 120-file matrix check.
