@@ -1,4 +1,5 @@
 """T2/T3. Purged horizon and feature challenges, separate from strategy admission."""
+import math
 from itertools import product
 
 import numpy as np
@@ -125,12 +126,17 @@ def checkpoint(store,protocol,source,spec,calculate):
 
 
 def passed(trial,p):
-    if p>0.05 or trial["score"]["brier"]>=trial["score"]["reference"]:
+    def number(value):
+        return type(value) in (float,int) and math.isfinite(value)
+    loss,ref = (trial["score"][key] for key in ("brier","reference"))
+    if not (all(map(number,(loss,ref,p))) and 0<=p<=0.05 and 0<=loss<ref<=1):
         return False
     for cost in ("base","stress"):
         result = trial["runs"][cost]
-        if (result["net"]<=max(0,trial["benchmark"][cost]) or result["completed_trades"]<20
-                or result["unresolved"] or result["drawdown"]>0.05):
+        net,control,dd = result["net"],trial["benchmark"][cost],result["drawdown"]
+        if (not all(map(number,(net,control,dd))) or net<=max(0,control)
+                or type(result["completed_trades"]) is not int or result["completed_trades"]<20
+                or result["unresolved"] is not False or not 0<=dd<=0.05):
             return False
     return True
 
@@ -138,6 +144,20 @@ def passed(trial,p):
 def decision(trials):
     if len(trials) not in (90,120):
         raise ValueError("Incomplete family")
+    expected = {(pair,day,h,drop) for pair in PAIRS for day in (*DAYS,120)
+                for h,drop in product(HORIZONS,GROUPS) if day!=120 or len(trials)==120}
+    sources = {}
+    for trial in trials:
+        spec = trial["spec"]
+        key = (spec["pair"],spec["day"],spec["parameters"]["horizon"],trial["drop"])
+        label = "T3" if spec["day"]==120 else "T2"
+        if (key not in expected or spec!=design(*key) or trial["protocol"]!=label
+                or sources.setdefault(label,trial["source"])!=trial["source"]
+                or any(not 0<=trial["runs"][k]["p"]<=1 for k in ("base","stress"))):
+            raise ValueError("Invalid or repeated challenge")
+        expected.remove(key)
+    if len(set(sources.values()))!=len(sources):
+        raise ValueError("Reused replication source")
     # T2 assumes p=1 for all outstanding replications. T3 finalizes the entire family.
     p = [max(t["runs"][k]["p"] for k in ("base","stress")) for t in trials]
     adjusted = holm(p+[1.0]*(120-len(p)))[:len(p)]
@@ -189,3 +209,40 @@ def run(history,protocol,parent=None):
     rows,review = decision(family)
     return dict(source=source,trials=trials,controls=controls,rows=rows,review=review,
                 parent=digest(parent) if parent else None,approved=False)
+
+
+def audit(parent,replication):
+    """Reconcile all recorded decisions. Repeated forecasts are counts, never sample sizes."""
+    trials = parent["trials"]+replication["trials"]
+    if (replication["parent"]!=digest(parent) or len(parent["trials"])!=90 or len(trials)!=120
+            or decision(trials)!=(replication["rows"],replication["review"])
+            or decision(parent["trials"])!=(parent["rows"],parent["review"])):
+        raise ValueError("Unreconciled evidence")
+    report = {}
+    for trial in trials:
+        score = trial["score"]
+        base,stress = (trial["runs"][k] for k in ("base","stress"))
+        key = trial["protocol"]+"-"+str(trial["spec"]["parameters"]["horizon"])
+        group = report.setdefault(key,dict(trials=0,starts=0,above=0,safe=0,no_signal=0,
+            no_fill=0,trades=0,max_trades=0,better_loss=0,beats_controls=0,positive=0,
+            stressed_positive=0,open_end=0,excess_drawdown=0,min_raw=1.0))
+        above = sum(p>=.55 for p in score["forecasts"])
+        if not 0<=score["signals"]<=above<=score["n"]:
+            raise ValueError("Invalid signal counts")
+        group["trials"] += 1
+        group["starts"] += score["n"]
+        group["above"] += above
+        group["safe"] += score["signals"]
+        group["no_signal"] += not score["signals"]
+        group["no_fill"] += not base["fills"]
+        group["trades"] += base["completed_trades"]
+        group["max_trades"] = max(group["max_trades"],base["completed_trades"])
+        group["better_loss"] += score["brier"]<score["reference"]
+        group["beats_controls"] += all(trial["runs"][k]["net"]>max(0,trial["benchmark"][k])
+                                       for k in ("base","stress"))
+        group["positive"] += base["net"]>0
+        group["stressed_positive"] += stress["net"]>0
+        group["open_end"] += base["unresolved"] or stress["unresolved"]
+        group["excess_drawdown"] += max(base["drawdown"],stress["drawdown"])>.05
+        group["min_raw"] = min(group["min_raw"],max(base["p"],stress["p"]))
+    return report

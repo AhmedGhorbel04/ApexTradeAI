@@ -9,7 +9,7 @@ from apex.archive import MODEL_START,HOUR
 from apex.attribution import attribute
 from apex.breadth import rank, measure, summarize, run, STEP
 from apex.challengers import (GROUPS, HORIZONS, ORIGIN, checkpoint, design, indices,
-                              passed, predict, table)
+                              passed, predict, table, decision, audit)
 from apex.forward import START
 from apex.market import PAIRS,DAY
 from apex.research_queue import BREADTH, compute, order
@@ -80,6 +80,24 @@ class ChallengerTests(unittest.TestCase):
         for change in (dict(net=-.01),dict(completed_trades=19),dict(unresolved=True),dict(drawdown=.06)):
             trial["runs"]["stress"] = dict(ok,**change)
             self.assertFalse(passed(trial,.01))
+
+    def test_invalid_family_and_resolution(self):
+        from apex.validation import require_resolution
+        invalid = dict(net=float("nan"),completed_trades=20,unresolved=False,drawdown=.01)
+        item = dict(score=dict(brier=.1,reference=.2),benchmark=dict(base=0,stress=0),
+                    runs=dict(base=invalid,stress=invalid))
+        self.assertFalse(passed(item,.01))
+        invalid["net"] = .05
+        self.assertFalse(passed(item,float("nan")))
+        item.update(spec=design(PAIRS[0],110,6,"full"),drop="full",protocol="T2",source="s")
+        invalid["p"] = .001
+        with self.assertRaises(ValueError):
+            decision([item]*90)
+        with self.assertRaises(ValueError):
+            audit(dict(trials=[]),dict(parent=None,trials=[]))
+        with self.assertRaises(ValueError):
+            require_resolution(120,2000)
+        require_resolution(24,9999)
 
     def test_missing_exits_do_not_change_selection(self):
         def point(t):

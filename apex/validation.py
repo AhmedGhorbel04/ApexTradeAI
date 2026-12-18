@@ -10,6 +10,13 @@ def split(n, boundary, stop, horizon=1, gap=21):
     return range(boundary - horizon), range(boundary + gap, stop)
 
 
+def require_resolution(size,draws):
+    """Require at least ten attainable tail ranks at the first Holm boundary."""
+    if (type(size) is not int or type(draws) is not int or size<1
+            or draws+1 < 200*size):
+        raise ValueError("Inadequate Monte Carlo resolution for family size")
+
+
 def holm(p_values):
     """Holm adjusted p-values. Input must include all attempted hypotheses."""
     if not p_values or not all(math.isfinite(p) and 0 <= p <= 1 for p in p_values):

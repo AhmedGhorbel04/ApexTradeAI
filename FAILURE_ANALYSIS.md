@@ -142,3 +142,20 @@ Half the 66 observed laggards narrowed their relative gap. Counting all missing 
 ## Decision
 
 Maintain the cash champion, immutable risk checks and original eligibility criteria. The ledger covers policy trials. Training-screen rejections, pure forecast ablations and quote arithmetic have no legitimate realized return or Sharpe. Their diagnostics are separate here. Family-wise corrections do not correct the entire adaptive research history. Neither the blocked diagnostics nor cross-platform replay substitutes for new data and independent replication.
+
+## T2 and T3 gate reconciliation
+
+The 120 evaluations cover 30 designs across four folds. Counts pool repeated variants and markets, not independent samples. Above means forecasts at least .55, safe excludes thin, abnormal or uncertain regimes. Trades are closed base-cost round trips. Wins require positive net beating all controls under both costs. Lower loss compares Brier to training prevalence.
+
+| Block | Trials | Starts | Above | Safe | No fills | Trades | Max per trial | Lower loss | Wins | Best raw p across trials after worst block and cost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| T2 1h |30|35190|52|45|20|22|4|29|0|.13293|
+| T2 6h |30|5850|79|74|12|54|7|11|4|.10895|
+| T2 24h |30|1440|118|118|2|144|15|14|4|.07946|
+| T3 1h |10|18930|153|148|0|49|8|6|0|.42179|
+| T3 6h |10|3150|143|143|1|76|16|3|0|.12694|
+| T3 24h |10|780|77|77|1|70|13|0|0|.20940|
+
+T2's 1h forecasts frequently improve average loss but only 45 of 35,190 starts generate eligible targets. All 36 zero-fill trials had zero eligible signals. Adjacent targets can extend a single position, and the replay can veto or miss fills. No trial reached 20 closed trades. None breached 5% drawdown or ended with inventory. T3 had 11 positive at base cost and eight positive at double cost, zero beating controls under both. The 24h predictive improvement vanished entirely in replication.
+
+**Design defect.** With plus-one smoothing and 2,000 draws the first Holm step has a lower bound of 120/2001 = .05997. No possible T result could pass .05. Separately the best actual raw p was .07946 and every adjusted p was one. Preserve the sealed outcomes. No extra draws, reduced family, relaxed hurdle or refit. Future V preflight requires at least ten attainable tail ranks at the first Holm boundary. Family reconciliation now rejects duplicate or mismatched designs and invalid cost probabilities. Gate checks reject nonfinite inputs.
