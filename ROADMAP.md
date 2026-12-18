@@ -31,3 +31,5 @@ Current status is summarized in PROJECT_STATE.md. Phase 7 and 14 performance gat
 Phase 15 restart coverage now includes supervisor backoff and integrity refusal. Phase 17 remains open under supervised Windows paper monitoring. The Phase 18 review still needs longer operational records and independent replication.
 
 The 2026-12-18 checkpoint adds Windows scheduling and independent evidence checks. Require 1,440 elapsed minutes, at least 95% verified distinct coverage, zero halted minutes, no unverified successes, valid observer and backup evidence. C remains sealed until 2027-01-15 00:00 UTC. A full local 30-day training set is first possible 2027-01-17 00:00 UTC. Inspect partitions and subsequent outcomes separately. Development studies E and F did not authorize a new strategy.
+
+M1 through Q1 are complete as development studies. M2 will record eight weekly blocks of contemporaneous universe rotation and imbalance after C. Require missingness and turnover reporting and later independent evaluation. No statistical promotion from these blocks.

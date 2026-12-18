@@ -15,6 +15,19 @@ class DiagnosticsTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.store = Storage(Path(tmp.name), Policy(reserve_mib=1))
 
+    def test_queue_alerts_isolated_from_ledger(self):
+        from apex.forecast import save
+        from apex.research_queue import folder
+        root = folder(self.store)
+        root.mkdir(parents=True)
+        path = root/"state.json"
+        save(path,dict(checked=1000,completed=[],running=None,errors={}))
+        info = evidence(self.store,1900,load,False)
+        self.assertIn("Research scheduler stale",info["research_alerts"])
+        self.assertEqual(info["quant"]["rows"],[])
+        path.write_text("{}")
+        self.assertIn("Research queue unreadable",evidence(self.store,1900,load,False)["research_alerts"])
+
     def test_rank_within_study(self):
         with registry(self.store) as db:
             for name,source,loss in (("B","study2",0.1),("C","study1",0.32),("A","study1",0.23)):

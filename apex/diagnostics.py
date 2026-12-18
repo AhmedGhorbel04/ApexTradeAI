@@ -39,6 +39,22 @@ def evidence(storage,now,load,running):
     """Optional files may be absent or damaged without hiding the HALT controls."""
     info = dict(verified=False,observer="Unavailable",errors=[],research_alerts=[])
     try:
+        from .research_queue import folder,leaderboard as results,read
+        state = folder(storage)/"state.json"
+        if state.is_file():
+            if state.is_symlink():
+                raise ValueError("Linked research state")
+            queue = read(state)
+            age = now-queue["checked"]/1000
+            if not 0<=age<=1800:
+                info["research_alerts"].append("Research scheduler stale")
+            if queue["errors"] and not queue["running"]:
+                info["research_alerts"].append("Check research queue")
+            info["quant"] = dict(checked=queue["checked"],running=queue["running"],
+                                 completed=len(queue["completed"]),rows=results(storage))
+    except (OSError,TypeError,KeyError,ValueError,AttributeError,OverflowError):
+        info["research_alerts"].append("Research queue unreadable")
+    try:
         from .intelligence import latest as public_data
         info["public"] = public_data(storage,int(now*1000))
         failure = load(storage.data/"public-context-error.json")

@@ -46,6 +46,11 @@ nav{justify-content:flex-start;gap:8px}.alert{color:#ffc184}#msg:empty{display:n
 <section><h2>System health</h2><div id="system"></div></section></div>
  <section><div class="row"><h2>Live reliability check</h2><small id="checked"></small></div>
  <p id="soak"></p><p id="audit"></p><p class="alert" id="issues" role="status"></p></section>
+ <details><summary>Strategy leaderboard · historical simulations</summary>
+ <section><div class="row"><h2>Out-of-sample results</h2><small id="queue"></small></div>
+ <label>Study <select id="cohort" aria-label="Filter strategy results by study"></select></label>
+ <p>Ranked by net return within each market and window. D and RL show mean episodes. Sharpe is hourly or per D episode. Lower Holm p means stronger evidence against cash. Missing estimates show a dash. Only cash is approved.</p>
+ <div id="strategy-results"></div></section></details>
  <details><summary>Model leaderboard &amp; regime scores</summary>
  <section><h2>Research registry</h2><p>Worst fold across both markets. Excess is measured against the strongest control. Positive Brier gain means lower forecast error.</p>
  <div id="board"></div></section>
@@ -64,6 +69,14 @@ function table(id,headers,rows){
    const row=t.insertRow();for(const v of vals){const c=document.createElement(i?'td':'th');c.textContent=v??'—';row.append(c)}
  }$(id).replaceChildren(t)
 }
+let trials=[];
+function showTrials(){
+ const key=$('cohort').value;
+ table('strategy-results',['OOS','Market','Strategy','Model','Net %','Stress %','Sharpe','Max DD %','Profit factor','Holm p','Decision evidence'],
+   trials.filter(r=>r.study===key).map(r=>[r.fold,r.pair,r.strategy,r.architecture,
+     ...[r.net,r.stress,r.sharpe,r.drawdown,r.factor,r.p].map((v,i)=>number(Number.isFinite(v)&&[0,1,3].includes(i)?100*v:v,4)),r.reason]));
+}
+$('cohort').addEventListener('change',showTrials);
 function draw(series){
  const ctx=$('chart').getContext('2d');ctx.clearRect(0,0,1000,240);text('times','Awaiting a complete paper cycle');
  if(!series.length)return;
@@ -89,6 +102,17 @@ function render(d){
  table('research',['Study','Status'],[['Baseline scenarios',d.archive.scenarios],['Model comparisons',d.models.tests],['Qualified challengers',d.models.shadow_candidates?.length],['Discovery trials',d.search.trials],['Prediction / confidence','No approved model'],['Fresh training days',a.learning?.full_days!=null?a.learning.full_days+' of 30':a.learning?.active]]);
  table('system',['Resource','Latest'],[['Host CPU',pct(r.cpu)],['Host memory',pct(r.ram)],['Managed files',number(r.used/1048576)+' MiB'],['Drive free',number(r.free/1073741824)+' GiB'],['Public market API',a.error||(a.complete?'Last request OK':'Unknown')],['Paper alerts',a.paper_error||'None'],['Feed errors',Object.keys(a.context?.errors||{}).join(', ')||a.context_error||'None']]);
  let e=d.evidence,b=e.board||{};
+ const q=e.quant;
+ text('queue',q?when(q.checked)+' · '+q.completed+' finished · '+(q.running||'Idle'):'Awaiting verified evidence');
+ trials=q?.rows||[];
+ const studies=[...new Set(trials.map(r=>r.study))],select=$('cohort');
+ if([...select.options].map(o=>o.value).join()!==studies.join()){
+   const old=select.value;
+   select.replaceChildren(...studies.map(k=>new Option(k,k)));
+   if(studies.includes(old))select.value=old;
+   else if(studies.includes('O1'))select.value='O1';
+ }
+ showTrials();
  const v=e.pulse;
  const breadth=v?.breadth,shift=e.shifts;
  const context=e.public?.values||{},sent=context.sentiment,globalMarket=context.global,chain=context.blocks;

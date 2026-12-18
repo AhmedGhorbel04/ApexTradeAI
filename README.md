@@ -89,3 +89,11 @@ The local dashboard displays market breadth, turnover of positive leaders and ch
 Hourly public market context appears under Market acceleration & liquidity. Use `python -m apex.intelligence` for a cached inspection. Create `data/DISABLE-CONTEXT` to disable these additional automatic requests. Existing ledger, order policy and collector operate without them.
 
 `python -m scripts.evidence` runs the tests with Python call tracing and compares observed module calls with the matrix. The platform-specific JSON stays in reports. The isolated script uses the CPython monitoring API without installing packages or changing global settings.
+
+## Research results and offline scheduling
+
+Open [the failure analysis](FAILURE_ANALYSIS.md) and [historical leaderboard](RESEARCH_LEADERBOARD.md), or expand Strategy leaderboard at http://127.0.0.1:8787 when the dashboard runs. The displayed order is within study, window and asset. The dashboard has no research-to-order switch.
+
+Windows Task Scheduler runs ApexTradeAIResearch as the logged-on user every 15 minutes on this host, independently of Codex. Check with `schtasks.exe /Query /TN ApexTradeAIResearch /V /FO LIST`. Its command is `D:\ApexTradeAI\.venv\Scripts\pythonw.exe -I -B D:\ApexTradeAI\scripts\research_worker.py`. Use the project Python on Linux with `python -I -B scripts/research_worker.py` for one tick. No Linux service installed. One tick does at most one due computation. View status with `python -m apex.research_queue` in the single-thread project environment to run the next tick. Use data/PAUSE-RESEARCH to prevent future launches of work. PAUSE-SERVICE and HALT also block new work. The task does not restart the live agents or override paper controls. Pausing leaves any in-flight bounded calculation to finish.
+
+Keep reports/quant and the archived source receipts locally. Queue state records attempts before computation and recovers published results without repeating them. Two interrupted or failed attempts suspend that key for review. Investigate the error and preserve receipts before recovery. Never clear completed keys to regenerate favorable results. M2 will remain dormant until the first weekly sample matures on 2027-01-23 at 01:00 UTC.

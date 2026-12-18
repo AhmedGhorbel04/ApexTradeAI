@@ -1,0 +1,75 @@
+# What failed in the historical research
+
+2026-12-18 UTC · Spot simulations only · [170 strategy and control rows](RESEARCH_LEADERBOARD.md) · [Folds and budgets](PROTOCOL.md) · [Earlier detailed results](EXPERIMENTS.md)
+
+**Keep cash.** No tested candidate has established a statistically reliable, executable net edge under the existing gates. Rejection covers four distinct outcomes here. Some rules lose after costs, some fail to generalize, some almost never fire, and others have too little independent evidence. Failure to show an edge does not establish its absence.
+
+## Data, labels and validation
+
+M1 reads published A, B, D results, verifies their report digests and reproduces all 24 Grid validation returns, drawdowns and fill counts under both cost settings. No new A, B or D final evaluations. N1 reproduces all 42 historical development Brier scores to tolerance before diagnosing the forecasts. O1 deliberately reuses development windows, so surviving these tests could only justify another independent study. C remains sealed.
+
+N1 checked 6,240 consecutive hourly bars per asset in the verified B development prefix. No zero-volume hours, zero flat BTC closes and two unchanged ETH closes. Good coverage cannot rule out venue or survivor bias, bid/ask bounce or unavailable executable quotes. All windows share a single venue and two large assets. Direction labels overlap by five hours. Expanding fits of 1,866, 3,066 and 4,266 rows have only 311, 511 and 711 nonoverlapping six-hour starts. Each 49-day scoring fold has 1,170 labels but only 195 disjoint starts. Shared markets and longer dependence reduce information further.
+
+| Asset and boundary day | Up % | Above 34 bp % | Mean six-hour bp | SD bp |
+|---|---:|---:|---:|---:|
+| BTC 110 |52.31|35.56|9.4|113.6|
+| BTC 160 |51.97|31.03|3.2|89.2|
+| BTC 210 |53.25|29.57|4.3|85.3|
+| ETH 110 |51.62|40.68|15.6|216.3|
+| ETH 160 |50.77|40.86|2.3|174.3|
+| ETH 210 |58.72|48.21|34.7|183.6|
+
+Rates use all labels. Moments use disjoint starts. Even the strongest mean was only about 0.19 standard deviations. A correctly predicted small rise often misses the cost hurdle. A label above that hurdle is still a close-to-close hypothetical move. Signals face a full bar of delay and can be vetoed, unfilled or closed before six hours.
+
+## Predictive failures
+
+Brier loss measures mean squared error of the up probability. Lower is better. Training prevalence scored 0.249872 in training and 0.250022 outside training on average. ECE uses ten fixed bins. Bias is predicted minus empirical frequency. Alert counts below refer to overlapping labels where p ≥ 0.65 and expected change > 34 bp outside restricted states. They are neither independent trials nor realized trades.
+
+| E1 or I1 fit | Train | OOS | Disjoint OOS | ECE | Bias | SD of p | Alerts | Correct up | Above cost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Compact logistic |.245024|.251533|.251583|.0516|−.0429|.0608|80|54|49|
+| Full logistic |.242074|.255010|.256520|.0578|−.0467|.0824|143|85|76|
+| Extra trees |.242943|.250560|.250366|.0435|−.0375|.0290|0|0|0|
+| Equal blend |.242266|.251259|.251732|.0481|−.0424|.0533|52|36|34|
+| Histogram boosting |.218606|.259930|.259323|.0725|−.0464|.0862|79|42|35|
+| GRU |.241640|.251999|.250603|.0563|−.0400|.0692|49|20|16|
+| LSTM |.239579|.254140|.253405|.0628|−.0458|.0570|26|10|8|
+
+- Boosting has the largest train-to-test deterioration, 0.041324. The full logistic model improves on compact in training and loses to it out of time. Both patterns are consistent with overfitting or distribution shift. No model improves the mean all-label prevalence score.
+- Extra trees gives the narrowest predictions, consistent with heavy shrinkage or underfitting. Zero orders cannot establish execution quality. The blend moderates probability error but stays worse than prevalence. GRU and LSTM miss direction on most alerts and each has one positive window of six. More model capacity lacks support.
+- All seven underestimate up frequency by 3.75–4.67 percentage points on average. In 693 bullish observations the Brier deterioration versus prevalence ranges from about .0077 to .0413. All seven also deteriorate on 355 breakouts. Six improve in 371 bearish observations, where a spot long cannot monetize a correctly predicted drop except by avoiding exposure. Sideways accounts for 4,342 of 7,020 labels. Seven abnormal labels are inadequate for inference. These are post-hoc strata.
+- Mean disjoint Spearman association with future returns for 24-hour momentum decays from −.113 in training to −.062 out of time. Volume ratio changes from −.045 to +.053, matching training sign in only one of six windows. Correlation drops from +.099 to +.055. No feature reaches .07 absolute mean test association. Individual signs are exploratory given dependent folds and feature multiplicity.
+- F1 adding MACD, Bollinger, ADX, combined indicators or cluster/shift features worsened mean probability error by .000108, .001717, .003611, .005394 and .000561. Zero of 30 corrected passes. G1 rolling intervals reduced mean width but increased upside misses from 56 to 67, with only 88.2% coverage on two ETH windows. Online direction calibration worsened disjoint Brier to .256922. L1 refitted logistic and conditional prevalence both lagged ordinary prevalence on both assets. Recency alone did not solve drift.
+
+## Trading and execution failures
+
+Net and stressed means below are **basis points of simulated account return per asset window** unless labeled daily. Each starts independently. A 10 bp fee, 2 bp half spread and 5 bp adverse slippage per side imply a nominal 34 bp round trip on deployed capital. Bar extremes, volume participation and risk checks constrain fills. Doubling assumptions changes eligible fills. Adding back fees holds the observed path fixed and still includes other frictions. Neither exercise identifies a causal frictionless return.
+
+- A final passive prices moved −22.16% BTC and −30.51% ETH. Capped hold averaged −132.59 bp despite low turnover. SMA and momentum averaged −198.40 and −187.73 with 434 and 614 total fills. Each individual loss survives adding back fees. Directional exposure and churn both matter. Earlier minute-scale baseline smoke runs had only 279 evaluation bars per split and no independent inference.
+- B final logistic, forest, equal and adaptive blends averaged −22.92, −9.40, −14.99 and −14.99 bp. All eight results were negative. Even the small ETH probability gains of forest, equal and adaptive (.000566, .000514, .000542) did not translate to positive net. BTC error worsened across all four. Equal and adaptive gave identical final net by asset. B doubles the forecast hurdle during stress, confounding selection and costs.
+- Grid breakout and reversion lost across all eight variants each. Only three ETH trend variants were positive. All 24 training nets were nonpositive. Volume thresholds and relative confirmation changed outcomes without stabilizing them across assets. One validation result remained positive at double cost. Deflated score .09355 and split-ranking instability around 33% reinforce the selection risk. All Grid adjusted p values were 1.
+- E1 control hold gained 138.34 bp on average in a different period, with open exits. SMA and momentum flipped from +39.23 and +34.36 to −12.41 and −26.63 under stress. Compression, dislocation and pullback had zero positive windows and averaged −10.01, −54.32 and −37.15 bp. Dislocation produced 714 fills and its residual often stayed extreme. Only 401 of 798 extremes narrowed. The two regressions share assets.
+- E1 compact, full and blend averaged +6.43, +12.09 and +5.81 bp with only 3, 3 and 2 positive windows. Delaying full logistic by one extra hour cut its mean to +4.89 bp and reversed ETH day 160. All 42 corrected comparisons failed. I1 histogram, GRU and LSTM averaged −5.99, −1.10 and −1.15 bp. None improved under stress.
+- K1 screened 90 unique training rules. Five asset windows abstained. The chosen ETH day 210 crossing had 43 qualifying training events yet lost 9.96 bp in validation. Six calibration entries missed the required ten. Adaptive funding correctly stayed zero. The episodic RL agent found negative estimated action values in all 17 observed states per asset with at most 18 BTC or 22 ETH examples per state. Both 101-episode tests tied cash. No evidence for relaxing the reward or entry gate.
+- D minimum variance, parity, target and equal returned +2.118, +1.952, +.384 and +1.918 bp per isolated day. The strongest corrected evidence against cash was p ≈ .261. Each allocation recorded 25 unresolved legs across cost scenarios. Sizing changes exposure and cannot repair unvalidated signals.
+- H1 delayed triangle quotes peaked at +2.26 bp raw, −42.66 bp after costs. J1 found two extremes per asset and zero 100 bp hurdle clearances. A one-bar delay reversed ETH mean narrowing. Quotes lack synchronized, executable multi-leg evidence. The large-move study also found zero marked account days reaching 3% despite frequent asset moves of that size.
+
+## New experiments
+
+| O1 policy | Mean bp | Double cost bp | Positive windows | Fills | Mean Brier |
+|---|---:|---:|---:|---:|---:|
+| Confirmed relative strength |8.825|−25.336|2/6|554|—|
+| Regime-weighted 1/6/24h |3.408|.418|3/6|62|.253784|
+| Training-selected products |5.744|4.584|2/6|52|.255989|
+
+O1 applies one Holm family across the 18 policy tests. All adjusted p values were 1. The training prevalence benchmark was .250007. Horizon probabilities forecast different events, so their blend must be judged empirically against six-hour direction. Of 94 horizon alerts, 93 came in the first windows. Of 119 product alerts, 115 came there too. Training selected daily momentum interactions with RSI, expansion and volatility in both later windows for both assets. That stability did not rescue out-of-time calibration. The two-asset rotation is highly cost-sensitive. In 147 separate daily rotation episodes equal and target funding averaged +.006 and −.014 bp, changing to −.741 and −.124 under stress. Both had one unresolved normal and five stressed exits. Lower stress loss can arise simply from holding cash.
+
+P1 fit log ETH on log BTC over 180 development days. Slope 2.165, residual statistic −1.688, empirical p .654 under 499 paired centered increment resamples. No evidence against this random-walk null. In the subsequent 80 days the mean shifted by −.70 fit standard deviations but there were zero sampled two-sigma starts. No convergence probability can be estimated. The zero-lag statistic and iid increment null miss volatility clustering. No hedge or short simulation.
+
+Across 319 disjoint forecast starts per asset, six-hour variance QLIKE improved from .7813 to .7247 BTC and .9050 to .8160 ETH with EWMA. EWMA won only 157 BTC and 155 ETH individual comparisons. BTC rising/low-volume periods worsened and ETH falling/high-volume loss improved from 1.781 to 1.500. Treat this as a forecast lead, with no trading authorization.
+
+Q1 had seven usable 15-minute starts of 96 on each asset before C. With positive imbalance, one of three BTC and zero of three ETH changes exceeded spread plus 30 bp. Zero of four remaining observations per asset cleared it. Missing coverage dominates. No historical queue reconstruction. M2 must wait for its eight precommitted weeks after C.
+
+## Decision
+
+Maintain the cash champion, immutable risk checks and original eligibility criteria. The ledger covers policy trials. Training-screen rejections, pure forecast ablations and quote arithmetic have no legitimate realized return or Sharpe. Their diagnostics are separate here. Family-wise corrections do not correct the entire adaptive research history. Neither the blocked diagnostics nor cross-platform replay substitutes for new data and independent replication.
