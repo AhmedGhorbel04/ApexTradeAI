@@ -64,3 +64,4 @@
 - Audit all 145 group IDs against executed test modules, catch stubs and validate training alignment.
 - Index exact research configurations, validate prior evidence and reject unexplained repeats across protocols.
 - Diagnosed historical model failures, added a simulation leaderboard, bounded research queue, rotation, horizon forecasts, interactions, spread diagnostics and a book pilot.
+- Register the S1 distribution comparison and four Q2 monitoring weeks. Record a second live interruption.

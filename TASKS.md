@@ -54,3 +54,4 @@
 - [x] Check all required matrix group IDs, mapped calls, placeholder patterns, restart controls, chronology, dependency consistency and integrity.
 - [x] Add transactional experiment deduplication and evidence-conflict tests. Recheck integrity and ensure the active collector loads the updated training admission guard.
 - [x] Run M1/N1/O1/P1/Q1, verify the 170-row leaderboard, monitor 15-minute scheduler and seal M2's post-C blocks in the protocol.
+- [x] Reconcile the second gap against the ledger and freeze S1 and Q2. Check the next research task receipt.
