@@ -43,3 +43,9 @@ Development-only B days 0–259, six E folds. Refit full fixed logistic and ridg
 ## H · quote consistency pilot
 
 Collect four sets of three public book-ticker snapshots for BTCUSDT, ETHBTC and ETHUSDT one second apart or slower. Inspect each direction at the first receipt and at consecutive receipts for successive legs. Require request times no longer than one second and report gaps over five seconds as unavailable. Compute raw bid/ask discrepancy and a 10 USDT depth screen with at most 5% of each side, 10 bps fees and 5 bps impact per conversion, then double costs. Retain unavailable samples. No significance test, fills, asset eligibility or profit inference. No retrospective selection.
+
+## I1 · CPU model competition
+
+Use the six frozen E development splits and verify the archived E1 input hash. Exclude B days 260 onward and every final evaluation. One fixed fit per market and split for each of histogram gradient boosting (40 rounds, 7 leaves), GRU and LSTM (8 hourly frames, 8 units, 8 chronological epochs, batch 128, Adam step 0.003, seed 42). Separate probability and six-hour return outputs. Compare Brier against prevalence and E1 logistic, return MAE, fixed 90% residual coverage, regime scores, latency and costed replay with the same 0.65 and 34 bp thresholds. Compare cash, hold, SMA and momentum. Test hourly net changes against cash with 24 and 72 hour blocks using the worse p and Holm over 18 variants. This is exploratory and cannot confer approval. Checkpoint completed folds. No search over hyperparameters.
+
+Replication R1 checks all four original E1 controls across six folds at two costs using a second accounting implementation and the same mandatory risk veto. Require identical fill counts, exit state and an absolute error no larger than 1e-9 for fees, returns, turnover and drawdowns. Exclude all finals.

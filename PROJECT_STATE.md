@@ -53,3 +53,5 @@ At 03:00 UTC the separate audit, backup, watchdog, observer and collector checks
 G1 reproduced the E1 baseline and rejected adaptation. Only three of six interval scores improved and none passed Holm. Keep the current forecaster unchanged. Review risk and data readiness independently.
 
 H1 finished. No quote path remained positive after cost assumptions. No change to the two paper symbols. Next check -m apex.readiness, inspect prospective trend coverage without looking at C comparisons, then follow TASKS.md. Live monitoring runs outside Codex. See REQUIREMENTS_MATRIX.md for limitations. All 157 tests passed on both platforms.
+
+I1 completed from cc22100. No improvement over prevalence. Next independently reconstruct the four historical controls and run research-only cross-venue diagnostics. Preserve all final partitions.

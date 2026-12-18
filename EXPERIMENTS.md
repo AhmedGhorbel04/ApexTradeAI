@@ -140,3 +140,7 @@ Across 1,170 non-overlapping six-hour labels within six development folds, rolli
 ## H1 · public triangle quotes
 
 Twelve three-symbol public book responses produced four sets. One exceeded the one-second request limit and stayed in the data as slow. Three sets yielded six directional observations. Same-receipt raw differences were all negative. The highest delayed raw difference was +2.26 bps, falling to −42.66 bps after assumed costs and −87.42 bps under double cost. All costed differences were negative. These are arithmetic screens, with no fill, profit or statistical evidence. A single response cannot establish simultaneous exchange timestamps. No tick rounding, order queue, partial fill, residual inventory or cross-venue transfer simulation. Check the fixed retained inputs with `python -m apex.triangle`.
+
+## I1 · fixed CPU challengers
+
+Run `python -m apex.competition` with local E1 evidence. Fold Brier means were 0.250022 training prevalence, 0.255010 logistic, 0.259930 histogram boosting, 0.251999 GRU and 0.254140 LSTM. Respective challenger mean simulated net returns were −5.99, −1.10 and −1.15 bp per 49-day asset window and −11.99, −4.82 and −3.92 bp under stress. Mean 90% interval coverage was 91.88%, 91.37% and 90.68%. Each had only one positive base window. None of 18 comparisons passed. These are development observations using overlapping labels and correlated markets. No model promotion.

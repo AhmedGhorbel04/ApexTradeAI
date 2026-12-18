@@ -23,3 +23,5 @@ E1 used training-only standardized logistic and ridge fits on six and fifteen fe
 F1 used the matched E1 full logistic reference. No feature variant improved mean Brier or passed multiple-testing correction. The additional indicators are offline diagnostics only.
 
 G1 compares fixed forecasts with a rolling residual radius and a delayed online logit intercept. No challenger qualified. Keep both mechanisms out of prospective predictions and paper decisions.
+
+I1 measures three fixed CPU candidates. Small eight-unit GRU and LSTM models use backpropagation through eight hourly frames with train-only transforms. Histogram boosting uses scikit-learn. All rejected. No model serialization from untrusted sources. No change to live inputs.
