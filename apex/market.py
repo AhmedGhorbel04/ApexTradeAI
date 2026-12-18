@@ -39,8 +39,9 @@ class Quote:
     ask_qty: float
 
     def __post_init__(self):
-        if not (0 < self.bid <= self.ask and all(math.isfinite(x) and x > 0
-                for x in (self.ask, self.bid_qty, self.ask_qty))):
+        if (type(self.observed_ms) is not int or self.observed_ms<0 or
+                not all(type(x) in (int,float) and 0<x<1e12
+                        for x in (self.bid,self.ask,self.bid_qty,self.ask_qty)) or self.bid>self.ask):
             raise ValueError("Invalid quote")
 
     @property
@@ -86,8 +87,18 @@ class Spot:
                 return method(params)
             except (ccxt.RateLimitExceeded, ccxt.DDoSProtection):
                 headers = self._exchange.last_response_headers or {}
-                seconds = str(headers.get("Retry-After", ""))
-                pause = max(300,int(seconds) if seconds.isascii() and seconds.isdigit() and len(seconds)<=12 else 0)
+                seconds = str(next((v for k,v in headers.items() if k.lower()=="retry-after"),"")).strip()
+                pause = 300
+                if seconds.isascii() and seconds.isdigit() and len(seconds)<=12:
+                    pause = max(pause,int(seconds))
+                elif seconds and len(seconds)<=128:
+                    from email.utils import parsedate_to_datetime
+                    try:
+                        date = parsedate_to_datetime(seconds)
+                        if date.tzinfo is not None:
+                            pause = max(pause,math.ceil(date.timestamp()-time.time()))
+                    except (TypeError,ValueError,OverflowError,OSError):
+                        pause = 300
                 self.retry_after = time.monotonic()+pause
                 self.throttle(pause)
                 raise

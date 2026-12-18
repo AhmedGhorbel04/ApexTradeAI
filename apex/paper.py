@@ -113,16 +113,21 @@ def verify_tail(db, head):
 
 
 def step(storage, snapshot, intents, vol, now, balance):
+    from .continuity import valid_path
     storage.admit()
     halt = storage.data / "HALT"
     quotes = validate_market(snapshot, now)
     cutoff = snapshot["cutoff_ms"]
-    path = storage.data / "paper.sqlite"
-    marker = storage.data / "paper-head.json"
+    path = valid_path(storage.data / "paper.sqlite")
+    marker = valid_path(storage.data / "paper-head.json")
+    if (set(vol)!=set(PAIRS) or any(type(v) not in (float,int) or not math.isfinite(v)
+                                      or v<0 for v in vol.values()) or set(intents)-set(PAIRS)):
+        raise ValueError("Unexpected proposal inputs")
     head = json.loads(marker.read_text()) if marker.exists() else None
     if head and not path.is_file():
         raise ValueError("Missing paper ledger")
     with closing(sqlite3.connect(path, timeout=2)) as db, db:
+        db.execute("PRAGMA trusted_schema=OFF")
         db.execute("PRAGMA synchronous=FULL")
         db.execute("BEGIN IMMEDIATE")
         db.execute("CREATE TABLE IF NOT EXISTS cycles(t INTEGER PRIMARY KEY, state TEXT, audit TEXT)")
@@ -134,6 +139,10 @@ def step(storage, snapshot, intents, vol, now, balance):
             raise ValueError("Stale or mismatched ledger")
         reconcile(state)
         if state["cutoff"] == cutoff:
+            if "integrity_version" in state and (not head or head["cutoff"]!=cutoff):
+                # A crash can occur between the durable SQLite commit and the file rename.
+                publish(marker,json.dumps(dict(initial=state["initial"],cutoff=cutoff,
+                                               checksum=fingerprint(*prior))).encode())
             return dict(duplicate=True, equity=state["equity"])
         if state["cutoff"] > cutoff:
             raise ValueError("Out of order")
@@ -148,6 +157,8 @@ def step(storage, snapshot, intents, vol, now, balance):
                 raise ValueError("Halted during decision")
             apply(state, pair, order, now)
             events[pair] = dict(intent=asdict(intent), order=asdict(order), quote=asdict(quotes[pair]),
+                                regime=snapshot["pairs"][pair].get("regime"),
+                                volatility_band=snapshot["pairs"][pair].get("volatility"),
                                 execution=execution(cutoff,pair,order,state),
                                 volatility=vol[pair], fee=abs(order.price * order.units)*FEE)
         mark(state, quotes)

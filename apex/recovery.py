@@ -48,6 +48,8 @@ def inspect_db(path,table):
 
 
 def verify(folder):
+    if folder.resolve()!=folder or (folder/"receipt.json").is_symlink():
+        raise ValueError("Linked backup")
     receipt = json.loads((folder/"receipt.json").read_text())
     if set(receipt["databases"])!=set(DATABASES):
         raise ValueError("Unexpected snapshot contents")
@@ -57,6 +59,30 @@ def verify(folder):
         if checksum(path)!=expected["sha256"] or inspect_db(path,table)!=expected:
             raise ValueError("Snapshot mismatch")
     return receipt
+
+
+def contains(previous,current):
+    """Bounded-memory comparison. Preserve a generation if any row was amended or lost."""
+    known = {"cycles","fingerprints","health","failures","transitions","models","shadow"}
+    with closing(read_db(previous)) as old, closing(read_db(current)) as new:
+        def tables(db):
+            db.execute("PRAGMA trusted_schema=OFF")
+            return dict(db.execute("SELECT name,sql FROM sqlite_schema WHERE type='table'"))
+        before,after = tables(old),tables(new)
+        if not set(before)<=known:
+            return False
+        for name,ddl in before.items():
+            if after.get(name)!=ddl:
+                return False
+            query = f"SELECT rowid,* FROM {name} ORDER BY rowid"
+            later = iter(new.execute(query))
+            for row in old.execute(query):
+                item = next(later,None)
+                while item and item[0]<row[0]:
+                    item = next(later,None)
+                if item!=row:
+                    return False
+    return True
 
 
 def backup(storage,now=None):
@@ -109,7 +135,12 @@ def _backup(storage,now):
             prev = verify(old)
         except (ValueError,sqlite3.Error,OSError,KeyError):
             continue
-        if any(prev["databases"][n]["rows"] > metadata[n]["rows"] for n in DATABASES):
+        try:
+            if any(prev["databases"][n]["rows"] > metadata[n]["rows"] or
+                   (prev["databases"][n]["sha256"]!=metadata[n]["sha256"] and
+                    not contains(old/n,folder/n)) for n in DATABASES):
+                continue
+        except (ValueError,sqlite3.Error,OSError,KeyError):
             continue
         for name in (*DATABASES,"receipt.json"):
             (old/name).unlink()

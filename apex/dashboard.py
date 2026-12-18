@@ -44,6 +44,8 @@ def resources():
 
 def ledger(storage):
     path = storage.data / "paper.sqlite"
+    if path.resolve()!=path:
+        raise ValueError("Linked ledger")
     if not path.exists():
         return {}, [], [], None
     with closing(sqlite3.connect(path.as_uri()+"?mode=ro", uri=True, timeout=0.5)) as db:
@@ -54,12 +56,40 @@ def ledger(storage):
         if chart and t-chart[-1][0] == MINUTE:
             changes.append(state["equity"]/chart[-1][1]-1)
         chart.append([t,state["equity"]])
-        for p, event in json.loads(audit).items():
+        events = json.loads(audit)
+        for p, event in events.items():
             order = event["order"]
             if order["units"]:
                 trades.append([t,p,order["units"],order["price"],event["fee"]])
+    if state:
+        state["marked_open_pnl"] = state["pnl"]-state["realized"]
+        state["decisions"] = {p:dict(reason=e["order"]["reason"],
+            status=e.get("execution",{}).get("status","legacy")) for p,e in events.items()}
     sigma = statistics.stdev(changes) if len(changes)>1 else 0
     return state,chart,trades[-30:],statistics.mean(changes)/sigma if sigma else None
+
+
+def availability(storage,status,now):
+    from .continuity import valid_path
+    health = []
+    cutoff = status.get("cutoff_ms")
+    for pair in PAIRS:
+        pair_status = status.get("pairs",{}).get(pair,{})
+        observed = pair_status.get("quote",{}).get("observed_ms")
+        age = now-observed/1000 if type(observed) is int else None
+        current = (status.get("complete") is True and pair_status.get("complete") is True
+                   and type(cutoff) is int and type(observed) is int and cutoff<=observed
+                   and 0<=now-cutoff/1000<150 and 0<=age<150 and not status.get("error"))
+        health.append(dict(pair=pair,age=age,available=current))
+    try:
+        path = valid_path(storage.data/"spot-retry-until")
+        retry = float(path.read_text()) if path.exists() and path.stat().st_size<=32 else 0
+        if path.exists() and not 0<retry<1e14:
+            raise ValueError("Invalid throttle receipt")
+        wait = max(0,retry-now)
+    except (OSError,ValueError):
+        wait = None
+    return dict(feeds=health,wait_seconds=wait)
 
 
 def snapshot(storage, prior=None):
@@ -69,7 +99,7 @@ def snapshot(storage, prior=None):
     cpu = None if not prior or total<=prior[1] else max(0,min(1,1-(idle-prior[0])/(total-prior[1])))
     logs = storage.root / "logs/collector.log"
     recent = []
-    if logs.exists():
+    if logs.exists() and logs.resolve()==logs:
         with logs.open("rb") as stream:
             stream.seek(max(0, logs.stat().st_size-4096))
             recent = stream.read(4096).decode("utf8","replace").splitlines()[-12:]
@@ -87,7 +117,16 @@ def snapshot(storage, prior=None):
         measured,disk = tick,storage.measure()
     eligible = (running and status.get("soak",{}).get("passed") is True
                 and not any((storage.data/name).exists() for name in ("HALT","STOP","STOP-OBSERVER")))
+    health = availability(storage,status,now)
+    health["alerts"] = [q["pair"]+" feed stale or unavailable" for q in health["feeds"] if not q["available"]]
+    if health["wait_seconds"]!=0:
+        health["alerts"].append("Exchange throttle in effect or unreadable")
+    if disk["available"]<8*1024**2:
+        health["alerts"].append("Storage admission blocked")
     return dict(running=running,age=age,marker=bool(marker),now=now,halted=(storage.data/"HALT").exists(),
+                availability=health,settings=dict(reserve_mib=storage.policy.reserve_mib,
+                budget_mib=storage.policy.budget_mib,history_minutes=storage.policy.history_minutes,
+                pages_per_cycle=storage.policy.pages_per_cycle,log_copies=storage.policy.log_copies),
                 evidence=evidence(storage,now,load,eligible),
                 status=status,state=state,chart=chart,trades=trades,sharpe=sharpe,logs=recent,
                 archive=load(storage.data/"study-A.json"),models=load(storage.data/"study-B.json"),

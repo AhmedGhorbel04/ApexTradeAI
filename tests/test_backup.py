@@ -52,8 +52,26 @@ class BackupTests(unittest.TestCase):
         with self.assertRaises(LowSpace):
             backup(self.s,86400)
 
+    def test_failures_persist_without_exception_messages(self):
+        for _ in range(2):
+            record(self.s,dict(started=120,complete=False,error="TimeoutError",paper_error="raw details"))
+        with closing(sqlite3.connect(self.s.data/"health.sqlite")) as db:
+            self.assertEqual(db.execute("SELECT * FROM failures ORDER BY stage").fetchall(),
+                             [(2,"error","TimeoutError"),(2,"paper_error","unknown")])
+        self.assertTrue(backup(self.s,86400))
+
     def test_concurrent_snapshot_rejected(self):
         with self.s.lock("backup"), self.assertRaises(OSError):
             backup(self.s,86400)
         with self.s.writer("run"):
             self.assertTrue(backup(self.s,86400))
+
+    def test_row_count_cannot_prove_redundancy(self):
+        backup(self.s,86400)
+        with closing(sqlite3.connect(self.s.data/"health.sqlite")) as db,db:
+            db.execute("UPDATE health SET alerts='[\"changed\"]'")
+        for day in range(2,6):
+            backup(self.s,day*86400)
+        folder = self.root/"checkpoints/safety"
+        self.assertEqual(verify(folder/"utc-1")["created"],86400)
+        self.assertFalse((folder/"utc-2").exists())

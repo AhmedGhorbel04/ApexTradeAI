@@ -61,6 +61,8 @@ with store.writer():
         with patch("apex.paper.publish",side_effect=OSError()), self.assertRaises(OSError):
             self.tick(T+MINUTE)
         self.assertTrue(self.tick(T+MINUTE)["duplicate"])
+        marker = json.loads((self.storage.data/"paper-head.json").read_text())
+        self.assertEqual(marker["cutoff"],T+MINUTE)
         self.tick(T+2*MINUTE)
         self.assertEqual(check_ledger(self.path),3)
         with closing(sqlite3.connect(self.path)) as db,db:

@@ -26,7 +26,8 @@ class Decision:
 
 def validate_market(snapshot, now):
     cutoff = snapshot["cutoff_ms"]
-    if (snapshot["complete"] is not True or type(cutoff) is not int or cutoff % MINUTE
+    if (snapshot["complete"] is not True or type(cutoff) is not int or type(now) is not int
+            or cutoff<=0 or cutoff % MINUTE
             or not 0 <= now-cutoff <= 90000 or set(snapshot["pairs"]) != set(PAIRS)):
         raise ValueError("Incomplete or stale market")
     quotes = {}
@@ -70,7 +71,8 @@ def decide(state, pair, quotes, intent, volatility, now, halted):
         return Decision("cash")
     if intent.strategy not in APPROVED:
         return Decision("unapproved")
-    if not (0.65 <= intent.confidence <= 1 and 0 <= intent.uncertainty <= 0.2):
+    if (type(intent.confidence) not in (float,int) or type(intent.uncertainty) not in (float,int)
+            or not (0.65 <= intent.confidence <= 1 and 0 <= intent.uncertainty <= 0.2)):
         return Decision("uncertain")
     if now - state["last"].get(pair, 0) < 30*MINUTE:
         return Decision("cooldown")

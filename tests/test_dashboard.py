@@ -67,3 +67,19 @@ class DashboardTests(unittest.TestCase):
                 finally:
                     app.shutdown()
                     thread.join(3)
+
+    def test_feed_staleness_and_config_allowlist(self):
+        from apex.dashboard import availability
+        from apex.market import PAIRS
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Storage(Path(tmp),Policy(reserve_mib=1))
+            cycle = dict(complete=True,cutoff_ms=60000,pairs={p:dict(complete=True,
+                         quote=dict(observed_ms=61000)) for p in PAIRS})
+            self.assertTrue(all(q["available"] for q in availability(store,cycle,63)["feeds"]))
+            self.assertFalse(any(q["available"] for q in availability(store,cycle,211)["feeds"]))
+            (store.data/"spot-retry-until").write_text("bad")
+            view,_ = snapshot(store)
+            self.assertIsNone(view["availability"]["wait_seconds"])
+            self.assertTrue(view["availability"]["alerts"])
+            self.assertEqual(set(view["settings"]),{"reserve_mib","budget_mib","history_minutes",
+                                                     "pages_per_cycle","log_copies"})

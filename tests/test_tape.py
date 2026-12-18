@@ -70,3 +70,30 @@ class TapeTests(unittest.TestCase):
             path = s.data/"bad.gz"
             path.write_bytes(gzip.compress(b'{"data":{},"sha256":"bad"}'))
             self.assertRaises(ValueError,load,path)
+
+    def test_stress_at_arrival_and_price_jump(self):
+        wide = event(300,2)
+        wide["asks"] = [[p+.1,q] for p,q in wide["asks"]]
+        self.assertEqual(execute([event(),wide],CASH,True,10000,T,stress=2)["reason"],"liquidity")
+        self.assertEqual(execute([event(),event(300,2,mid=80)],CASH,True,10000,T,halted=True)["state"],CASH)
+        expired = execute([event(),event(1100,2,mid=80)],CASH,True,10000,T)
+        self.assertEqual(expired["reason"],"expired")
+
+    def test_disconnect_recovery_is_bounded(self):
+        from unittest.mock import patch
+        from apex.tape import recover
+        import aiohttp
+        with tempfile.TemporaryDirectory() as tmp:
+            s = Storage(Path(tmp),Policy(reserve_mib=1))
+            with patch("apex.tape.capture") as fn,patch("apex.tape.asyncio.sleep") as sleep:
+                fn.side_effect = [TimeoutError(),aiohttp.ServerDisconnectedError(),dict(bytes=32)]
+                self.assertEqual(asyncio.run(recover(s)),dict(attempts=3,bytes=32))
+                self.assertEqual([c.args[0] for c in sleep.call_args_list],[1,2])
+                fn.side_effect = ValueError("bad data")
+                with self.assertRaises(ValueError):
+                    asyncio.run(recover(s))
+                self.assertEqual(fn.call_count,4)
+                fn.side_effect = TimeoutError()
+                with self.assertRaises(TimeoutError):
+                    asyncio.run(recover(s))
+                self.assertEqual(fn.call_count,7)

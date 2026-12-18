@@ -114,6 +114,8 @@ async def capture(store,seconds=15):
                         raise ValueError("Reordered local observations")
                     if abs((t-wall)-1000*(time.monotonic()-start))>500:
                         raise ValueError("Discontinuous local clock")
+                    if msg.type in (aiohttp.WSMsgType.CLOSE,aiohttp.WSMsgType.CLOSED):
+                        raise aiohttp.ServerDisconnectedError()
                     if msg.type!=aiohttp.WSMsgType.TEXT:
                         raise ValueError("Incomplete feed")
                     book = decode(msg.data,t)
@@ -251,6 +253,22 @@ def execute(books,state,target,volume,closed,*,latency=250,ttl=1000,stress=1,hal
     return veto("expired")
 
 
+async def recover(store,seconds=15):
+    """Start a fresh sample after a transient disconnect. Never merge sessions."""
+    from .continuity import journal
+    for attempt in range(3):
+        try:
+            result = await capture(store,seconds)
+            return dict(result,attempts=attempt+1)
+        except (aiohttp.ClientSSLError,aiohttp.ServerFingerprintMismatch):
+            raise
+        except (aiohttp.ClientConnectionError,TimeoutError) as exc:
+            journal(store,"depth",int(time.time()),[dict(attempt=attempt+1,reason=type(exc).__name__)])
+            if attempt==2:
+                raise
+            await asyncio.sleep(2**attempt)
+
+
 if __name__=="__main__":
     configure()
-    print(json.dumps(asyncio.run(capture(Storage()))))
+    print(json.dumps(asyncio.run(recover(Storage()))))

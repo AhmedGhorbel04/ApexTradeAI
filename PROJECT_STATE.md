@@ -101,3 +101,5 @@ W now calculates future weekly deadlines in the existing offline worker. It star
 The scheduled research task now checks registry freshness on exchange-confirmed minutes. It can retire a stale research model and restore cash. No active noncash strategy or new policy permissions. The constrained allocation solver is offline only and has no qualified input. Keep Phase 7, 14 and 17 gates closed pending independent evidence.
 
 Added a rolling index for published forecast and settlement evidence, a checksum for the daily loss history and a regression comparison on the second and subsequent fits. The classifier, cadence and paper guard are unchanged. These long-lived worker code changes take effect on normal restart. The current machine has no trained monitor yet. The first full training window is still conditional on all 30 days of complete data.
+
+2026-12-19 local. From 76cd963, 14 engineering groups met their stated scope after testing. 62 Done, 51 Partial, six Failed, 22 Research, two Waiting and two Deferred. Historical performance outcomes and manual statuses unchanged. Worker code updates apply on normal restart. No forced restart.

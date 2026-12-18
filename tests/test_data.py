@@ -144,3 +144,17 @@ class PublicTests(unittest.TestCase):
             with self.assertRaises(ccxt.RateLimitExceeded):
                 api._get(method, {})
         self.assertEqual(method.call_count, 1)
+
+    def test_http_date_persists_on_reconnect(self):
+        from email.utils import formatdate
+        with tempfile.TemporaryDirectory() as tmp,patch("time.time",return_value=1700000000):
+            storage = Storage(Path(tmp),Policy(reserve_mib=1))
+            method = Mock(side_effect=ccxt.RateLimitExceeded())
+            api = Spot(storage)
+            api._exchange.last_response_headers = {"retry-after":formatdate(1700000600,usegmt=True)}
+            with self.assertRaises(ccxt.RateLimitExceeded):
+                api._get(method,{})
+            self.assertEqual(float((storage.data/"spot-retry-until").read_text()),1700000600)
+            with self.assertRaises(ccxt.RateLimitExceeded):
+                Spot(storage)._get(method,{})
+            method.assert_called_once()

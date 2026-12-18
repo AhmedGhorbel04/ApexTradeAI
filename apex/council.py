@@ -40,6 +40,12 @@ class Local:
 
 
 def review(storage, provider=None):
+    with storage.lock("council"):
+        return _review(storage,provider)
+
+
+def _review(storage,provider):
+    from .continuity import valid_path
     cfg = tomllib.loads((storage.root / "configs/council.toml").read_text())
     if cfg["enabled"] is not True:
         return dict(status="disabled",concern=LABELS[0])
@@ -52,9 +58,14 @@ def review(storage, provider=None):
     facts = {key:summary[key] for key in ("tests","significant")}
     if any(type(x) is not int or not 0<=x<=100 for x in facts.values()):
         raise ValueError("Invalid research data")
-    path = storage.data / "council.json"
+    path = valid_path(storage.data / "council.json")
+    cooldown = valid_path(storage.data / "council-retry.json")
     cache = json.loads(path.read_text()) if path.exists() else {}
     now = int(time.time())
+    until = json.loads(cooldown.read_text()) if cooldown.exists() else 0
+    if type(until) is not int or until<0:
+        raise ValueError("Invalid advisory cooldown")
+    reserved = False
     votes = []
     records = {}
     for model in cfg["models"]:
@@ -63,6 +74,12 @@ def review(storage, provider=None):
         if 0 <= now-prior.get("time",0)<(3600 if "vote" in prior else 300):
             record = prior
         else:
+            if now<until:
+                return dict(status="abstain",valid=0,concern=LABELS[0],throttled=True)
+            if not reserved:
+                # Reserve one batch of at most two local queries, even across crashes.
+                publish(cooldown,json.dumps(now+300).encode())
+                reserved = True
             try:
                 record = dict(time=now,vote=parse(provider.query(model,facts)))
             except Exception as e:

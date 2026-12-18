@@ -139,3 +139,5 @@ W synthetic throughput check, Windows single-threaded. Generated 552 snapshots o
 Constrained allocation diagnostic throughput on synthetic estimates. Three batches of 200 full searches on Windows took 0.1153, 0.1149 and 0.1162 seconds excluding startup. Median 0.58 ms per solve. Utility matched independent exhaustive enumeration for a fixture with correlation .8. No trading performance estimated.
 
 Windows prospective indexing baseline. Ten repeated scans of 90 empty forecast slots took 0.308, 0.306 and 0.329 seconds in three batches after initialization. Median 30.8 ms per scan. This excludes model fitting and populated-history decoding. The regression fixture used three nonoverlapping labels per pair. No live performance conclusion.
+
+2026-12-19 local. Windows and WSL each passed 263 tests with zero skips. Evidence snapshot 3592ade0d04abdab6533d7874dca9849c8d99bb775de8cef71f9b1cdae8bffe8 matched. Fresh local dashboard snapshot 206 ms including storage measurement, two available feeds and no rate pause. Verified 32 project releases and both dependency graphs.

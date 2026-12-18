@@ -15,14 +15,23 @@ WINDOW = 1440
 
 def record(storage, result):
     # Store failures as well as successes. Missing minutes count against coverage.
+    from .continuity import valid_path
     tick = int(result["started"] // 60)
     complete = bool(result["complete"] and "paper" in result and not result.get("paper_error"))
     issues = [k for k in result if k == "error" or k.endswith("_error")]
-    with closing(sqlite3.connect(storage.data / "health.sqlite", timeout=1)) as db, db:
+    with closing(sqlite3.connect(valid_path(storage.data / "health.sqlite"), timeout=1)) as db, db:
+        db.execute("PRAGMA trusted_schema=OFF")
         db.execute("""CREATE TABLE IF NOT EXISTS health(
             minute INTEGER PRIMARY KEY, cutoff INTEGER, ok INTEGER, alerts TEXT, halted INTEGER)""")
         db.execute("INSERT OR IGNORE INTO health VALUES(?,?,?,?,?)",
                    (tick,result.get("cutoff_ms"),int(complete),json.dumps(issues),int((storage.data/"HALT").exists())))
+        if issues:
+            db.execute("""CREATE TABLE IF NOT EXISTS failures(minute INTEGER,stage TEXT,kind TEXT,
+                        PRIMARY KEY(minute,stage,kind))""")
+            for key in issues:
+                value = result[key]
+                kind = value if isinstance(value,str) and value.isidentifier() and len(value)<=64 else "unknown"
+                db.execute("INSERT OR IGNORE INTO failures VALUES(?,?,?)",(tick,key,kind))
         first = db.execute("SELECT min(minute) FROM health").fetchone()[0]
         lo = max(first,tick-WINDOW+1)
         cycles,ok,halted,unique = db.execute("""SELECT count(*),sum(ok),sum(halted),

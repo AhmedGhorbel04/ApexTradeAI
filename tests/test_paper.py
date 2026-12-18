@@ -108,3 +108,30 @@ class PaperTests(unittest.TestCase):
         self.vol = dict.fromkeys(PAIRS, 0.03)
         self.call()
         self.assertLess(10000 - self.last()["cash"], 100)
+
+    def test_unknown_or_invalid_input_never_commits(self):
+        self.intent["unexpected"] = Intent()
+        with self.assertRaises(ValueError):
+            self.call()
+        self.intent.clear()
+        self.vol[PAIRS[0]] = True
+        with self.assertRaises(ValueError):
+            self.call()
+        self.assertFalse(self.path.exists())
+
+    @patch("apex.guard.APPROVED",frozenset({"fixture"}))
+    def test_marked_realized_and_halted_display(self):
+        from apex.dashboard import ledger
+        self.call()
+        (self.s.data/"HALT").touch()
+        self.call(T+MINUTE,90)
+        state,_,_,_ = ledger(self.s)
+        self.assertEqual(state["realized"],0)
+        self.assertLess(state["marked_open_pnl"],0)
+        self.assertTrue(all(e["reason"]=="halt" for e in state["decisions"].values()))
+        (self.s.data/"HALT").unlink()
+        self.call(T+2*MINUTE,90)
+        state,_,_,_ = ledger(self.s)
+        self.assertEqual(state["positions"],{})
+        self.assertAlmostEqual(state["marked_open_pnl"],0)
+        self.assertLess(state["realized"],0)

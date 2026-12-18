@@ -28,7 +28,7 @@ nav{justify-content:flex-start;gap:8px}.alert{color:#ffc184}#msg:empty{display:n
 <div class="grid metrics" id="metrics"></div>
 <div class="grid"><section><div class="row"><h2>Virtual equity</h2><small>USDT · last 1,440 observations</small></div>
 <canvas id="chart" width="1000" height="240" aria-label="Virtual equity history"></canvas><div class="row sub" id="times"></div></section>
-<section><h2>Risk &amp; policy</h2><div id="risk"></div></section></div>
+<section><h2>Risk &amp; policy</h2><div id="risk"></div><p id="marked"></p></section></div>
 <section><div class="row"><h2>Spot markets</h2><small id="fresh"></small></div><div id="market"></div></section>
  <details><summary>Market acceleration &amp; liquidity</summary>
  <section><h2>Short-term observations</h2><p id="breadth"></p><p id="rotation"></p><div id="pulse"></div>
@@ -56,6 +56,7 @@ nav{justify-content:flex-start;gap:8px}.alert{color:#ffc184}#msg:empty{display:n
  <div id="board"></div></section>
  <section><h2>Held-out direction forecasts</h2><p>Lower Brier scores rank first within each study and market. Small samples can change the order. These rankings grant no trading approval.</p><div id="zones"></div></section></details>
  <details><summary>Portfolio allocation experiments</summary><section><p>Mean marked basis points per simulated day. Open exits include both cost scenarios.</p><div id="allocation"></div></section></details>
+<details><summary>Collector configuration and feed health</summary><div id="settings"></div><div id="feeds"></div></details>
 <details><summary>Collector logs</summary><pre id="logs"></pre></details>
 <p>All account values and fills are hypothetical. Market observations can be delayed. Research ranks cannot place orders.</p>
 </main>
@@ -93,6 +94,7 @@ function render(d){
  let cards=[['Virtual balance',number(s.equity),'USDT'],['Daily P&L',number(s.daily_pnl),'UTC day · USDT'],['Cumulative P&L',number(s.pnl),'Since inception · USDT'],['Drawdown',pct(s.drawdown),'Peak to current']];
  $('metrics').replaceChildren(...cards.map(([title,val,note])=>{let e=document.createElement('section');for(let [v,c] of [[title,'sub'],[val,'stat'],[note,'sub']]){let t=document.createElement('div');t.className=c;t.textContent=v;e.append(t)}return e}));
  draw(d.chart);
+ text('marked','Realized '+number(s.realized,4)+' · Open marked '+number(s.marked_open_pnl,4)+' · Fees '+number(s.fees,4)+' USDT');
  table('risk',['Control','State'],[['Champion','Cash'],['Exposure',s.equity?pct(1-s.cash/s.equity):'—'],['Minute Sharpe',number(d.sharpe,4)],['Daily / peak latch',[s.daily_stop,s.drawdown_stop].some(Boolean)?'Locked':'No breach recorded'],['Execution',d.halted?'Halted':'Cash policy']]);
  text('fresh',d.age==null?'No cycle':number(d.age,0)+' s since last cycle started');
  table('market',['Pair','Bid','Ask','Spread (bps)','1m regime','Volatility','Observed'],Object.entries(a.pairs||{}).map(([p,v])=>[p,number(v.quote.bid),number(v.quote.ask),number(v.spread_bps,4),v.regime,v.volatility,when(v.quote.observed_ms)]));
@@ -138,7 +140,11 @@ function render(d){
  text('soak',a.soak? a.soak.observed_minutes+' / '+a.soak.expected+' minutes · '+pct(a.soak.coverage)+' unique successful cycles · '+a.soak.halts+' halted · '+(e.verified?'Verified':'Pending'):'Awaiting a monitored run');
  text('checked','Observer · '+e.observer+' · '+when(e.observed*1000));
  text('audit',number(e.cycles,0)+' records checked · Backup '+(e.backup?'verified':'unconfirmed')+' · Forward screen '+(e.study_c||'unavailable'));
- text('issues',e.errors.concat(e.research_alerts||[],Object.keys(a).filter(k=>k.endsWith('_error'))).join(' · '));
+ text('issues',e.errors.concat(e.research_alerts||[],d.availability?.alerts||[],Object.keys(a).filter(k=>k.endsWith('_error'))).join(' · '));
+ table('settings',['Read-only setting','Value'],Object.entries(d.settings||{}).map(([k,v])=>[k.replaceAll('_',' '),v]));
+ table('feeds',['Public feed','Last successful cycle','Quote age (s)','Retry in (s)','Last IOC status','Reason'],
+  (d.availability?.feeds||[]).map(f=>[f.pair,f.available?'Current':'Unavailable',number(f.age,1),number(d.availability.wait_seconds,0),
+  s.decisions?.[f.pair]?.status||'—',s.decisions?.[f.pair]?.reason||'—']));
  const label=n=>n===1?'Up':n===-1?'Down':'Abstain';
  text('sample',e.trends?'Observed '+when(e.trends.observed_ms):'No recent observation');
  table('trend',['Market','1 min','5 min','15 min','Consensus'],Object.entries(e.trends?.pairs||{}).map(([p,v])=>[p,...['1','5','15'].map(k=>label(v.frames[k].direction)),label(v.consensus)]));

@@ -71,3 +71,5 @@ Check each Q2 receipt after 01:00 UTC on Dec 26, Jan 2, Jan 9 and Jan 16. Retain
 - [x] Benchmark a constrained allocation diagnostic, check the joint risk cap and test automatic stale research champion rollback without changing paper permissions.
 - [x] Test forecast and settlement receipt loss, interrupted index updates and daily loss-history tampering. Exercise the regression review on an isolated fixture.
 - [ ] Confirm the first live forecast index after the data gate, then check the regression report after the second scheduled fit.
+- [x] Fix interrupted marker repair, linked locks, date-based throttling, bounded disconnect recovery, advisory throttling, account visibility and backup retention. Recheck 14 engineering groups.
+- [ ] Run registered X and record the acceptance check and dependency of every group open at 76cd963.

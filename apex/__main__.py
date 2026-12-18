@@ -209,13 +209,13 @@ def main():
                 if command in ("run", "paper") and result["complete"] and not done.is_set() and not stop.exists():
                     from .paper import cycle
                     try:
-                        result["paper"] = cycle(history, result)
                         from .features import features
                         windows = [history.bars(p, cutoff-49*60000, cutoff) for p in PAIRS]
                         for i,p in enumerate(PAIRS):
                             if len(windows[i]) == 49:
                                 _, label, vol = features(windows[i], windows[1-i], 48, 60000)
                                 result["pairs"][p].update(regime=label, volatility=vol)
+                        result["paper"] = cycle(history, result)
                     except Exception as exc:
                         result["paper_error"] = type(exc).__name__
                         log.error("Paper suspended %s", result["paper_error"])

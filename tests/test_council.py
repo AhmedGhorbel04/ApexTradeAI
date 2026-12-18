@@ -33,3 +33,23 @@ class CouncilTests(unittest.TestCase):
             self.assertEqual(review(storage,fake)["valid"],1)
             self.assertEqual(fake.query.call_count,2)
             self.assertEqual(fake.query.call_args.args[1],dict(significant=0,tests=8))
+
+    def test_model_switch_cannot_reset_throttle(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            store = Storage(root,Policy(reserve_mib=1))
+            (root/"configs").mkdir()
+            cfg = root/"configs/council.toml"
+            (store.data/"study-B.json").write_text('{"significant":0,"tests":8}')
+            fake = Mock()
+            fake.query.return_value = {"concern":"review_data"}
+            cfg.write_text('enabled=true\nmodels=["local1"]')
+            with patch("apex.council.time.time",return_value=1000):
+                review(store,fake)
+            cfg.write_text('enabled=true\nmodels=["local2"]')
+            with patch("apex.council.time.time",return_value=1299):
+                self.assertTrue(review(store,fake)["throttled"])
+            with patch("apex.council.time.time",return_value=1300):
+                self.assertEqual(review(store,fake)["status"],"advisory")
+            self.assertEqual(fake.query.call_count,2)
