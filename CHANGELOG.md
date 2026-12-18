@@ -56,3 +56,4 @@
 - Measure two public spot triangles with delayed quotes and enforce retention of failed and slow observations.
 - Benchmark histogram gradient boosting and train GRU and LSTM from fixed development prefixes.
 - Replicate E1 controls with a second accounting implementation on Windows and Linux.
+- Compare Kraken and Binance public closed spot intervals under delayed cost hurdles.

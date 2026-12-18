@@ -42,3 +42,4 @@
 - [x] Check both directions of a public spot quote triangle, including depth limits, elapsed time and stressed costs.
 - [x] Run six CPU folds with 18 advanced challengers and numerical recurrent gradient checks.
 - [x] Recompute 48 control paths without importing the production simulator or its metrics.
+- [x] Record cross-venue evidence while excluding provisional, missing and inactive bars.
