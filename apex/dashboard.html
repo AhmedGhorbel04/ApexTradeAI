@@ -33,6 +33,7 @@ nav{justify-content:flex-start;gap:8px}.alert{color:#ffc184}#msg:empty{display:n
  <details><summary>Market acceleration &amp; liquidity</summary>
  <section><h2>Short-term observations</h2><p id="breadth"></p><p id="rotation"></p><div id="pulse"></div>
  <p id="shifts"></p>
+ <p id="public-market"></p><p id="blocks"></p>
  <p>Five-minute normalized log changes. Turnover measures the change in rolling 24-hour quote volume. These observations do not predict returns.</p></section></details>
  <details><summary>Trend confirmation &amp; research forecasts</summary>
  <section><h2>Closed candle signals</h2><p id="sample"></p><div id="trend"></div></section>
@@ -90,6 +91,9 @@ function render(d){
  let e=d.evidence,b=e.board||{};
  const v=e.pulse;
  const breadth=v?.breadth,shift=e.shifts;
+ const context=e.public?.values||{},sent=context.sentiment,globalMarket=context.global,chain=context.blocks;
+ text('public-market','Alternative.me · Fear & Greed '+number(sent?.fear_greed,0)+' / 100 · BTC dominance '+(globalMarket?number(globalMarket.btc_percent)+'%':'—')+' · Latest receipt '+when(Math.max(sent?.observed||0,globalMarket?.observed||0))+(e.public?.errors?.length?' · Unavailable '+e.public.errors.join(', '):''));
+ text('blocks',chain?'Blockstream Esplora · Bitcoin height '+number(chain.height,0)+' · Transactions in last ten blocks '+number(chain.last_ten_transactions,0)+' · Received '+when(chain.observed):'Blockstream Esplora · No current Bitcoin block sample');
  text('rotation',breadth?'Advancing '+pct(breadth.advancing)+' · Previous '+pct(breadth.prior)+' · Cohort coverage '+pct(breadth.membership)+' · New leaders '+breadth.new_leaders+' · Retained leaders '+breadth.retained+' · Price, volume and depth confirmations '+breadth.confirmations:'Waiting for comparable markets');
  text('shifts',shift?'Volatility versus prior window · '+Object.entries(shift.volatility_ratio).map(([k,r])=>k+' '+number(r)+'×').join(' · ')+' · Correlation change '+number(shift.correlation_change,3)+(shift.decoupling?' · Decoupling alert':'')+(shift.changed.length?' · Volatility alert '+shift.changed.join(', '):''):'Waiting for aligned five-minute bars');
  table('competition',['Market','Scores','Logistic','Prevalence','Conditional','Alerts'],Object.entries(e.competition||{}).map(([k,s])=>[k,s.n,number(s.brier?.logistic,4),number(s.brier?.prevalence,4),number(s.brier?.conditional,4),(s.alerts||[]).join(', ')||'—']));

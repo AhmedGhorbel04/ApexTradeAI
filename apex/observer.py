@@ -3,6 +3,8 @@ import json
 import os
 import signal
 import sqlite3
+import subprocess
+import sys
 import time
 from threading import Event
 
@@ -77,6 +79,25 @@ def inspect(storage, clock=time.time):
     return evidence
 
 
+def refresh_public(storage,now,previous):
+    slot = now//3600
+    if slot==previous or any((storage.data/name).exists() for name in
+                             ("HALT","STOP-OBSERVER","PAUSE-SERVICE","DISABLE-CONTEXT")):
+        return previous
+    try:
+        subprocess.run([sys.executable,"-E","-B","-m","apex.intelligence"],
+                       cwd=storage.root,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,
+                       stderr=subprocess.DEVNULL,timeout=45,check=True,
+                       creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+    except (OSError,subprocess.SubprocessError) as exc:
+        try:
+            publish(storage.data/"public-context-error.json",
+                    json.dumps(dict(slot=slot,error=type(exc).__name__)).encode())
+        except OSError:
+            print("Could not record public context error",flush=True)
+    return slot
+
+
 def main():
     configure()
     storage = Storage()
@@ -85,6 +106,7 @@ def main():
         signal.signal(sig,lambda *_:done.set())
     stop = storage.data/"STOP-OBSERVER"
     marker = storage.data/"observer.json"
+    last_public = None
     with storage.lock("maintenance"):
         if os.environ.get("APEX_SUPERVISED")!="1":
             with storage.lock("watch-observe"):
@@ -101,6 +123,8 @@ def main():
                 publish(marker,json.dumps(heartbeat).encode())
                 print(json.dumps(heartbeat),flush=True)
                 deadline = time.monotonic()+300
+                if not heartbeat["errors"] and not done.is_set():
+                    last_public = refresh_public(storage,int(time.time()),last_public)
                 while time.monotonic()<deadline and not done.wait(2) and not stop.exists():
                     pass
         finally:

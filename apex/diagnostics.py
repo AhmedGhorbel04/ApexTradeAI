@@ -37,7 +37,15 @@ def leaderboard(storage):
 
 def evidence(storage,now,load,running):
     """Optional files may be absent or damaged without hiding the HALT controls."""
-    info = dict(verified=False,observer="Unavailable",errors=[])
+    info = dict(verified=False,observer="Unavailable",errors=[],research_alerts=[])
+    try:
+        from .intelligence import latest as public_data
+        info["public"] = public_data(storage,int(now*1000))
+        failure = load(storage.data/"public-context-error.json")
+        if failure.get("slot")==int(now//3600):
+            info["research_alerts"].append("Public context worker unavailable")
+    except (OSError,ValueError,KeyError,TypeError,AttributeError):
+        info["research_alerts"].append("Public context unreadable")
     try:
         info["board"] = leaderboard(storage)
         info["allocation"] = load(storage.data/"study-D.json").get("comparison",{})
@@ -54,7 +62,7 @@ def evidence(storage,now,load,running):
             info["observer"] = "Stale or inconsistent"
             return info
         info["errors"].extend(sorted(set(latest["errors"])|set(marker["errors"])))
-        info["research_alerts"] = [key for key in ("trend_error","forecast_error","pulse_error","shift_error") if key in latest]
+        info["research_alerts"].extend(key for key in ("trend_error","forecast_error","pulse_error","shift_error") if key in latest)
         shifts = latest.get("shifts",{})
         if shifts.get("status")=="measured" and 0<=now*1000-shifts["end"]<=750000:
             info["shifts"] = shifts

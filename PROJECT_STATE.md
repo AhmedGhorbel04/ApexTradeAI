@@ -65,3 +65,5 @@ K1 tested 90 distinct combinations and retained 18 parents without redundant wor
 L1 live code installed. Watchdog relaunched the observer cleanly after a controlled upgrade. Collector PID stayed unchanged and dashboard reloaded. First shift report measured reduced ETH volatility without trading or retraining. Prospective scores wait for fresh data. Next improve resource usage and repeat the repository-wide audit.
 
 Storage scans optimized and checked on both operating systems. Keep both long-lived workers active. The optimization loads on the next normal process start. Next add bounded public context and repeat the audit.
+
+New hourly enrichment activated on the Windows observer and verified in the dashboard API. No retained data can be backdated. Next audit every matrix group, runtime placeholders and evidence before further experiments.

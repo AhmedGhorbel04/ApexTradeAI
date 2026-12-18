@@ -119,7 +119,7 @@ class Storage:
 
     @contextmanager
     def lock(self, name):
-        if name not in ("writer","backup","observer","maintenance","allocation","watch-run","watch-observe","service"):
+        if name not in ("writer","backup","observer","maintenance","allocation","watch-run","watch-observe","service","intelligence"):
             raise ValueError("Unknown lock")
         with (self.data / (name+".lock")).open("a+b") as handle:
             handle.seek(0)

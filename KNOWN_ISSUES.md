@@ -6,3 +6,5 @@
 - The scanner uses one serialized bulk query. No historical broad universe, full listing eligibility verification, high-frequency execution, validated arbitrage or manipulation classifier. Context covers top ten levels and two feeds from one institution. No broad crypto news archive or independent corroboration.
 - No hosted AI calls, no actual local model evaluation, no advanced deep RL or Transformer training. The bandit stayed in cash. Model checkpoints are lightweight JSON logistic parameters and completed-fold results. Unfinished fits restart. Rate-limit pauses are in memory.
 - Use one OS writer at a time. WSL tests used Ubuntu on this machine. No independent Linux production soak. The dashboard has no LAN authentication and must remain loopback only.
+
+The initial local dominance pilot hour contains a legacy field named btc_percent with an unscaled provider value. Read the verified sidecar via apex.intelligence. Raw provider percentages must never be displayed directly. Bitcoin block hashes and times are checked for consistency only.
