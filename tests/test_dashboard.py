@@ -7,11 +7,26 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from apex.dashboard import server
+from apex.dashboard import server,snapshot
 from apex.storage import Policy,Storage
 
 
 class DashboardTests(unittest.TestCase):
+    def test_storage_cache_display_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Storage(Path(tmp),Policy(reserve_mib=1))
+            with patch.object(store,"measure",wraps=store.measure) as measure:
+                first,prior = snapshot(store)
+                (store.data/"HALT").touch()
+                second,_ = snapshot(store,prior)
+                self.assertTrue(second["halted"])
+                self.assertFalse(first["halted"])
+                self.assertEqual(measure.call_count,1)
+                store.admit()
+                self.assertEqual(measure.call_count,2)
+                snapshot(store,(*prior[:2],prior[2]-31,prior[3]))
+                self.assertEqual(measure.call_count,3)
+
     def test_controls(self):
         with tempfile.TemporaryDirectory() as tmp:
             storage = Storage(Path(tmp),Policy(reserve_mib=1))

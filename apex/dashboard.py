@@ -79,6 +79,12 @@ def snapshot(storage, prior=None):
     running = marker.get("command") == "run" and age is not None and 0 <= age < 150
     scanner = load(storage.data / "scanner.json")
     scores = load(storage.root / "reports/discovery-v1/summary.json").get("summary",{})
+    # Cache only the display measurement. Disk admission always measures synchronously.
+    tick = time.monotonic()
+    if prior and len(prior)==4 and 0<=tick-prior[2]<30:
+        measured,disk = prior[2:]
+    else:
+        measured,disk = tick,storage.measure()
     eligible = (running and status.get("soak",{}).get("passed") is True
                 and not any((storage.data/name).exists() for name in ("HALT","STOP","STOP-OBSERVER")))
     return dict(running=running,age=age,marker=bool(marker),now=now,halted=(storage.data/"HALT").exists(),
@@ -86,7 +92,7 @@ def snapshot(storage, prior=None):
                 status=status,state=state,chart=chart,trades=trades,sharpe=sharpe,logs=recent,
                 archive=load(storage.data/"study-A.json"),models=load(storage.data/"study-B.json"),
                 watch=scanner.get("watchlist",[])[:8],watch_time=scanner.get("observed_ms"),
-                search=scores,resources=dict(cpu=cpu,ram=ram,**storage.measure())), (idle,total)
+                search=scores,resources=dict(cpu=cpu,ram=ram,disk_age=tick-measured,**disk)), (idle,total,measured,disk)
 
 
 def server(storage, port=8787):

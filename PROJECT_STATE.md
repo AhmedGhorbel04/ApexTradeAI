@@ -33,3 +33,5 @@ The old hosted sessions disappeared after the last successful cycle at 23:16 UTC
 Protocol E completed on B development pages only. No promotion and no changes to sealed periods. 127 tests passed on Windows and WSL. Both platforms loaded the checked report. Next benchmark separate descriptive scanner diagnostics and audit requirements against source and tests.
 
 130 tests passed on Windows and WSL. Scheduled observer relaunched cleanly while writer remained active. Dashboard API showed 50 comparable markets from 76 eligible, with 29 liquidity exclusions and no alerts in the measured sample. Independent research only. Next audit Sections 1–40 and check worker health.
+
+133 tests passed on both systems. The dashboard display caches only disk figures for up to 30 seconds. The separate storage admission check always rescans. Large-move diagnostic completed on development data. Next reconcile the full requirement matrix.

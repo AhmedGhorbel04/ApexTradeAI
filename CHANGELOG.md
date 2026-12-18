@@ -45,3 +45,4 @@
 - Installed a least-privilege Windows worker monitor and separated operator stops from one-shot jobs.
 - Ran protocol E with six chronological asset folds, seven challengers, four controls, calibrated intervals and four allocation checks.
 - Displayed robust price acceleration, turnover and liquidity diagnostics separately from protocol C.
+- Separated asset excursions from risk-capped simulated account returns and reduced dashboard disk scans.

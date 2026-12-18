@@ -101,3 +101,14 @@ Each leg scales an isolated risk-checked replay without cross-funding. Portfolio
 ### Investigation of previous failures
 
 All six final A benchmarks stayed negative even adding back the 528.94 aggregate USDT in reported fees across the six separate simulations. That arithmetic leaves slippage, spread, exit reserves and decisions unchanged. Five of eight B comparisons failed to improve Brier and all eight lost under stress. Of 24 earlier discovery trials only three were positive in validation, one was positive at double cost and none was significant. These results motivate testing lower turnover and stable residual regimes on future preregistered samples. No adjustment made to existing gates.
+
+## Large-move diagnostic
+
+Use `-m apex.moves` with local B development days 2–259. For each UTC day and each market, a new 10,000 USDT simulated account starts with a fixed entry target and requests liquidation for the last three hours. No future high determines an entry, exit or execution price. Each result below counts days reaching 3%, 5% or 10% respectively at normal costs.
+
+| Asset | Intraday high vs open | Close vs open | Return on deployed funds for fully closed days | Marked account gain |
+|---|---|---|---|---|
+| BTC | 45 / 13 / 1 | 23 / 5 / 0 | 16 / 5 / 0 | 0 / 0 / 0 |
+| ETH | 93 / 42 / 7 | 43 / 25 / 6 | 39 / 22 / 4 | 0 / 0 / 0 |
+
+Normal costs left two BTC days and zero ETH days unresolved. Doubling costs changed fill feasibility and left 16 and three days unresolved. Across 258 episodes per market, simulated daily P&L from completed round trips averaged −0.981 USDT for BTC and −0.845 USDT for ETH. Mean marked account returns were −0.895 and −0.845 basis points. These historical counts establish no expected gain or profit target. All risk limits remain unchanged.
