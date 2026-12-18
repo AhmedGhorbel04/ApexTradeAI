@@ -30,6 +30,9 @@ nav{justify-content:flex-start;gap:8px}.alert{color:#ffc184}#msg:empty{display:n
 <canvas id="chart" width="1000" height="240" aria-label="Virtual equity history"></canvas><div class="row sub" id="times"></div></section>
 <section><h2>Risk &amp; policy</h2><div id="risk"></div></section></div>
 <section><div class="row"><h2>Spot markets</h2><small id="fresh"></small></div><div id="market"></div></section>
+ <details><summary>Market acceleration &amp; liquidity</summary>
+ <section><h2>Short-term observations</h2><p id="breadth"></p><div id="pulse"></div>
+ <p>Five-minute normalized log changes. Turnover measures the change in rolling 24-hour quote volume. These observations do not predict returns.</p></section></details>
  <details><summary>Trend confirmation &amp; research forecasts</summary>
  <section><h2>Closed candle signals</h2><p id="sample"></p><div id="trend"></div></section>
  <section><h2>Six-hour research forecasts</h2><p id="predicted"></p><div id="forecast"></div>
@@ -83,6 +86,9 @@ function render(d){
  table('research',['Study','Status'],[['Baseline scenarios',d.archive.scenarios],['Model comparisons',d.models.tests],['Qualified challengers',d.models.shadow_candidates?.length],['Discovery trials',d.search.trials],['Prediction / confidence','No approved model'],['Fresh training days',a.learning?.full_days!=null?a.learning.full_days+' of 30':a.learning?.active]]);
  table('system',['Resource','Latest'],[['Host CPU',pct(r.cpu)],['Host memory',pct(r.ram)],['Managed files',number(r.used/1048576)+' MiB'],['Drive free',number(r.free/1073741824)+' GiB'],['Public market API',a.error||(a.complete?'Last request OK':'Unknown')],['Paper alerts',a.paper_error||'None'],['Feed errors',Object.keys(a.context?.errors||{}).join(', ')||a.context_error||'None']]);
  let e=d.evidence,b=e.board||{};
+ const v=e.pulse;
+ text('breadth',v?when(v.observed)+' · '+v.comparable+' comparable of '+v.eligible+' eligible · '+v.thin+' liquidity exclusions · '+v.falling+' downside outliers · '+v.watch.length+' flagged':'Awaiting three fresh samples');
+ table('pulse',['Symbol','Price','Acceleration','Turnover','Depth change','Spread (bps)'],(v?.watch||[]).map(r=>[r.symbol,pct(r.change),pct(r.acceleration),pct(r.turnover),pct(r.depth_change),number(r.spread)]));
  text('soak',a.soak? a.soak.observed_minutes+' / '+a.soak.expected+' minutes · '+pct(a.soak.coverage)+' unique successful cycles · '+a.soak.halts+' halted · '+(e.verified?'Verified':'Pending'):'Awaiting a monitored run');
  text('checked','Observer · '+e.observer+' · '+when(e.observed*1000));
  text('audit',number(e.cycles,0)+' records checked · Backup '+(e.backup?'verified':'unconfirmed')+' · Forward screen '+(e.study_c||'unavailable'));

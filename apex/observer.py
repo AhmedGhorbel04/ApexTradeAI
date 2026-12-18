@@ -22,6 +22,11 @@ def inspect(storage, clock=time.time):
     now = int(clock())
     evidence = dict(observed=now, uptime=assess(storage.root,now), errors={})
     try:
+        from .pulse import sample
+        evidence["pulse"] = sample(storage,int(clock()*1000))
+    except Exception as exc:
+        evidence["pulse_error"] = type(exc).__name__
+    try:
         from .context_history import capture
         evidence["context_ms"] = capture(storage,int(clock()*1000))
     except Exception as exc:

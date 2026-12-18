@@ -25,3 +25,4 @@
 - [x] Connect training checkpoints to delayed forecast scoring with freshness, timestamp and mutation tests. Real forward outcomes remain pending.
 - [x] Transfer both process supervisors to a scheduled current-user watchdog. Preserve halts, operator stops and exhausted retry decisions.
 - [x] Complete E, account for 42 tests and compare stress, calibration, dislocation and allocation behavior.
+- [x] Measure scanner scaling and surface isolated, timestamped observations. Preserve the original scanner and trial C.

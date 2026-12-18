@@ -77,3 +77,5 @@ Windows 114 tests in 4.297 s and Ubuntu WSL in 20.050 s. Median supervisor disk 
 122 tests passed on Windows in 5.093 s and Ubuntu WSL in 21.486 s. The first recovery restored 182 candles per pair. Windows task handoff at 02:29 UTC produced two independent supervisor PIDs. The prior active sessions had exited with status zero.
 
 Protocol E Windows first pass 7.118 s wall, 6.469 s CPU and 198.99 MiB peak working set. One shared feature matrix per asset. Cached replay including imports, page validation and fingerprint checks took 3.288 s. 127 tests passed in 5.804 s on Windows and 22.650 s in Ubuntu WSL. Fixed a deprecated logistic parameter and inconsistent digest ordering for numeric JSON keys during recovery. Original report remained intact.
+
+130 tests passed in 5.758 s on Windows and 22.376 s in WSL. In-memory scanner comparison medians over 21 runs on synthetic 100, 500 and 1,000 asset snapshots were 1.01, 5.29 and 10.61 ms. Excludes I/O and forecasting. One live sample had 50 common eligible names. The new analysis makes no additional network calls.

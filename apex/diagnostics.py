@@ -54,7 +54,10 @@ def evidence(storage,now,load,running):
             info["observer"] = "Stale or inconsistent"
             return info
         info["errors"].extend(sorted(set(latest["errors"])|set(marker["errors"])))
-        info["research_alerts"] = [key for key in ("trend_error","forecast_error") if key in latest]
+        info["research_alerts"] = [key for key in ("trend_error","forecast_error","pulse_error") if key in latest]
+        pulse = latest.get("pulse",{})
+        if pulse.get("status")=="sampled" and 0<=now*1000-pulse["observed"]<=420000:
+            info["pulse"] = pulse
         trends = (latest.get("trends") or {}).get("latest")
         if trends and 0<=now*1000-trends["observed_ms"]<=360000:
             info["trends"] = trends

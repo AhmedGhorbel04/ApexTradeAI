@@ -44,3 +44,4 @@
 - Linked scheduled logistic and ridge models to independent prospective forecast receipts and subsequent scoring.
 - Installed a least-privilege Windows worker monitor and separated operator stops from one-shot jobs.
 - Ran protocol E with six chronological asset folds, seven challengers, four controls, calibrated intervals and four allocation checks.
+- Displayed robust price acceleration, turnover and liquidity diagnostics separately from protocol C.
