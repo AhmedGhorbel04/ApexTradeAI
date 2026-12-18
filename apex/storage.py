@@ -6,6 +6,7 @@ import logging.handlers
 import os
 import re
 import shutil
+import stat
 import time
 import tomllib
 from contextlib import contextmanager
@@ -68,9 +69,28 @@ class Storage:
             folder = self.root / name
             if folder.is_symlink() or folder.is_junction():
                 raise ValueError("Unexpected storage link")
-            for path in folder.rglob("*"):
-                if path.is_file() and not path.is_symlink():
-                    used += path.stat().st_size
+            pending = [folder]
+            while pending:
+                try:
+                    scan = os.scandir(pending.pop())
+                except FileNotFoundError:
+                    continue
+                with scan:
+                    for entry in scan:
+                        try:
+                            # Windows directory listings can lag the size of open log files.
+                            meta = (os.stat(entry.path,follow_symlinks=False) if os.name=="nt"
+                                    else entry.stat(follow_symlinks=False))
+                        except FileNotFoundError:
+                            # An atomic publisher can replace a .part file during a scan.
+                            continue
+                        if (stat.S_ISLNK(meta.st_mode) or
+                                getattr(meta,"st_file_attributes",0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+                            raise ValueError("Unexpected nested storage link")
+                        if stat.S_ISDIR(meta.st_mode):
+                            pending.append(entry.path)
+                        elif stat.S_ISREG(meta.st_mode):
+                            used += meta.st_size
         free = shutil.disk_usage(self.root).free
         available = min(self.policy.budget_mib * MIB - used, free - self.policy.reserve_mib * MIB)
         return dict(used=used, free=free, available=available)

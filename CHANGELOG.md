@@ -59,3 +59,4 @@
 - Compare Kraken and Binance public closed spot intervals under delayed cost hurdles.
 - Add two-generation rule search and uncertainty-adjusted allocation in isolated replay.
 - Deploy observational drift, market breadth and prospective research scoring to the supervised observer.
+- Speed up storage accounting with direct directory traversal and current open-file sizes.

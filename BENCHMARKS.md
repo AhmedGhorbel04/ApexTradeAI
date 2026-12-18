@@ -107,3 +107,5 @@ J1 first pass Windows 2.757 s wall, 0.797 s CPU, 113.68 MiB peak. Cached verific
 K1 Windows CLI 4.155 s wall, 3.781 s CPU, 198.81 MiB peak. Both platforms passed 168 tests, Windows 5.987 s and WSL 29.627 s. Rechecked 679 cash cycles.
 
 L1 Windows rehearsal 11.553 s wall, 10.891 s CPU, 192.83 MiB peak. 173 tests passed on Windows in 6.779 s and WSL in 27.290 s. Dashboard script parsed in Node. First fresh sample covered 57 common markets of 77 eligible. Corrected local test command import and HTML nonce selector during checks. The collector continued and 684 ledger cycles reconciled.
+
+Windows first implementation undercounted collector.log by 35 bytes due to cached enumeration metadata. Changed Windows to explicit file stats. All 18 paired totals then matched, median 85.469 ms before and 39.891 ms after, a 2.14× speedup on this tree. Run `python -m scripts.benchmark_disk`. Windows and WSL passed 175 tests in 6.223 and 22.937 s, with 685 ledger cycles verified.

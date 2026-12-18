@@ -26,3 +26,5 @@ Optional spot aggregate reads use CCXT public GET for two fixed pairs, seven bou
 H1 reads only the three fixed public ticker symbols. Stop the sample burst on any transport or schema error and keep the failure. Do not replace missing sealed samples. The report cannot authorize a paper order.
 
 `python -m apex.venues` has a bounded pilot of two credential-free HTTPS reads from api.kraken.com/0/public/OHLC. Allow at least 1.1 seconds between calls per [Kraken rate guidance](https://support.kraken.com/articles/206548367-what-are-the-api-rate-limits-). Requests use fixed symbols, a ten second timeout, and fail closed on an unexpected schema. Preserve failures. Subsequent invocations check retained evidence offline.
+
+Storage admission always rechecks the managed namespaces and free volume space. Nested symlinks and Windows reparse points cause refusal. The operating user is trusted, and a concurrent filesystem change is still possible between inspection and use.

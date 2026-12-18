@@ -45,3 +45,4 @@
 - [x] Record cross-venue evidence while excluding provisional, missing and inactive bars.
 - [x] Generate, archive and compare K1 rules. Enforce capital and veto checks for conditional daily funding.
 - [x] Rehearse 1,380 forecasts. Integrate availability-aware scoring, loss and dependence alerts, and breadth displays. Verify the supervised observer and loopback dashboard.
+- [x] Measure uncached disk scan performance, test open files, nested links, permission failures and disk pressure.
