@@ -29,3 +29,5 @@ Windows and Ubuntu WSL passed 103 tests. Writer restarted with UTC scheduling. A
 ## 2026-12-18 · worker recovery
 
 The old hosted sessions disappeared after the last successful cycle at 23:16 UTC on Dec 17. Cause unknown. The restarted writer at 02:18 UTC backfilled 182 candles per market. Preserve the 181-minute gap in live observations and never synthesize missing quotes or scanner records. The midnight C pilot boundary was missed. Both original Codex worker sessions exited cleanly during handoff. Windows Task Scheduler launched both replacements. Check data/worker-health.json, data/observer.json, actual cutoff progress and scripts/check_uptime.py before launching anything. The dashboard remains separate. Next run the fixed development comparison in PROTOCOL.md and complete the requirements audit.
+
+Protocol E completed on B development pages only. No promotion and no changes to sealed periods. 127 tests passed on Windows and WSL. Both platforms loaded the checked report. Next benchmark separate descriptive scanner diagnostics and audit requirements against source and tests.

@@ -66,3 +66,38 @@ Each rule had 25 unresolved leg exits across both cost scenarios. None passed th
 ## Tail diagnostics on B development data
 
 First 260 days only. Input digest `889112cb5b0a1f3059f24b912dfa308f318f2d5966274bdd013d4dada7696cb1`. Of 136 daily observations, each market exceeded its unconditional 95% VaR twice. Mean forecast VaR and CVaR were 3.86% and 5.38% for BTC, 7.08% and 9.43% for ETH. Low-volatility BTC loss probability Brier was 0.306 versus 0.248 unconditional on 18 matching observations. Sparse states cannot justify selection. Only three distinct 30-day outcomes per asset support monthly checks. No claim of tail calibration, profitability or operational suitability.
+
+## E1 development comparison · 2026-12-18
+
+Reproduce with the project Python and `-m apex.lab`. Input 889112cb5b0a1f3059f24b912dfa308f318f2d5966274bdd013d4dada7696cb1. Report fe42e311015ec38ddf5155efc4682fdfc395fe7e1036faf9325665fb77a6bbff. Six asset windows, each 49 days. Arithmetic means of hypothetical marked returns after costs, in basis points. No compounding. Same-venue survivor and historical selection risks remain.
+
+| Strategy | Mean | Double cost | Positive windows | Normal fills |
+|---|---:|---:|---:|---:|
+| Cash | 0 | 0 | 0 | 0 |
+| Risk-capped hold | 138.34 | 131.02 | 5 | 52 |
+| SMA | 39.23 | −12.41 | 2 | 739 |
+| Momentum | 34.36 | −26.63 | 2 | 935 |
+| Compact logistic | 6.43 | 4.32 | 3 | 40 |
+| Full logistic | 12.09 | 5.97 | 3 | 56 |
+| Extra trees | 0 | 0 | 0 | 0 |
+| Equal blend | 5.81 | 3.36 | 2 | 38 |
+| Relative dislocation | −54.32 | −91.30 | 0 | 714 |
+| Compression breakout | −10.01 | −19.21 | 0 | 108 |
+| Trend pullback | −37.15 | −66.28 | 0 | 436 |
+
+All 42 Holm-adjusted p-values were 1. The hold control had open legs in all windows, with an exit reserve. Of 798 direction-specific residual extremes, 401 narrowed over the next six hours. The two regressions share assets and observations. Some folds stayed outside two training standard deviations almost continuously. This cautions against assuming stable spreads, cointegration or executable short legs. Only long spot dislocation was replayed. Convergence alone does not establish an edge.
+
+The blend's fixed interval covered 91.28% with mean full width 5.114 percentage points. Volatility scaling covered 91.11% at width 5.502. Scaling widened all four models' mean intervals and improved coverage for compact logistic only. The six-feature model reduced average Brier deterioration from 0.00499 to 0.00151 versus prevalence. No model improved mean Brier. Six-hour labels overlap except in interval calibration and scoring.
+
+| Prefunded blend | Mean bp | Stress bp | Mean simulated 30-day CVaR95 | Joint crash |
+|---|---:|---:|---:|---:|
+| Equal | 5.81 | 3.36 | 1.735% | −2.450% |
+| Inverse volatility | 5.90 | 3.23 | 1.578% | −2.318% |
+| Minimum variance | 6.08 | 2.99 | 1.395% | −2.156% |
+| Target | 0.85 | 0.47 | 0.279% | −0.416% |
+
+Each leg scales an isolated risk-checked replay without cross-funding. Portfolio tests have three distinct windows. Risk scenarios instead hold the specified weights at 4.9% total before target rescaling. Per rule and fold, 2,000 seeded 30-day paths resample synchronous daily asset moves from prior observations in seven-day blocks. The joint stress assumes BTC −40% and ETH −60%. No stop guarantee. These static shocks are separate from realized strategy behavior.
+
+### Investigation of previous failures
+
+All six final A benchmarks stayed negative even adding back the 528.94 aggregate USDT in reported fees across the six separate simulations. That arithmetic leaves slippage, spread, exit reserves and decisions unchanged. Five of eight B comparisons failed to improve Brier and all eight lost under stress. Of 24 earlier discovery trials only three were positive in validation, one was positive at double cost and none was significant. These results motivate testing lower turnover and stable residual regimes on future preregistered samples. No adjustment made to existing gates.

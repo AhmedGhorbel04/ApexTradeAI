@@ -75,3 +75,5 @@ Windows 114 tests in 4.297 s and Ubuntu WSL in 20.050 s. Median supervisor disk 
 117 tests passed in 4.755 s on Windows and 20.659 s on Ubuntu WSL. JSON inference averaged 21.4 microseconds over 1,000 calls on an existing B development sample, excluding model training, feature construction and storage. Reconstructed estimates matched the pinned estimators to ten decimal places in a deterministic fixture. Edge rendered trend votes and the empty forecast state.
 
 122 tests passed on Windows in 5.093 s and Ubuntu WSL in 21.486 s. The first recovery restored 182 candles per pair. Windows task handoff at 02:29 UTC produced two independent supervisor PIDs. The prior active sessions had exited with status zero.
+
+Protocol E Windows first pass 7.118 s wall, 6.469 s CPU and 198.99 MiB peak working set. One shared feature matrix per asset. Cached replay including imports, page validation and fingerprint checks took 3.288 s. 127 tests passed in 5.804 s on Windows and 22.650 s in Ubuntu WSL. Fixed a deprecated logistic parameter and inconsistent digest ordering for numeric JSON keys during recovery. Original report remained intact.
