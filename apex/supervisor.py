@@ -76,7 +76,11 @@ def supervise(storage,role,done,launch=spawn,clock=time.monotonic):
                 record("halted")
                 return 1
             # Only an explicit operator launch consumes a prior manual stop.
-            stop.unlink(missing_ok=True)
+            if os.environ.get("APEX_AUTOMATIC")=="1":
+                if stop.exists() or (recent and recent[-1]["event"] not in ("launch","unexpected_exit","armed")):
+                    return 1
+            else:
+                stop.unlink(missing_ok=True)
         failures = 0
         while not done.is_set() and not stop.exists() and not halt.exists():
             try:

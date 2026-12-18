@@ -64,3 +64,14 @@ Launch `watch-run` and `watch-observe` in two project terminals instead of run a
 The regular stop and stop-observer commands shut down the respective supervised workers. The dashboard Start button launches a standalone collector. Use the launchers to restore supervision after an intentional stop or reboot. No operating system service is installed.
 
 Expand Trend confirmation & research forecasts to review closed 1, 5 and 15 minute signals and current research predictions. The observer writes versioned forecast and score records to reports/monitor/forecasts after sufficient fresh training history. No remote model is needed.
+
+## Scheduled monitoring on Windows
+
+The current-user ApexTradeAI task starts the local Python watchdog with limited privileges. It checks each lock and heartbeat every 30 seconds. Check data/worker-health.json and both supervise journals. A stale but locked process is flagged for investigation. No forced termination. A clean manual stop, HALT or exhausted retry budget suppresses automatic restarts. After a clean supervised stop, explicitly rearm with `.venv\Scripts\python.exe -m apex.watchdog run` or replace run with observe. Review faults before an explicit manual restart. The local dashboard is launched separately.
+
+Windows must be awake, on AC power and the user signed in. Task metadata is OS-managed. The source, environment and data stay on D:. To pause the watchdog, create data/PAUSE-SERVICE, then use stop and stop-observer to stop workers. To disable the trigger use `schtasks.exe /Change /TN ApexTradeAI /DISABLE`. To restore after moving to a fresh host, first verify no task with this name exists, then register from the same D: checkout with the following command.
+
+```cmd
+schtasks.exe /Create /TN ApexTradeAI /SC MINUTE /MO 2 /IT /RL LIMITED /TR "D:\ApexTradeAI\.venv\Scripts\pythonw.exe -I -B D:\ApexTradeAI\scripts\worker_service.py"
+```
+On Linux the same foreground watchdog can be launched from the project root via `.venv-linux/bin/python -B scripts/worker_service.py`. No Linux startup service is installed.

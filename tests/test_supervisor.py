@@ -5,13 +5,22 @@ import tempfile
 import unittest
 from pathlib import Path
 from threading import Event
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from apex.storage import Policy,Storage
 from apex.supervisor import supervise
 
 
 class SupervisionTests(unittest.TestCase):
+    @patch.dict("os.environ", {"APEX_AUTOMATIC":"1"})
+    def test_automatic_launch_preserves_stop(self):
+        stop = self.s.data/"STOP"
+        stop.touch()
+        launch = Mock()
+        self.assertEqual(supervise(self.s,"run",self.done,launch),1)
+        launch.assert_not_called()
+        self.assertTrue(stop.exists())
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

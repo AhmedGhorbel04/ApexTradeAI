@@ -49,7 +49,7 @@ def main():
     if command in ("watch-run","watch-observe"):
         from .supervisor import main as supervise
         return supervise(storage,command.removeprefix("watch-"))
-    stop = storage.data / "STOP"
+    stop = storage.data / ("STOP" if command in ("run","stop") else "STOP-JOB")
     snapshot = storage.data / "status.json"
     halt = storage.data / "HALT"
     if command=="observe":
@@ -81,6 +81,7 @@ def main():
         return 0
     if command == "stop":
         stop.touch()
+        (storage.data/"STOP-JOB").touch()
         return 0
     if command == "status":
         print(json.dumps(dict(storage=storage.measure(), halted=halt.exists(),

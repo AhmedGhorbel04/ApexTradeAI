@@ -73,3 +73,5 @@ Windows 107 tests in 3.256 s, Ubuntu WSL in 19.314 s. Median 41.27 ms over 11 pr
 Windows 114 tests in 4.297 s and Ubuntu WSL in 20.050 s. Median supervisor disk and paper preflight 104.20 ms over eleven Windows checks with concurrent test workloads. The production paper restart had 91 healthy of 93 elapsed minutes and retained the previous cutoff.
 
 117 tests passed in 4.755 s on Windows and 20.659 s on Ubuntu WSL. JSON inference averaged 21.4 microseconds over 1,000 calls on an existing B development sample, excluding model training, feature construction and storage. Reconstructed estimates matched the pinned estimators to ten decimal places in a deterministic fixture. Edge rendered trend votes and the empty forecast state.
+
+122 tests passed on Windows in 5.093 s and Ubuntu WSL in 21.486 s. The first recovery restored 182 candles per pair. Windows task handoff at 02:29 UTC produced two independent supervisor PIDs. The prior active sessions had exited with status zero.

@@ -139,6 +139,7 @@ def server(storage, port=8787):
                 (storage.data/"HALT").touch()
             elif self.path=="/stop":
                 (storage.data/"STOP").touch()
+                (storage.data/"STOP-JOB").touch()
             elif self.path=="/start":
                 if ((child and child.poll() is None) or (storage.data/"running.json").exists()
                         or (storage.data/"HALT").exists()):
