@@ -46,6 +46,12 @@ class DiagnosticsTests(unittest.TestCase):
                     verified_window=True,uptime=dict(passed=True))
         report.write_text(json.dumps(good))
         marker.write_text(json.dumps(dict(time=500,errors={})))
+        self.assertFalse(evidence(self.store,510,load,True)["verified"])
+        watchdog = self.store.data/"worker-health.json"
+        for stamp in (400,520,500):
+            watchdog.write_text(json.dumps(dict(time=stamp,run=dict(status="healthy"),
+                                                observe=dict(status="healthy"))))
+            self.assertEqual(evidence(self.store,510,load,True)["verified"],stamp==500)
         self.assertTrue(evidence(self.store,510,load,True)["verified"])
         good.update(forecast=dict(latest=dict(observed=510000,end=560000,research_only=True)),
                     trends=dict(latest=dict(observed_ms=510000)))

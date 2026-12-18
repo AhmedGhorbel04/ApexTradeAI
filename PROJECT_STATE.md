@@ -4,7 +4,7 @@ Phase 17 live observation is open. The first record was at 20:28 UTC. Only the c
 
 ## Latest verification
 
-The cc22100 follow-up added I1, R1, J1, K1 and L1, public context, storage scan optimization and a per-requirement test audit. Use REQUIREMENTS_MATRIX.md as the index. The observer has the updated dashboard data and competitions. The scheduled collector was rearmed after a clean exit to load the revised disk scanner and training guard. Check fresh receipts and never infer uptime from backfilled bars. No noncash model is authorized.
+After checkpoint c938972, T1 attributed the BTC and ETH score divergence and T2/T3 failed the combined review gate. U1 exposed substantial missing outcomes. The regular scheduled research task completed a no-repeat tick. Use the newest entries below, REQUIREMENTS_MATRIX.md and TASKS.md. Check current timestamps on resume. Watchdog and collector changes apply on their next normal launch. No noncash model is authorized.
 
 ## Resume safely
 
@@ -85,3 +85,5 @@ The 16:29 UTC scheduled research tick returned zero and preserved prior attempts
 S1 sealed on the development prefix. See FAILURE_ANALYSIS.md for the BTC CRPS finding, opposite ETH result and interval undercoverage. Both systems verified the retained paired statistics and passed 207 tests. Q2 is scheduled with the first weekly result due no earlier than 2026-12-26 01:00 UTC. Next check actual uptime and subsequent observer receipts. Require a disjoint pre-registered sample for any confirmatory work. Keep C sealed and cash as the only approved policy.
 
 Dec 18 host evidence confirms an unexpected shutdown followed by a large clock correction. See KNOWN_ISSUES.md. The 16:49 UTC Task Scheduler invocation published its own receipt and preserved all prior results. Both platform audits passed 214 tests. Watchdog and collector changes load on the next natural launch. Healthy workers were left running. T1–T3 and U1–U2 registered before evaluation.
+
+Windows Task Scheduler completed T1, U1, T2 and T3 once each. Its regular 16:59 UTC tick returned zero, recorded waiting and repeated no trials. Separate accounting matched 240 paths on both platforms. Neither trading gate changed. The 222-test audits matched across 157 files and 145 groups. Use FAILURE_ANALYSIS.md and REQUIREMENTS_MATRIX.md. Check the actual ledger and scheduled task receipts on resume and preserve both outages. No scanner comparison from the C period was read.

@@ -162,3 +162,16 @@ The research catalog indexes discovery-v1, I1 and K1. A second import of the sam
 M1, N1, O1, P1 and Q1 are recorded in [the diagnostic report](FAILURE_ANALYSIS.md). The [leaderboard](RESEARCH_LEADERBOARD.md) can be reproduced from the sealed receipts with apex.postmortem.markdown applied to apex.research_queue.leaderboard(Storage()). M2 is pending. No additional holdout access.
 
 S1 paired losses and coverage are in [the diagnostic report](FAILURE_ANALYSIS.md). Protocol commit 3c61427 preceded execution. The result digest is `982b32ff69b22b29994ebbbd22fd9232c6e36bc91c1a0fc71613d1a320324cf5`. Both platforms verified the P1 parent digest and reproduced all six comparisons from retained rows. The catalog now includes 18 O1 and two S1 configurations for 152 total entries. No new approval. Q2-1 through Q2-4 are prospective descriptive studies with no scanner reads.
+
+## T1, T2, T3 and U1
+
+Registration b8c2c4a preceded measurements. [The analysis](FAILURE_ANALYSIS.md) reports loss attribution, all ablations and the breadth pilot. The spot archive for T3 covers 2023-05-26 through 2023-12-11 UTC, with the next day excluded. Its page digest is `eb7b41cbf1ebf81e2366bb581cab18cbeb51da10526a81640090d67471933468`. The pinned logistic implementation uses alpha 10, equivalent to the registered C of 0.1. No new dependencies.
+
+| Study | Sealed result digest |
+|---|---|
+| T1 | `c13b737fd69accfd98dcec5989c33ac28ae58a38ee1b33f6922bd44d4c37bfae` |
+| U1 | `7f69eaf2ab92cb1cd17bc81f93b4ff9012d092613aed03f083b782ac9a8998d3` |
+| T2 | `445d830cf53c730710b304883b209049586b6f123f8aed307f7f9593e90ad72e` |
+| T3 | `3ee7925638e382a6872d57b06927d20be033824812c4c7b72f3004bbbc81db71` |
+
+The 272 catalog entries include 90 development and 30 disjoint historical replication trials. The T3 receipt contains the finalized family adjustment. Keep both historical windows closed for future selection. Recheck the retained forecasts and execution paths with `python -m apex.replication --challengers`. The reconstruction uses the same public archive, features, veto and author. It verifies arithmetic and alignment only.

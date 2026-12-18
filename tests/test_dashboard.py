@@ -50,8 +50,15 @@ class DashboardTests(unittest.TestCase):
                     self.assertEqual(request("POST","/halt")[0],403)
                     headers = {"Origin":f"http://127.0.0.1:{port}","X-Apex":nonce}
                     with patch("apex.dashboard.subprocess.Popen") as start:
+                        journal = storage.data/"supervise-run.json"
+                        journal.write_text('[{"event":"retry_limit"}]')
+                        self.assertEqual(request("POST","/start",headers)[0],409)
+                        journal.write_text('[{"event":"stopped","code":0}]')
+                        (storage.data/"STOP").touch()
                         self.assertEqual(request("POST","/start",headers)[0],200)
                         start.assert_called_once()
+                        self.assertEqual(start.call_args.args[0][-1],"watch-run")
+                        self.assertFalse((storage.data/"STOP").exists())
                     self.assertEqual(request("POST","/halt",headers)[0],200)
                     self.assertTrue((storage.data/"HALT").exists())
                     self.assertEqual(request("POST","/start",headers)[0],409)

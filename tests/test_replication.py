@@ -1,10 +1,21 @@
 import unittest
 from unittest.mock import patch
 
-from apex.replication import discrepancy,reconstruct
+from apex.replication import discrepancy,reconstruct,reconstruct_signals
 
 
 class ReplicationTests(unittest.TestCase):
+    def test_rebuild_lagged_forecast_and_detect_changed_outcome(self):
+        rows = [(1704067200000+i*3600000,100,101,99,100,100000) for i in range(33)]
+        score = dict(n=1,forecasts=[.6],outcomes=[False],signals=1,brier=.36)
+        targets = reconstruct_signals(rows,{24:"bull"},0,33,6,score)
+        self.assertEqual(targets,set(range(24,30)))
+        result = reconstruct(rows,"BTC/USDT",0,"forecast",1,stop=33,targets=targets)
+        self.assertEqual(result["fills"],2)
+        self.assertFalse(result["unresolved"])
+        with self.assertRaises(ValueError):
+            reconstruct_signals(rows,{24:"bull"},0,33,6,dict(score,outcomes=[True]))
+
     def test_manual_constant_and_veto(self):
         rows = [(1704067200000+i*3600000,100,101,99,100,100000) for i in range(1200)]
         result = reconstruct(rows,"BTC/USDT",0,"hold",1)

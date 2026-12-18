@@ -158,7 +158,9 @@ def markdown(rows):
         "A and B final rows use published holdout summaries. Other numeric folds show training boundary days "
         "for walk-forward validation. Grid and RL use development validation. D reports average isolated "
         "daily return and RL average episode return. Do not compound or compare unlike intervals. "
-        "O1 horizon weights use a separate pre-test calibration window.","",
+        "O1 horizon weights use a separate pre-test calibration window. "
+        "T2 and T3 share one correction across 120 comparisons. T3 uses earlier, disjoint history. "
+        "Its 120-day boundary refers to training on that archive.","",
         "Returns and drawdowns are percentages. Sharpe is per hourly observation, or per D episode. "
         "Profit factor uses closed trades only. A dash marks missing or undefined metrics. "
         "Holm p refers to within-family one-sided evidence against cash. "

@@ -2,7 +2,7 @@
 
 Simulated spot research. Ordered by net result within each study, window and market. Only the cash reserve is approved. Positive rows remain experimental. See [failure analysis](FAILURE_ANALYSIS.md) for diagnostics, validation limits and untraded models.
 
-A and B final rows use published holdout summaries. Other numeric folds show training boundary days for walk-forward validation. Grid and RL use development validation. D reports average isolated daily return and RL average episode return. Do not compound or compare unlike intervals. O1 horizon weights use a separate pre-test calibration window.
+A and B final rows use published holdout summaries. Other numeric folds show training boundary days for walk-forward validation. Grid and RL use development validation. D reports average isolated daily return and RL average episode return. Do not compound or compare unlike intervals. O1 horizon weights use a separate pre-test calibration window. T2 and T3 share one correction across 120 comparisons. T3 uses earlier, disjoint history. Its 120-day boundary refers to training on that archive.
 
 Returns and drawdowns are percentages. Sharpe is per hourly observation, or per D episode. Profit factor uses closed trades only. A dash marks missing or undefined metrics. Holm p refers to within-family one-sided evidence against cash. Stress doubles modeled costs. B also changes the forecast hurdle.
 
@@ -178,3 +178,123 @@ Returns and drawdowns are percentages. Sharpe is per hourly observation, or per 
 | O1 | 210 | ETH/USDT | products | Logistic + 3 training interactions | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / No probability gain / Weak evidence |
 | RL | validation | BTC/USDT | agent | Monte Carlo bandit | 0.00000 | 0.00000 | — | — | — | — | No improvement over cash |
 | RL | validation | ETH/USDT | agent | Monte Carlo bandit | 0.00000 | 0.00000 | — | — | — | — | No improvement over cash |
+| T2 | 110 | BTC/USDT | 24h-full | Lagged open logistic | 0.71957 | 0.57529 | 0.04191 | 0.35069 | 3.85009 | 1.00000 | Weak evidence |
+| T2 | 110 | BTC/USDT | 24h-without-activity | Lagged open logistic | 0.65367 | 0.50957 | 0.03902 | 0.35069 | 3.58905 | 1.00000 | No probability gain / Weak evidence |
+| T2 | 110 | BTC/USDT | 24h-without-volatility | Lagged open logistic | 0.52233 | 0.42267 | 0.03002 | 0.38261 | 2.16641 | 1.00000 | Weak evidence |
+| T2 | 110 | BTC/USDT | 24h-without-trend | Lagged open logistic | 0.42026 | 0.29372 | 0.02651 | 0.35069 | 2.66455 | 1.00000 | Weak evidence |
+| T2 | 110 | BTC/USDT | 6h-without-relative | Lagged open logistic | 0.23246 | 0.19845 | 0.03471 | 0.10448 | 195.63044 | 1.00000 | No probability gain / Weak evidence |
+| T2 | 110 | BTC/USDT | 6h-without-activity | Lagged open logistic | 0.09278 | 0.01545 | 0.01295 | 0.15418 | 1.60179 | 1.00000 | No probability gain / Weak evidence |
+| T2 | 110 | BTC/USDT | 6h-full | Lagged open logistic | 0.09159 | -0.00256 | 0.01272 | 0.15418 | 1.58950 | 1.00000 | Stress nonpositive / No probability gain / Weak evidence |
+| T2 | 110 | BTC/USDT | 1h-full | Lagged open logistic | 0.07824 | 0.04101 | 0.01604 | 0.08160 | — | 1.00000 | Weak evidence |
+| T2 | 110 | BTC/USDT | 1h-without-trend | Lagged open logistic | 0.07824 | 0.04101 | 0.01604 | 0.08160 | — | 1.00000 | Weak evidence |
+| T2 | 110 | BTC/USDT | 1h-without-relative | Lagged open logistic | 0.07824 | 0.04101 | 0.01604 | 0.08160 | — | 1.00000 | Weak evidence |
+| T2 | 110 | BTC/USDT | 6h-without-trend | Lagged open logistic | 0.02510 | -0.02509 | 0.00256 | 0.31790 | 1.10680 | 1.00000 | Stress nonpositive / No probability gain / Weak evidence |
+| T2 | 110 | BTC/USDT | 1h-without-activity | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| T2 | 110 | BTC/USDT | 24h-without-relative | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / No probability gain / Weak evidence |
+| T2 | 110 | BTC/USDT | 1h-without-volatility | Lagged open logistic | -0.00458 | -0.03813 | -0.00153 | 0.06292 | 0.92714 | 1.00000 | Fee-sensitive loss / Stress nonpositive / Weak evidence |
+| T2 | 110 | BTC/USDT | 6h-without-volatility | Lagged open logistic | -0.08133 | -0.14810 | -0.00895 | 0.31790 | 0.65573 | 1.00000 | Negative even adding fees back / Stress nonpositive / No probability gain / Weak evidence |
+| T2 | 110 | ETH/USDT | 24h-without-trend | Lagged open logistic | 1.36277 | 1.20891 | 0.04839 | 0.61151 | 3.38184 | 1.00000 | Weak evidence |
+| T2 | 110 | ETH/USDT | 24h-without-activity | Lagged open logistic | 0.81935 | 0.61401 | 0.02754 | 0.85272 | 1.69534 | 1.00000 | No probability gain / Weak evidence |
+| T2 | 110 | ETH/USDT | 6h-full | Lagged open logistic | 0.61132 | 0.48187 | 0.02545 | 0.52589 | 2.38132 | 1.00000 | No probability gain / Weak evidence |
+| T2 | 110 | ETH/USDT | 6h-without-activity | Lagged open logistic | 0.61132 | 0.48187 | 0.02545 | 0.52589 | 2.38132 | 1.00000 | No probability gain / Weak evidence |
+| T2 | 110 | ETH/USDT | 24h-without-relative | Lagged open logistic | 0.54727 | 0.47964 | 0.02253 | 0.52589 | 2.23660 | 1.00000 | No probability gain / Weak evidence |
+| T2 | 110 | ETH/USDT | 6h-without-trend | Lagged open logistic | 0.52648 | 0.36375 | 0.02128 | 0.53792 | 1.85355 | 1.00000 | No probability gain / Weak evidence |
+| T2 | 110 | ETH/USDT | 24h-without-volatility | Lagged open logistic | 0.52478 | 0.38784 | 0.01923 | 0.58585 | 1.65415 | 1.00000 | No probability gain / Weak evidence |
+| T2 | 110 | ETH/USDT | 1h-without-trend | Lagged open logistic | 0.31873 | 0.26828 | 0.04388 | 0.06658 | — | 1.00000 | Weak evidence |
+| T2 | 110 | ETH/USDT | 1h-full | Lagged open logistic | 0.25114 | 0.18394 | 0.03438 | 0.09818 | 7.71024 | 1.00000 | Weak evidence |
+| T2 | 110 | ETH/USDT | 1h-without-activity | Lagged open logistic | 0.24665 | 0.21324 | 0.03584 | 0.06089 | — | 1.00000 | Weak evidence |
+| T2 | 110 | ETH/USDT | 1h-without-relative | Lagged open logistic | 0.22534 | 0.19176 | 0.03245 | 0.06089 | — | 1.00000 | Weak evidence |
+| T2 | 110 | ETH/USDT | 24h-full | Lagged open logistic | 0.19680 | 0.01056 | 0.00711 | 0.85272 | 1.16721 | 1.00000 | No probability gain / Weak evidence |
+| T2 | 110 | ETH/USDT | 1h-without-volatility | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / No probability gain / Weak evidence |
+| T2 | 110 | ETH/USDT | 6h-without-relative | Lagged open logistic | -0.13288 | -0.26028 | -0.00751 | 0.52589 | 0.69976 | 1.00000 | Negative even adding fees back / Stress nonpositive / No probability gain / Weak evidence |
+| T2 | 110 | ETH/USDT | 6h-without-volatility | Lagged open logistic | -0.15113 | -0.29315 | -0.00893 | 0.61138 | 0.66733 | 1.00000 | Negative even adding fees back / Stress nonpositive / No probability gain / Weak evidence |
+| T2 | 160 | BTC/USDT | 24h-without-activity | Lagged open logistic | 0.21472 | 0.18434 | 0.05655 | 0.05377 | — | 1.00000 | Weak evidence |
+| T2 | 160 | BTC/USDT | 24h-without-trend | Lagged open logistic | 0.17213 | 0.15849 | 0.05166 | 0.05377 | — | 1.00000 | Weak evidence |
+| T2 | 160 | BTC/USDT | 24h-without-volatility | Lagged open logistic | 0.16164 | 0.10719 | 0.01853 | 0.26579 | 1.47093 | 1.00000 | Weak evidence |
+| T2 | 160 | BTC/USDT | 24h-full | Lagged open logistic | 0.11766 | 0.09670 | 0.01545 | 0.26579 | 1.40095 | 1.00000 | Weak evidence |
+| T2 | 160 | BTC/USDT | 24h-without-relative | Lagged open logistic | 0.06330 | 0.04651 | 0.02534 | 0.03657 | — | 1.00000 | Weak evidence |
+| T2 | 160 | BTC/USDT | 6h-full | Lagged open logistic | 0.03619 | 0.01944 | 0.02008 | 0.01899 | — | 1.00000 | Weak evidence |
+| T2 | 160 | BTC/USDT | 6h-without-trend | Lagged open logistic | 0.03619 | 0.01944 | 0.02008 | 0.01899 | — | 1.00000 | Weak evidence |
+| T2 | 160 | BTC/USDT | 6h-without-volatility | Lagged open logistic | 0.03619 | 0.01944 | 0.02008 | 0.01899 | — | 1.00000 | Weak evidence |
+| T2 | 160 | BTC/USDT | 1h-without-volatility | Lagged open logistic | 0.00708 | -0.00962 | 0.00600 | 0.01458 | — | 1.00000 | Stress nonpositive / Weak evidence |
+| T2 | 160 | BTC/USDT | 1h-full | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| T2 | 160 | BTC/USDT | 1h-without-trend | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| T2 | 160 | BTC/USDT | 1h-without-activity | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| T2 | 160 | BTC/USDT | 1h-without-relative | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| T2 | 160 | BTC/USDT | 6h-without-activity | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| T2 | 160 | BTC/USDT | 6h-without-relative | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| T2 | 160 | ETH/USDT | 6h-without-relative | Lagged open logistic | 0.22994 | 0.21595 | 0.04396 | 0.07441 | 17.17158 | 1.00000 | Weak evidence |
+| T2 | 160 | ETH/USDT | 24h-without-volatility | Lagged open logistic | 0.22807 | 0.21354 | 0.03285 | 0.10431 | — | 1.00000 | Weak evidence |
+| T2 | 160 | ETH/USDT | 6h-without-activity | Lagged open logistic | 0.18495 | 0.15109 | 0.04132 | 0.04160 | — | 1.00000 | Weak evidence |
+| T2 | 160 | ETH/USDT | 6h-full | Lagged open logistic | 0.16960 | 0.15244 | 0.04018 | 0.04160 | — | 1.00000 | Weak evidence |
+| T2 | 160 | ETH/USDT | 24h-without-trend | Lagged open logistic | 0.14458 | 0.11125 | 0.02447 | 0.09084 | — | 1.00000 | Weak evidence |
+| T2 | 160 | ETH/USDT | 24h-without-activity | Lagged open logistic | 0.14458 | 0.11125 | 0.02447 | 0.09084 | — | 1.00000 | Weak evidence |
+| T2 | 160 | ETH/USDT | 24h-full | Lagged open logistic | 0.11021 | 0.08894 | 0.01579 | 0.13444 | 4.20614 | 1.00000 | Weak evidence |
+| T2 | 160 | ETH/USDT | 6h-without-volatility | Lagged open logistic | 0.09316 | 0.05968 | 0.03498 | 0.03350 | — | 1.00000 | Weak evidence |
+| T2 | 160 | ETH/USDT | 1h-full | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| T2 | 160 | ETH/USDT | 1h-without-trend | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| T2 | 160 | ETH/USDT | 1h-without-volatility | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| T2 | 160 | ETH/USDT | 1h-without-activity | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| T2 | 160 | ETH/USDT | 1h-without-relative | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| T2 | 160 | ETH/USDT | 6h-without-trend | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| T2 | 160 | ETH/USDT | 24h-without-relative | Lagged open logistic | -0.14070 | -0.14806 | -0.01618 | 0.36262 | 0.50609 | 1.00000 | Negative even adding fees back / Stress nonpositive / No probability gain / Weak evidence |
+| T2 | 210 | BTC/USDT | 1h-without-relative | Lagged open logistic | 0.02355 | -0.01627 | 0.01384 | 0.02616 | — | 1.00000 | Stress nonpositive / Weak evidence |
+| T2 | 210 | BTC/USDT | 1h-full | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| T2 | 210 | BTC/USDT | 1h-without-trend | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| T2 | 210 | BTC/USDT | 1h-without-volatility | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| T2 | 210 | BTC/USDT | 1h-without-activity | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| T2 | 210 | BTC/USDT | 6h-full | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / No probability gain / Weak evidence |
+| T2 | 210 | BTC/USDT | 6h-without-trend | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / No probability gain / Weak evidence |
+| T2 | 210 | BTC/USDT | 6h-without-volatility | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / No probability gain / Weak evidence |
+| T2 | 210 | BTC/USDT | 6h-without-activity | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / No probability gain / Weak evidence |
+| T2 | 210 | BTC/USDT | 6h-without-relative | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| T2 | 210 | BTC/USDT | 24h-without-relative | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| T2 | 210 | BTC/USDT | 24h-full | Lagged open logistic | -0.02337 | -0.03754 | -0.01121 | 0.07733 | 0.00000 | 1.00000 | Negative even adding fees back / Stress nonpositive / No probability gain / Weak evidence |
+| T2 | 210 | BTC/USDT | 24h-without-volatility | Lagged open logistic | -0.02337 | -0.03754 | -0.01121 | 0.07733 | 0.00000 | 1.00000 | Negative even adding fees back / Stress nonpositive / No probability gain / Weak evidence |
+| T2 | 210 | BTC/USDT | 24h-without-activity | Lagged open logistic | -0.02337 | -0.03754 | -0.01121 | 0.07733 | 0.00000 | 1.00000 | Negative even adding fees back / Stress nonpositive / No probability gain / Weak evidence |
+| T2 | 210 | BTC/USDT | 24h-without-trend | Lagged open logistic | -0.06686 | -0.07711 | -0.01248 | 0.19124 | 0.46528 | 1.00000 | Negative even adding fees back / Stress nonpositive / No probability gain / Weak evidence |
+| T2 | 210 | ETH/USDT | 24h-without-relative | Lagged open logistic | 0.06630 | 0.04939 | 0.02064 | 0.08538 | — | 1.00000 | No probability gain / Weak evidence |
+| T2 | 210 | ETH/USDT | 6h-without-relative | Lagged open logistic | 0.02192 | 0.00505 | 0.01628 | 0.01681 | — | 1.00000 | No probability gain / Weak evidence |
+| T2 | 210 | ETH/USDT | 1h-full | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| T2 | 210 | ETH/USDT | 1h-without-trend | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| T2 | 210 | ETH/USDT | 1h-without-volatility | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| T2 | 210 | ETH/USDT | 1h-without-activity | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| T2 | 210 | ETH/USDT | 1h-without-relative | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / Weak evidence |
+| T2 | 210 | ETH/USDT | 6h-full | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / No probability gain / Weak evidence |
+| T2 | 210 | ETH/USDT | 6h-without-trend | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / No probability gain / Weak evidence |
+| T2 | 210 | ETH/USDT | 6h-without-volatility | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / No probability gain / Weak evidence |
+| T2 | 210 | ETH/USDT | 6h-without-activity | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / No probability gain / Weak evidence |
+| T2 | 210 | ETH/USDT | 24h-without-trend | Lagged open logistic | -0.22504 | -0.34139 | -0.01956 | 0.56270 | 0.58522 | 1.00000 | Negative even adding fees back / Stress nonpositive / No probability gain / Weak evidence |
+| T2 | 210 | ETH/USDT | 24h-without-activity | Lagged open logistic | -0.44002 | -0.52253 | -0.05172 | 0.53852 | 0.13907 | 1.00000 | Negative even adding fees back / Stress nonpositive / No probability gain / Weak evidence |
+| T2 | 210 | ETH/USDT | 24h-full | Lagged open logistic | -0.45269 | -0.55176 | -0.04695 | 0.66677 | 0.13569 | 1.00000 | Negative even adding fees back / Stress nonpositive / No probability gain / Weak evidence |
+| T2 | 210 | ETH/USDT | 24h-without-volatility | Lagged open logistic | -0.45269 | -0.55176 | -0.04695 | 0.66677 | 0.13569 | 1.00000 | Negative even adding fees back / Stress nonpositive / No probability gain / Weak evidence |
+| T3 | 120 | BTC/USDT | 1h-without-activity | Lagged open logistic | 0.04144 | 0.00758 | 0.00430 | 0.13565 | 1.99239 | 1.00000 | Weak evidence |
+| T3 | 120 | BTC/USDT | 24h-without-trend | Lagged open logistic | 0.03906 | 0.04652 | 0.00306 | 0.23124 | 1.19792 | 1.00000 | No probability gain / Weak evidence |
+| T3 | 120 | BTC/USDT | 6h-without-activity | Lagged open logistic | 0.03030 | -0.08653 | 0.00271 | 0.17949 | 1.19678 | 1.00000 | Stress nonpositive / No probability gain / Weak evidence |
+| T3 | 120 | BTC/USDT | 24h-without-relative | Lagged open logistic | 0.01655 | 0.00148 | 0.00151 | 0.18727 | 1.16243 | 1.00000 | No probability gain / Weak evidence |
+| T3 | 120 | BTC/USDT | 6h-without-volatility | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / No probability gain / Weak evidence |
+| T3 | 120 | BTC/USDT | 24h-without-volatility | Lagged open logistic | 0.00000 | 0.00000 | — | 0.00000 | — | 1.00000 | No fills / Stress nonpositive / No probability gain / Weak evidence |
+| T3 | 120 | BTC/USDT | 6h-full | Lagged open logistic | -0.00766 | -0.12446 | -0.00065 | 0.19806 | 0.95486 | 1.00000 | Fee-sensitive loss / Stress nonpositive / No probability gain / Weak evidence |
+| T3 | 120 | BTC/USDT | 24h-full | Lagged open logistic | -0.02562 | -0.03479 | -0.00188 | 0.23124 | 0.90225 | 1.00000 | Fee-sensitive loss / Stress nonpositive / No probability gain / Weak evidence |
+| T3 | 120 | BTC/USDT | 24h-without-activity | Lagged open logistic | -0.02562 | -0.03479 | -0.00188 | 0.23124 | 0.90225 | 1.00000 | Fee-sensitive loss / Stress nonpositive / No probability gain / Weak evidence |
+| T3 | 120 | BTC/USDT | 1h-without-relative | Lagged open logistic | -0.03414 | -0.16286 | -0.00304 | 0.19028 | 0.79060 | 1.00000 | Fee-sensitive loss / Stress nonpositive / Weak evidence |
+| T3 | 120 | BTC/USDT | 1h-without-volatility | Lagged open logistic | -0.04793 | -0.16024 | -0.00925 | 0.08969 | 0.48778 | 1.00000 | Fee-sensitive loss / Stress nonpositive / No probability gain / Weak evidence |
+| T3 | 120 | BTC/USDT | 1h-without-trend | Lagged open logistic | -0.04864 | -0.17722 | -0.00433 | 0.17766 | 0.72599 | 1.00000 | Fee-sensitive loss / Stress nonpositive / No probability gain / Weak evidence |
+| T3 | 120 | BTC/USDT | 6h-without-trend | Lagged open logistic | -0.04968 | -0.11648 | -0.00472 | 0.17926 | 0.64321 | 1.00000 | Negative even adding fees back / Stress nonpositive / No probability gain / Weak evidence |
+| T3 | 120 | BTC/USDT | 1h-full | Lagged open logistic | -0.11903 | -0.28088 | -0.01042 | 0.24795 | 0.51985 | 1.00000 | Negative even adding fees back / Stress nonpositive / No probability gain / Weak evidence |
+| T3 | 120 | BTC/USDT | 6h-without-relative | Lagged open logistic | -0.15644 | -0.22305 | -0.01649 | 0.19617 | 0.11082 | 1.00000 | Negative even adding fees back / Stress nonpositive / Weak evidence |
+| T3 | 120 | ETH/USDT | 24h-without-trend | Lagged open logistic | 0.59445 | 0.40269 | 0.02784 | 0.29438 | 2.30540 | 1.00000 | No probability gain / Weak evidence |
+| T3 | 120 | ETH/USDT | 24h-without-relative | Lagged open logistic | 0.41824 | 0.29295 | 0.02384 | 0.25760 | 1.85418 | 1.00000 | No probability gain / Weak evidence |
+| T3 | 120 | ETH/USDT | 24h-without-activity | Lagged open logistic | 0.33738 | 0.19165 | 0.01655 | 0.37750 | 1.68460 | 1.00000 | No probability gain / Weak evidence |
+| T3 | 120 | ETH/USDT | 24h-full | Lagged open logistic | 0.29720 | 0.13982 | 0.01415 | 0.32309 | 1.65318 | 1.00000 | No probability gain / Weak evidence |
+| T3 | 120 | ETH/USDT | 6h-without-volatility | Lagged open logistic | 0.09836 | 0.07776 | 0.01376 | 0.09977 | — | 1.00000 | Weak evidence |
+| T3 | 120 | ETH/USDT | 1h-without-activity | Lagged open logistic | 0.01545 | -0.00313 | 0.00975 | 0.02270 | 2.06992 | 1.00000 | Stress nonpositive / Weak evidence |
+| T3 | 120 | ETH/USDT | 6h-without-relative | Lagged open logistic | 0.01152 | -0.11993 | 0.00129 | 0.22726 | 1.04064 | 1.00000 | Stress nonpositive / Weak evidence |
+| T3 | 120 | ETH/USDT | 1h-without-volatility | Lagged open logistic | -0.02811 | -0.00141 | -0.01478 | 0.04322 | 0.34961 | 1.00000 | Negative even adding fees back / Stress nonpositive / No probability gain / Weak evidence |
+| T3 | 120 | ETH/USDT | 1h-without-relative | Lagged open logistic | -0.05570 | -0.01704 | -0.01995 | 0.08818 | 0.36836 | 1.00000 | Negative even adding fees back / Stress nonpositive / Weak evidence |
+| T3 | 120 | ETH/USDT | 6h-without-trend | Lagged open logistic | -0.05645 | -0.23631 | -0.00342 | 0.27505 | 0.88412 | 1.00000 | Fee-sensitive loss / Stress nonpositive / No probability gain / Weak evidence |
+| T3 | 120 | ETH/USDT | 1h-without-trend | Lagged open logistic | -0.06110 | -0.08251 | -0.01754 | 0.06110 | 0.32838 | 1.00000 | Negative even adding fees back / Stress nonpositive / Weak evidence |
+| T3 | 120 | ETH/USDT | 24h-without-volatility | Lagged open logistic | -0.06506 | -0.09569 | -0.00642 | 0.20320 | 0.31050 | 1.00000 | Negative even adding fees back / Stress nonpositive / No probability gain / Weak evidence |
+| T3 | 120 | ETH/USDT | 1h-full | Lagged open logistic | -0.11042 | -0.07404 | -0.03482 | 0.11304 | 0.22730 | 1.00000 | Negative even adding fees back / Stress nonpositive / Weak evidence |
+| T3 | 120 | ETH/USDT | 6h-full | Lagged open logistic | -0.16469 | -0.33863 | -0.01154 | 0.36397 | 0.68607 | 1.00000 | Negative even adding fees back / Stress nonpositive / No probability gain / Weak evidence |
+| T3 | 120 | ETH/USDT | 6h-without-activity | Lagged open logistic | -0.29996 | -0.46153 | -0.02068 | 0.49016 | 0.33494 | 1.00000 | Negative even adding fees back / Stress nonpositive / No probability gain / Weak evidence |

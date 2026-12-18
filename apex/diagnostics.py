@@ -39,11 +39,28 @@ def evidence(storage,now,load,running):
     """Optional files may be absent or damaged without hiding the HALT controls."""
     info = dict(verified=False,observer="Unavailable",errors=[],research_alerts=[])
     try:
+        health = load(storage.data/"worker-health.json")
+        if health:
+            age = now-health["time"]
+            roles = {r:health[r]["status"] for r in ("run","observe")}
+            info["watchdog"] = dict(age=age,**roles)
+            if not 0<=age<90 or any(v!="healthy" for v in roles.values()):
+                info["errors"].append("Check watchdog or worker status")
+            if health.get("journal_error"):
+                info["errors"].append("Incident log unavailable")
+        elif running:
+            info["errors"].append("Watchdog evidence missing")
+    except (OSError,ValueError,KeyError,TypeError,AttributeError):
+        info["errors"].append("Watchdog evidence unreadable")
+    try:
         from .continuity import status
         if (storage.data/"research-health.json").exists():
             info["scheduler"] = status(storage,now)
-            if not info["scheduler"]["healthy"]:
+            task = info["scheduler"]
+            if not (task["healthy"] or task["status"]=="running" and 0<=task["age"]<=300):
                 info["research_alerts"].append("Check scheduled research heartbeat")
+        else:
+            info["research_alerts"].append("Scheduled research heartbeat missing")
     except (OSError,ValueError,KeyError,TypeError,AttributeError):
         info["research_alerts"].append("Research heartbeat unreadable")
     try:
@@ -102,7 +119,7 @@ def evidence(storage,now,load,running):
         item = forecast.get("latest")
         if item and item["research_only"] is True and item["observed"]<=now*1000<item["end"]:
             info["forecast"] = item
-        info.update(observed=latest["observed"],cycles=latest.get("checks",{}).get("paper_cycles"),
+        info.update(uptime=latest.get("uptime"),observed=latest["observed"],cycles=latest.get("checks",{}).get("paper_cycles"),
                     backup=bool(latest.get("backup")),study_c=latest.get("study_c"),
                     observer="Check alerts" if info["errors"] else "Current")
         info["verified"] = bool(running and not info["errors"] and info["cycles"] and info["backup"]

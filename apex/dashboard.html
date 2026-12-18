@@ -45,7 +45,7 @@ nav{justify-content:flex-start;gap:8px}.alert{color:#ffc184}#msg:empty{display:n
 <div class="grid"><section><h2>Research &amp; validation</h2><div id="research"></div></section>
 <section><h2>System health</h2><div id="system"></div></section></div>
  <section><div class="row"><h2>Live reliability check</h2><small id="checked"></small></div>
- <p id="soak"></p><p id="audit"></p><p class="alert" id="issues" role="status"></p></section>
+ <p id="soak"></p><p id="audit"></p><div id="workers"></div><p class="alert" id="issues" role="status"></p></section>
  <details><summary>Strategy leaderboard · historical simulations</summary>
  <section><div class="row"><h2>Out-of-sample results</h2><small id="queue"></small></div>
  <label>Study <select id="cohort" aria-label="Filter strategy results by study"></select></label>
@@ -103,6 +103,12 @@ function render(d){
  table('system',['Resource','Latest'],[['Host CPU',pct(r.cpu)],['Host memory',pct(r.ram)],['Managed files',number(r.used/1048576)+' MiB'],['Drive free',number(r.free/1073741824)+' GiB'],['Public market API',a.error||(a.complete?'Last request OK':'Unknown')],['Paper alerts',a.paper_error||'None'],['Feed errors',Object.keys(a.context?.errors||{}).join(', ')||a.context_error||'None']]);
  let e=d.evidence,b=e.board||{};
  const q=e.quant;
+ const w=e.watchdog,j=e.scheduler,u=e.uptime;
+ table('workers',['Monitor','Latest evidence'],[
+   ['Watchdog',w?number(w.age,0)+' s ago · collector '+w.run+' · observer '+w.observe:'No heartbeat'],
+   ['Scheduled research',j?when(j.time*1000)+' · '+(j.outcome||j.reason||j.status):'No heartbeat'],
+   ['Verified minutes',u?u.healthy_distinct+' / '+u.elapsed_minutes+' · '+u.missing+' missing · longest interruption '+u.max_interruption_minutes+' min':'Awaiting observer']
+ ]);
  text('queue',q?when(q.checked)+' · '+q.completed+' finished · '+(q.running||'Idle'):'Awaiting verified evidence');
  trials=q?.rows||[];
  const studies=[...new Set(trials.map(r=>r.study))],select=$('cohort');
@@ -110,7 +116,8 @@ function render(d){
    const old=select.value;
    select.replaceChildren(...studies.map(k=>new Option(k,k)));
    if(studies.includes(old))select.value=old;
-   else if(studies.includes('O1'))select.value='O1';
+    else if(studies.includes('T3'))select.value='T3';
+    else if(studies.includes('O1'))select.value='O1';
  }
  showTrials();
  const v=e.pulse;

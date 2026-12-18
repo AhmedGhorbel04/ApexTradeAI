@@ -35,3 +35,5 @@ The 2026-12-18 checkpoint adds Windows scheduling and independent evidence check
 M1 through Q1 are complete as development studies. M2 will record eight weekly blocks of contemporaneous universe rotation and imbalance after C. Require missingness and turnover reporting and later independent evaluation. No statistical promotion from these blocks.
 
 S1 provided one exploratory BTC distribution score improvement with undercoverage and no corresponding ETH improvement. Independent confirmation and reliable tail estimates remain open. Q2's four weeks of book monitoring are separate from the scanner study. Preserve the Phase 17 gate after both observed outages.
+
+The disjoint T3 study did not clear the Phase 7 performance gate. No Phase 8 promotion follows. U1 has ten usable snapshots for ranking and large outcome gaps. U2 begins after C and runs alongside M2 with a different horizon. The first U2 receipt is eligible Jan 23, 2027 at 01:00 UTC. Both due keys can occupy successive scheduler ticks.

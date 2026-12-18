@@ -27,3 +27,5 @@ G1 compares fixed forecasts with a rolling residual radius and a delayed online 
 I1 measures three fixed CPU candidates. Small eight-unit GRU and LSTM models use backpropagation through eight hourly frames with train-only transforms. Histogram boosting uses scikit-learn. All rejected. No model serialization from untrusted sources. No change to live inputs.
 
 L1 records logistic, training prevalence and online conditional probability together. Legacy settlements without availability timestamps cannot inform the conditional update. Rankings and drift alerts remain outside the champion registry. No authority over training cooldown or executable risk limits.
+
+T2 and T3 are recorded in the hypothesis catalog, with no eligible new registry entry. Replication failed the joint probability, risk, participation, cost and corrected evidence requirements. The approved reserve remains cash.

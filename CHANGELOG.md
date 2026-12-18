@@ -67,3 +67,4 @@
 - Register the S1 distribution comparison and four Q2 monitoring weeks. Record a second live interruption.
 - Reconstruct P1 losses, seal six paired S1 comparisons and add four prospective Q2 book checks to the offline queue.
 - Add persistent incident and scheduler diagnostics, retry deadlines, clock checks, bounded watchdog retries, matched platform evidence and frozen T and U protocols.
+- Explain S1 score differences, run 120 frozen feature and horizon comparisons, check 240 paths independently in code and track 109 additional USDT markets. Show worker and scheduled task receipts on the dashboard and use supervised starts.

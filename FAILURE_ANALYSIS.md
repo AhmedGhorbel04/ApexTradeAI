@@ -89,6 +89,56 @@ The apparent variance advantage on both assets reversed after excluding the larg
 
 BTC continuous ranked probability score (CRPS) fell from .004561 to .004439. Only this comparison cleared .05 within the family. ETH rose from .009273 to .009394. Nominal 90% interval coverage fell from 95.61% to 86.52% on BTC and from 92.79% to 88.40% on ETH. Both scaled forecasts missed more observations than intended. Neither event score showed a corrected improvement. The reused development period and earlier examination of QLIKE make these exploratory findings. A separate pre-registered sample would be needed to assess reproducibility.
 
+## T1 · why the two distribution scores diverged
+
+Narrower intervals accounted for almost the entire BTC improvement. For 264 of 319 starts the scaled interval was less than 80% as wide as the empirical one. Those starts contributed +1.190 of the total +1.219 in CRPS reduction, expressed in basis points of simple return. On the same starts, forecasts of clearing 34 bp changed from 8.03 percentage points too high on average to 1.41 points too low. The tradeoff was 85.2% coverage on those starts.
+
+ETH had just 146 such narrow intervals. Its estimated chance of clearing the hurdle was already 6.21 points too low on those starts. Scaling widened the shortfall to 10.47 points. All three width groups worsened CRPS. The 29 widened intervals alone accounted for −0.583 of the total −1.210 bp. The asset contrast persisted in both halves.
+
+| Contribution to CRPS reduction, bp | Narrow | Similar | Wide | First half | Second half |
+|---|---:|---:|---:|---:|---:|
+| BTC | 1.190 | −0.007 | 0.036 | 0.828 | 0.391 |
+| ETH | −0.346 | −0.281 | −0.583 | −0.525 | −0.685 |
+
+The width and time partitions each sum to the overall change, up to rounding. A separate outcome split shows where the losses occurred. BTC gained 3.027 bp inside the scaled interval and lost 1.808 bp outside. ETH gained only 0.564 bp inside. Its 20 upper misses cost 1.209 bp and its 17 lower misses another 0.565 bp. These are retrospective loss decompositions. They neither identify an economic cause nor justify a filter that requires future outcomes.
+
+## T2 and T3 · feature removal, horizon and disjoint replication
+
+The table compares predictions of a lagged gain above 34 bp. Each loss difference is multiplied by 10,000. Positive in the full column favors the complete model over training prevalence. Positive in a removal column favors deleting that group from the full model. The two final columns are mean full-model simulated net returns in bp. T2 averages three equal-length folds. T3 is one separate, earlier archive. The regime veto remains fixed across all feature removals.
+
+| Study | Asset | Hours | Full | Remove trend | Remove volatility | Remove activity | Remove relative | Net | Double cost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| T2 | BTC | 1 | 62.02 | −1.27 | −37.76 | −5.15 | −1.92 | 2.61 | 1.37 |
+| T2 | BTC | 6 | −0.41 | 12.74 | −16.57 | 3.16 | 6.48 | 4.26 | 0.56 |
+| T2 | BTC | 24 | 38.47 | 16.82 | −10.92 | −21.40 | −34.05 | 27.13 | 21.15 |
+| T2 | ETH | 1 | 27.14 | −6.91 | −24.77 | −6.29 | 0.36 | 8.37 | 6.13 |
+| T2 | ETH | 6 | −69.68 | 9.40 | 1.18 | −2.93 | 25.88 | 26.03 | 21.14 |
+| T2 | ETH | 24 | −51.39 | 38.36 | 26.41 | 19.37 | −25.82 | −4.86 | −15.08 |
+| T3 | BTC | 1 | −9.12 | −9.09 | 8.77 | 9.57 | 22.36 | −11.90 | −28.09 |
+| T3 | BTC | 6 | −51.19 | 0.16 | 26.50 | 12.07 | 69.58 | −0.77 | −12.45 |
+| T3 | BTC | 24 | −453.44 | 8.23 | 131.06 | −29.31 | 374.07 | −2.56 | −3.48 |
+| T3 | ETH | 1 | 72.83 | −3.99 | −76.02 | 2.31 | 11.41 | −11.04 | −7.40 |
+| T3 | ETH | 6 | −5.99 | −24.85 | 13.19 | 0.19 | 51.26 | −16.47 | −33.86 |
+| T3 | ETH | 24 | −237.18 | −22.63 | 69.48 | −19.81 | 95.22 | 29.72 | 13.98 |
+
+One-hour ETH benefited from volatility inputs in both archives. Its full-model net result turned negative in replication. Removing relative features helped all six replication comparisons, especially 24-hour BTC, yet removing them hurt both 24-hour development comparisons. These patterns measure event prediction. They cannot explain S1 causally because the labels and estimators differ. Comparing raw losses across horizons would also conflate different event frequencies.
+
+Of 90 development runs, 54 beat prevalence on Brier and 39 had positive returns at both costs. Eight beat all controls at both costs. Of 30 replication runs, nine beat prevalence, eight were positive at both costs and zero beat all controls at both costs. No run completed 20 baseline round trips. All 120 Holm-adjusted p-values were 1. No candidate passed. Cost stress can change which fills are feasible, so stressed results need not decrease monotonically.
+
+The absolute standardized BTC/ETH log price ratio was smaller six hours later at 84 of 99 extreme development starts and 40 of 50 replication starts. The moving center and scale can themselves induce this contraction. There is no demonstrated stationary spread, neutral hedge or executable arbitrage.
+
+## U1 · breadth and market rotation
+
+Only 10 of 94 eligible quarter-hour boundaries had sufficient history on Dec 17. The 109 distinct additional USDT symbols include ADA, AVAX, DOGE and other crypto assets, alongside non-crypto and stable-value instruments admitted by the original scanner. Treat this as a mixed spot universe. The 596 symbol-start observations overlap across names and time. Just 342 had usable delayed outcomes. There were 88 additions across nine consecutive leader changes.
+
+| Group | Ranked | Missing | Observed net bp | Double cost bp | Conservative hit rate |
+|---|---:|---:|---:|---:|---:|
+| Strongest fifth | 114 | 57 | −60.85 | −96.43 | 5.26% |
+| Weakest fifth | 114 | 48 | −46.64 | −82.77 | 3.51% |
+| Comparable markets | 596 | 254 | −47.72 | −82.63 | 4.36% |
+
+Half the 66 observed laggards narrowed their relative gap. Counting all missing observations adversely gives 28.95%. These are changes in sampled last prices after proxy costs. Missing eligibility can bias observed means. No order proposals, inferred executions or scanner filter changes. Await U2 after C.
+
 ## Decision
 
 Maintain the cash champion, immutable risk checks and original eligibility criteria. The ledger covers policy trials. Training-screen rejections, pure forecast ablations and quote arithmetic have no legitimate realized return or Sharpe. Their diagnostics are separate here. Family-wise corrections do not correct the entire adaptive research history. Neither the blocked diagnostics nor cross-platform replay substitutes for new data and independent replication.

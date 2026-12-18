@@ -4,21 +4,26 @@ import time
 from contextlib import closing
 
 from .forecast import read,save
+from .breadth import WEEKS
 from .history import History
 from .rotation import BEGIN,BOOK_BEGIN,BOOK_WEEKS,WEEK,HOUR
 from .storage import Storage,configure
 
 # Relative research value and initial CPU budget estimate in seconds.
 PLAN = {"M1":(10,3),"N1":(10,12),"O1":(8,10),"P1":(6,2),"Q1":(4,1),"S1":(5,3)}
+PLAN.update(T1=(6,1),U1=(4,4),T2=(8,45),T3=(9,20))
 BLOCKS = {f"M2-{i+1}":BEGIN+(i+1)*WEEK+HOUR for i in range(8)}
 BOOKS = {f"Q2-{i+1}":BOOK_BEGIN+(i+1)*WEEK+HOUR for i in range(BOOK_WEEKS)}
-KEYS = (*PLAN,*BOOKS,*BLOCKS)
+BREADTH = {f"U2-{i+1}":BEGIN+(i+1)*WEEK+HOUR for i in range(WEEKS)}
+DUE = BOOKS|BLOCKS|BREADTH
+KEYS = (*PLAN,*DUE)
 
 
 def order(now,completed,failed):
-    ready = {k:(9,6) for k,t in (BOOKS|BLOCKS).items() if t<=now}
+    ready = {k:(9,6) for k,t in DUE.items() if t<=now}
     ready.update(PLAN)
-    for name,parent in (("N1","M1"),("O1","N1"),("S1","P1")):
+    for name,parent in (("N1","M1"),("O1","N1"),("S1","P1"),("T1","S1"),
+                        ("T2","T1"),("T3","T2")):
         if parent not in completed:
             ready.pop(name)
     return sorted((k for k in ready if k not in completed and failed.get(k,0)<2),
@@ -37,6 +42,16 @@ def compute(history,key,now):
         from .horizons import run
     elif key=="Q1":
         from .rotation import pilot as run
+    elif key=="T1":
+        from .attribution import explain
+        return explain(load(folder(history.storage),"S1")["result"])
+    elif key in ("T2","T3"):
+        from .challengers import run
+        parent = load(folder(history.storage),"T2") if key=="T3" else None
+        return run(history,key,parent["result"] if parent else None)
+    elif key=="U1" or key in BREADTH:
+        from .breadth import run
+        return run(history,None if key=="U1" else list(BREADTH).index(key),now)
     elif key=="S1":
         from .distributions import run
         parent = load(folder(history.storage),"P1")
@@ -103,6 +118,9 @@ def leaderboard(store):
         if receipt:
             result = receipt["result"]
             rows.extend(result["rows"] if key=="M1" else [r["row"] for r in result["trials"]])
+    latest = load(folder(store),"T3") or load(folder(store),"T2")
+    if latest:
+        rows.extend(latest["result"]["rows"])
     return sorted(rows,key=lambda r:(r["study"],r["fold"],r["pair"],-r["net"]))
 
 
@@ -136,12 +154,12 @@ def tick(store,now):
             save(path,state)
             return "review" if state["errors"] else "waiting"
         key = ready[0]
-        if key in BOOKS or key in BLOCKS:
+        if key in DUE:
             # Local time can jump on reboot. Require a recent exchange-checked close.
             from .watchdog import read as local
             live = local(store.data/"status.json",{})
             cutoff = live.get("cutoff_ms")
-            due = (BOOKS|BLOCKS)[key]
+            due = DUE[key]
             if (live.get("complete") is not True or type(cutoff) is not int or
                     not due<=cutoff<=now or now-cutoff>150000):
                 save(path,state)

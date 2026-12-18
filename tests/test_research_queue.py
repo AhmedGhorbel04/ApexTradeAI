@@ -29,7 +29,7 @@ class ResearchQueueTests(unittest.TestCase):
         self.assertNotIn("O1",order(0,["M1"],{}))
         self.assertNotIn("S1",order(0,[],{}))
         self.assertEqual(order(0,[k for k in PLAN if k!="S1"],{}),["S1"])
-        self.assertEqual(order(BLOCKS["M2-1"],[*PLAN,*BOOKS],{}),["M2-1"])
+        self.assertEqual(order(BLOCKS["M2-1"],[*PLAN,*BOOKS],{}),["M2-1","U2-1"])
         self.assertEqual(order(BOOKS["Q2-1"]-1,PLAN,{}),[])
         self.assertEqual(order(BOOKS["Q2-1"],PLAN,{}),["Q2-1"])
         self.assertEqual(BOOKS["Q2-4"],BOOK_BEGIN+4*WEEK+HOUR)

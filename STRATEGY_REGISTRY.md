@@ -14,3 +14,5 @@ At most one observation per nonoverlapping hour counts. Measure the asset move f
 E1 adds positive-trend pullback, compression breakout and one-sided residual dislocation. All three were negative on every development fold. The version is closed. No reuse of a reserved final sample or change in cash policy.
 
 K1 bounded threshold search and daily conditional allocation retained only as rejected research evidence. Inputs, parent scores, mutation direction, calibration count, vetoed simulations and adjusted comparisons are in reports/K1 on the local machine.
+
+T2/T3 tested lagged long-only logistic decisions with 1, 6 and 24 hour horizons. None passed the review gate. The relative-value diagnostic and the U1/U2 breadth comparisons are observations only. The 290-row leaderboard records different experiments and folds. No common return ranking or risk permission follows from it.

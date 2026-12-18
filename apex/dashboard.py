@@ -148,12 +148,23 @@ def server(storage, port=8787):
                 (storage.data/"STOP").touch()
                 (storage.data/"STOP-JOB").touch()
             elif self.path=="/start":
-                if ((child and child.poll() is None) or (storage.data/"running.json").exists()
-                        or (storage.data/"HALT").exists()):
-                    return self.reply({"error":"Check active writer or halt"},409)
-                child = subprocess.Popen([sys.executable,"-m","apex","run"],cwd=storage.root,
-                                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                                         stderr=subprocess.DEVNULL, creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+                from .watchdog import arm,occupied,read
+                if ((child and child.poll() is None) or occupied(storage,"writer")
+                        or occupied(storage,"watch-run") or any((storage.data/k).exists()
+                        for k in ("HALT","PAUSE-SERVICE","running.json"))):
+                    return self.reply({"error":"Check active writer, service pause or halt"},409)
+                try:
+                    events = read(storage.data/"supervise-run.json",[])
+                    if (storage.data/"STOP").exists():
+                        arm(storage,"run")
+                    elif events and events[-1]["event"] not in ("armed","launch","unexpected_exit"):
+                        return self.reply({"error":"Review supervisor state"},409)
+                    child = subprocess.Popen([sys.executable,"-E","-B","-m","apex","watch-run"],
+                        cwd=storage.root,env=dict(os.environ,APEX_AUTOMATIC="1"),
+                        stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+                except (OSError,ValueError,RuntimeError,sqlite3.Error,KeyError,TypeError):
+                    return self.reply({"error":"Supervisor review required"},409)
             else:
                 return self.reply({},404)
             self.reply({"accepted":True})
