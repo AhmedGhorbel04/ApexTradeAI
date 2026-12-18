@@ -27,3 +27,4 @@
 - [x] Complete E, account for 42 tests and compare stress, calibration, dislocation and allocation behavior.
 - [x] Measure scanner scaling and surface isolated, timestamped observations. Preserve the original scanner and trial C.
 - [x] Compare 3%, 5% and 10% asset and simulated returns, and benchmark dashboard display caching.
+- [x] Create REQUIREMENTS_MATRIX.md and test file references, structural coverage, module inventory and narrow paper-only invariants.

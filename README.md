@@ -77,3 +77,5 @@ schtasks.exe /Create /TN ApexTradeAI /SC MINUTE /MO 2 /IT /RL LIMITED /TR "D:\Ap
 On Linux the same foreground watchdog can be launched from the project root via `.venv-linux/bin/python -B scripts/worker_service.py`. No Linux startup service is installed.
 
 Expand Market acceleration & liquidity for the second, research-only view. An empty result is valid. A missing or stale observation never implies a tradable signal.
+
+See [REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md) for scope, tests, remaining development and time-dependent evidence. Run the environment Python with scripts/check_matrix.py to verify the inventory.

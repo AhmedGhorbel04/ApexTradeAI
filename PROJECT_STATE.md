@@ -35,3 +35,5 @@ Protocol E completed on B development pages only. No promotion and no changes to
 130 tests passed on Windows and WSL. Scheduled observer relaunched cleanly while writer remained active. Dashboard API showed 50 comparable markets from 76 eligible, with 29 liquidity exclusions and no alerts in the measured sample. Independent research only. Next audit Sections 1–40 and check worker health.
 
 133 tests passed on both systems. The dashboard display caches only disk figures for up to 30 seconds. The separate storage admission check always rescans. Large-move diagnostic completed on development data. Next reconcile the full requirement matrix.
+
+The requirements audit mapped 145 grouped requirements and 100 source, configuration, script and test files. 135 tests passed on both platforms. The audit distinguishes an elapsed-data wait from a missing component or a failed experiment. Next quantify selection bias on the original development trial family and update the matrix. Cash only.
