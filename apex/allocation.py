@@ -124,3 +124,72 @@ def study(history):
     publish(path,json.dumps(final,allow_nan=False).encode())
     publish(seal,json.dumps(meta,allow_nan=False).encode())
     return meta
+
+
+def solve(edges,risks,caps,rho):
+    """Maximum utility on a 10 bp grid. Cash competes with every feasible basket."""
+    if (any(len(v)!=2 for v in (edges,risks,caps))
+            or any(type(v) not in (int,float) or not math.isfinite(v) or not 0<=v<=1
+                   for v in (*edges,*risks,*caps))
+            or type(rho) not in (int,float) or not -1<=rho<=1):
+        raise ValueError("Invalid allocation inputs")
+    # Treat negative correlations conservatively. Do not increase the joint cap.
+    limits = [min(49,math.floor(c*1000)) if r and e else 0
+              for c,r,e in zip(caps,risks,edges,strict=True)]
+    best,weights = 0.,(0.,0.)
+    for a in range(limits[0]+1):
+        for b in range(min(limits[1],74-a)+1):
+            x,y = a/1000,b/1000
+            u,v = x*risks[0],y*risks[1]
+            variance = u*u+v*v+2*abs(rho)*u*v
+            score = x*edges[0]+y*edges[1]-50*variance
+            if variance<=.003**2 and score>best:
+                best,weights = score,(x,y)
+    return weights
+
+
+def diagnostic(db,model,estimates,snapshot,now,halted):
+    """Fresh hypothetical flat account only. No portfolio state or order writes."""
+    from .guard import Intent,decide,validate_market
+    from .opportunities import Estimate,rank
+    from .paper import initial
+
+    reserve = dict.fromkeys(PAIRS,0.)
+    if halted is not False or model=="cash" or not db.execute(
+            "SELECT 1 FROM models WHERE id=? AND status='champion'",(model,)).fetchone():
+        return reserve
+    if (type(now) is not int or type(estimates) not in (tuple,list) or len(estimates)!=2
+            or any(not isinstance(e,Estimate) or type(e.asset) is not str for e in estimates)
+            or {e.asset for e in estimates}!=set(PAIRS)):
+        return reserve
+    try:
+        quotes = validate_market(snapshot,now)
+        account = initial(10000)
+        ranked = {s["asset"] for s in rank(estimates)}
+        if estimates[0].correlation!=estimates[1].correlation:
+            return reserve
+        limits,edges,risks = [],[],[]
+        for pair in PAIRS:
+            e = next(x for x in estimates if x.asset==pair)
+            if any(type(v) not in (int,float) or not math.isfinite(v)
+                   for k,v in vars(e).items() if k not in ("independent","asset")):
+                return reserve
+            if pair not in ranked or not 0<e.volatility<=1 or not 0<=e.downside<=1:
+                limits.append(0.)
+                edges.append(0.)
+                risks.append(0.)
+                continue
+            quote = quotes[pair]
+            decision = decide(account,pair,quotes,Intent(model,e.success,e.uncertainty),
+                              e.volatility,now,halted)
+            spread = max(quote.spread_bps,e.spread_bps)
+            costs = (spread+2*(max(10,e.fee_bps)+max(5,e.impact_bps)))/10000
+            edge = max(0.,e.expected-2*costs-e.uncertainty)
+            edges.append(edge*e.success*e.regime_fit*e.reliability*e.quality)
+            risks.append(max(e.volatility,e.downside))
+            limit = min(decision.units*decision.price,.05*e.depth)/10000
+            limits.append(max(0.,limit) if decision.reason=="entry" and spread<=15 else 0.)
+        weights = solve(edges,risks,limits,estimates[0].correlation)
+    except (KeyError,TypeError,ValueError,ArithmeticError):
+        return reserve
+    return dict(zip(PAIRS,weights,strict=True))

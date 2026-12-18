@@ -181,6 +181,17 @@ def tick(store,now):
             elif key in state["completed"]:
                 raise ValueError("Missing completed experiment")
         state.update(completed=completed,checked=now,running=None)
+        from .watchdog import read as local
+        live = local(store.data/"status.json",{})
+        cutoff = live.get("cutoff_ms")
+        clock_ok = (live.get("complete") is True and type(cutoff) is int
+                    and cutoff>0 and cutoff%60000==0 and 0<=now-cutoff<=150000)
+        if clock_ok and (store.data/"research.sqlite").is_file():
+            from .registry import expire,registry
+            with registry(store) as db:
+                retired = expire(db,cutoff//DAY)
+                if retired:
+                    state["last_retirement"] = dict(at=now,models=retired)
         ready = order(now,completed,state["attempts"])
         state["ready"] = ready
         state["next_due"] = min((t for k,t in deadlines.items() if k not in completed and t>now),
@@ -191,12 +202,8 @@ def tick(store,now):
         key = ready[0]
         if key in deadlines:
             # Local time can jump on reboot. Require a recent exchange-checked close.
-            from .watchdog import read as local
-            live = local(store.data/"status.json",{})
-            cutoff = live.get("cutoff_ms")
             due = deadlines[key]
-            if (live.get("complete") is not True or type(cutoff) is not int or
-                    not due<=cutoff<=now or now-cutoff>150000):
+            if not clock_ok or cutoff<due:
                 save(path,state)
                 return "awaiting_clock"
         state["attempts"][key] = state["attempts"].get(key,0)+1

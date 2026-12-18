@@ -4,7 +4,7 @@ Phase 17 live observation is open. The first record was at 20:28 UTC. Only the c
 
 ## Latest verification
 
-After checkpoint c938972, T1 attributed the BTC and ETH score divergence and T2/T3 failed the combined review gate. U1 exposed substantial missing outcomes. The regular scheduled research task completed a no-repeat tick. Use the newest entries below, REQUIREMENTS_MATRIX.md and TASKS.md. Check current timestamps on resume. Watchdog and collector changes apply on their next normal launch. No noncash model is authorized.
+At 5c0ea4b the 65 partial and six failed groups were reviewed in GAP_AUDIT.md. T2/T3 had inadequate Monte Carlo resolution and separate participation and performance failures. V1's eight trials all abstained. Both systems reproduced the selected V features, forecasts and 48 cost paths. The independent Windows task continues in offline mode with fresh-data gates for Q2, M2, U2, V2 and recurring W. Public depth capture is optional and separate. See REQUIREMENTS_MATRIX.md and TASKS.md. Recheck timestamps on resume. Do not restart healthy workers to pick up changes.
 
 ## Resume safely
 
@@ -97,3 +97,5 @@ V1 added eight rejected trials to the leaderboard (298 rows) and catalog (280 en
 The optional depth recorder passed local validation on 300 public snapshots and has exited. It is separate from the long-lived collector. At 21:41 UTC the rolling 1,440-minute window contained 1,034 verified minutes with both long interruptions still in scope. The watchdog, collector, observer, scheduled research, backup and ledger checks were healthy at the check. No passing first-window receipt yet.
 
 W now calculates future weekly deadlines in the existing offline worker. It starts after the eight M2 blocks, with the first receipt due 2027-03-20 01:00 UTC. Only fresh disjoint blocks qualify. No historical backtest, automatic model approval or changed paper settings. Use the dashboard for pending deadlines, coverage and descriptive Brier results.
+
+The scheduled research task now checks registry freshness on exchange-confirmed minutes. It can retire a stale research model and restore cash. No active noncash strategy or new policy permissions. The constrained allocation solver is offline only and has no qualified input. Keep Phase 7, 14 and 17 gates closed pending independent evidence.

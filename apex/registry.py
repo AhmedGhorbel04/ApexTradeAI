@@ -27,7 +27,11 @@ def transition(db, model, status, reason):
 @contextmanager
 def registry(storage):
     storage.admit()
-    with closing(sqlite3.connect(storage.data / "research.sqlite", timeout=2)) as db, db:
+    path = storage.data/"research.sqlite"
+    if path.resolve()!=path:
+        raise ValueError("Linked research database")
+    with closing(sqlite3.connect(path, timeout=2)) as db, db:
+        db.execute("PRAGMA trusted_schema=OFF")
         db.execute("BEGIN IMMEDIATE")
         for ddl in SCHEMA:
             db.execute(ddl)
@@ -46,10 +50,12 @@ def register(db, model, evidence):
         return prior[1]
     if model == "cash" or not model:
         raise ValueError("Invalid model")
-    qualified = (evidence["independent"] is True and evidence["all_folds"] is True
+    numeric = ("adjusted_p","stress_net","excess","drawdown","brier_gain")
+    qualified = (all(type(evidence[k]) in (int,float) and math.isfinite(evidence[k]) for k in numeric)
+                 and evidence["independent"] is True and evidence["all_folds"] is True
                  and 0 <= evidence["adjusted_p"] <= 0.05 and evidence["stress_net"] > 0
                  and evidence["excess"] > 0 and 0 <= evidence["drawdown"] <= 0.05
-                 and evidence["brier_gain"] > 0)
+                 and 0 < evidence["brier_gain"] <= 1)
     db.execute("INSERT INTO models VALUES(?, 'new', ?)", (model, payload))
     status = "shadow" if qualified else "rejected"
     transition(db, model, status, "independent evaluation")
@@ -57,7 +63,8 @@ def register(db, model, evidence):
 
 
 def observe(db, model, day, net, control, brier, baseline):
-    if (type(day) is not int or not all(math.isfinite(x) for x in (net, control, brier, baseline))
+    if (type(day) is not int or day<0 or not all(type(x) in (float,int) and math.isfinite(x)
+            for x in (net, control, brier, baseline))
             or not (-1 < net <= 1 and -1 < control <= 1 and 0 <= brier <= 1 and 0 <= baseline <= 1)):
         raise ValueError("Invalid daily observation")
     status = db.execute("SELECT status FROM models WHERE id=?", (model,)).fetchone()
@@ -85,6 +92,28 @@ def observe(db, model, day, net, control, brier, baseline):
             transition(db, model, "champion", "30 daily shadow evaluations")
         else:
             transition(db, model, "retired", "shadow gate failed")
+
+
+def expire(db,today):
+    """Retire missing daily evidence after one full settlement day. UTC day numbers."""
+    if type(today) is not int or today<1:
+        raise ValueError("Invalid settlement day")
+    changed = []
+    rows = db.execute("""SELECT id,status,(SELECT max(day) FROM shadow WHERE model=id),
+             (SELECT max(observed) FROM transitions WHERE model=id)
+             FROM models WHERE id!='cash' AND status IN ('shadow','champion')""").fetchall()
+    for model,status,last,started in rows:
+        # The registration day itself may be incomplete.
+        if last is None:
+            if started is not None and 0<=today-started//86400<=2:
+                continue
+        elif today-2<=last<today:
+            continue
+        transition(db,model,"retired","missing or future daily evidence")
+        changed.append(model)
+        if status=="champion":
+            transition(db,"cash","champion","stale evidence rollback")
+    return changed
 
 
 def import_b(storage):

@@ -29,3 +29,9 @@ I1 measures three fixed CPU candidates. Small eight-unit GRU and LSTM models use
 L1 records logistic, training prevalence and online conditional probability together. Legacy settlements without availability timestamps cannot inform the conditional update. Rankings and drift alerts remain outside the champion registry. No authority over training cooldown or executable risk limits.
 
 T2 and T3 are recorded in the hypothesis catalog, with no eligible new registry entry. Replication failed the joint probability, risk, participation, cost and corrected evidence requirements. The approved reserve remains cash.
+
+## Daily evidence continuity
+
+Daily shadow records use consecutive UTC day numbers. The offline scheduled task checks them only on a recent complete exchange-aligned close. A newly registered candidate may skip the partial registration day and has one full day after the first full day to settle its first observation. After that, a latest day before today minus two, or a day that has not closed, retires that version. For an active research champion, that same transaction restores cash. The registry retains the reason. A halted or paused queue does not update this state. Recheck freshness on resumption.
+
+V can reach registry review only after every block, provenance check and independent calculation has completed. No V1 design passed, so no V model can qualify in this family. The synthetic 30-day promotion and rollback tests provide engineering evidence only. No daily scores may be manufactured to populate an absent strategy. Only separate reviewed paper policy code could change trading eligibility.

@@ -34,3 +34,9 @@ K1 funding scales an isolated research account using prior calibration uncertain
 M1–Q1 are research-only. O1 and its daily funding experiments use the existing risk-veto replay. No fitted predictor, allocation, variance estimate or ranked row is eligible to issue paper orders. No limit or statistical threshold changed.
 
 Each paper decision records a cutoff and pair ID, terminal status, residual position units and whether a pending order exists. Only authorized nonzero decisions receive immediate-or-cancel semantics. A partial liquidation reduces inventory without queuing another fill. Any subsequent liquidation needs a fresh veto check. Existing historical rows remain unchanged. The independent verifier checks the new fields once they first appear.
+
+## Research allocation diagnostic
+
+For a flat simulated 10,000 USDT account, apex.allocation.diagnostic requires the current research champion, independent estimates, fresh quotes, positive conservative edge after doubled costs and an entry decision from the immutable paper guard. It cannot place orders or change account state. Missing, stale, conflicting or unapproved inputs yield cash or exclude the affected asset. Fee and impact assumptions have floors of 10 and 5 bp per side before doubling. Confidence, regime fit, reliability and quality discount the remaining edge.
+
+The fixed two-asset grid uses 0.1 percentage point increments, up to 4.9% per asset and 7.4% combined. It respects tighter veto, volatility and depth limits. It uses the larger of predicted volatility and downside, absolute correlation, a 0.3% basket risk ceiling and an objective of expected conservative return less 50 times variance. These design choices have been checked with fixtures only. They provide no evidence of an edge. Deployment remains blocked.
