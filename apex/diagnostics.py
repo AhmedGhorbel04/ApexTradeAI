@@ -57,6 +57,7 @@ def evidence(storage,now,load,running):
         if (storage.data/"research-health.json").exists():
             info["scheduler"] = status(storage,now)
             task = info["scheduler"]
+            info["research_alerts"].extend("Last scheduled check · "+k for k in task.get("worker_alerts",[]))
             if not (task["healthy"] or task["status"]=="running" and 0<=task["age"]<=300):
                 info["research_alerts"].append("Check scheduled research heartbeat")
         else:

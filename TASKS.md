@@ -60,3 +60,4 @@ Check each Q2 receipt after 01:00 UTC on Dec 26, Jan 2, Jan 9 and Jan 16. Retain
 - [x] Verify the recovered research schedule, reproduce P1 paired losses and seal S1. Add weekly Q2 evaluation with joint coverage checks.
 - [x] Investigate the second interruption against Windows logs, audit both test snapshots, harden clock and retry handling and check the independent scheduled heartbeat.
 - [x] Reconcile T1, run T2/T3, verify 240 paths, compare all feature removals and record U1 missingness. Check the 16:59 UTC natural scheduler tick and preserve prior attempts.
+- [x] Test interrupted fit recovery, input conflicts, cash-only execution receipts, partial exits, halted residual inventory and stale worker alert recovery. Review all 40 sections without changing failed or manual dispositions.

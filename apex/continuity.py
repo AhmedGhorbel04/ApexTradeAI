@@ -69,6 +69,33 @@ def valid_path(path):
     return path
 
 
+def worker_alerts(store,now):
+    """Check independent receipts even when the daemon cannot report its own failure."""
+    alerts = []
+    for key,file,field,limit in (("watchdog","worker-health","time",90),
+                                 ("collector","status","started",150),
+                                 ("observer","observer","time",420)):
+        try:
+            path = valid_path(store.data/(file+".json"))
+            if path.stat().st_size>65536:
+                raise ValueError("Oversized worker state")
+            data = json.loads(path.read_text())
+            age = now-data[field]
+            if not -1<=age<limit:
+                alerts.append(key+"_stale_or_future")
+            if key=="watchdog" and (data.get("journal_error") or any(
+                    data[k]["status"]!="healthy" for k in ("run","observe"))):
+                alerts.append("watchdog_degraded")
+            if key=="collector" and (data["complete"] is not True or data.get("paper_error")
+                    or not 0<=now*1000-data["cutoff_ms"]<150000):
+                alerts.append("collector_incomplete")
+            if key=="observer" and data["errors"]!={}:
+                alerts.append("observer_errors")
+        except (OSError,ValueError,KeyError,TypeError,AttributeError):
+            alerts.append(key+"_unreadable")
+    return alerts
+
+
 def scheduled(store, tick, clock=time.time):
     """Publish task entry even on a paused, interrupted or failed queue attempt."""
     with store.lock("research"):
@@ -78,6 +105,9 @@ def scheduled(store, tick, clock=time.time):
         record = dict(time=now,pid=os.getpid(),monotonic=time.monotonic(),status="running",
                       high_water=max(now,prior.get("high_water",0)))
         events = [e for e in changes(prior,record,1800) if e["kind"]!="process_change"]
+        record["worker_alerts"] = worker_alerts(store,now)
+        if record["worker_alerts"]!=prior.get("worker_alerts",[]):
+            events.append(dict(kind="worker_alerts",alerts=record["worker_alerts"]))
         if prior.get("status")=="running":
             events.append(dict(kind="interrupted",started=prior["time"]))
         publish(path,json.dumps(record).encode())

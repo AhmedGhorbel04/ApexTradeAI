@@ -4,6 +4,7 @@ import math
 import random
 
 from .archive import HOUR, MODEL_START, digest, read
+from .continuity import valid_path
 from .market import DAY, PAIRS, candle
 from .storage import publish
 
@@ -54,6 +55,67 @@ def settled(rows, peer, model):
     return ((1/(1+np.exp(-np.clip(z,-40,40)))-y)**2).tolist()
 
 
+def checkpoint_state(folder, day):
+    checkpoint = valid_path(folder/"state.json")
+    if not checkpoint.exists():
+        if (any(p.name!=f"model-{day}.json" for p in folder.glob("model-*.json"))
+                or any(p.name!=f"review-{day}.json" for p in folder.glob("review-*.json"))):
+            raise ValueError("Missing training checkpoint")
+        return dict(day=-1,last=None,errors={p:[] for p in PAIRS}),None
+    state = json.loads(checkpoint.read_text())
+    version = state["last"]
+    if (type(version) is not int or not 0<=version<=state["day"]<=day
+            or state["status"]["active"]!="cash" or state["status"]["day"]!=state["day"]):
+        raise ValueError("Inconsistent training clock or policy")
+    model = valid_path(folder/f"model-{version}.json")
+    artifact = json.loads(model.read_text())
+    if (digest(artifact)!=state["hash"] or artifact["promotion"] is not False
+            or artifact["day"]!=version or set(artifact["models"])!=set(PAIRS)):
+        raise ValueError("Changed checkpoint")
+    review = valid_path(folder/f"review-{state['day']}.json")
+    if json.loads(review.read_text())!=state["status"]:
+        raise ValueError("Changed daily review")
+    return state,artifact
+
+
+def fit_checkpoint(storage,folder,day,rows,parent):
+    """A successful pair is never refitted after interruption of its sibling."""
+    from .forecast import read as load, save
+    stage = valid_path(folder/f"fit-{day}.json")
+    dest = valid_path(folder/f"model-{day}.json")
+    identity = dict(day=day,input=digest(rows),previous=parent)
+    if stage.exists():
+        work = load(stage)
+        if work["identity"]!=identity:
+            raise ValueError("Changed fit inputs")
+    elif dest.exists() or (folder/f"review-{day}.json").exists():
+        raise ValueError("Missing fit receipt")
+    else:
+        work = dict(identity=identity,models={},attempts={},failures=[])
+    for i,pair in enumerate(PAIRS):
+        if pair in work["models"]:
+            continue
+        if dest.exists() or work["attempts"].get(pair,0)>=2:
+            raise ValueError("Review incomplete training")
+        storage.admit()
+        work["attempts"][pair] = work["attempts"].get(pair,0)+1
+        save(stage,work)
+        try:
+            work["models"][pair] = train(rows[i],rows[1-i])
+        except Exception as error:
+            work["failures"].append(dict(pair=pair,reason=type(error).__name__))
+            save(stage,work)
+            raise
+        save(stage,work)
+    artifact = dict(input=identity["input"],day=day,promotion=False,models=work["models"])
+    if dest.exists():
+        if digest(json.loads(dest.read_text()))!=digest(artifact):
+            raise ValueError("Conflicting published fit")
+    else:
+        publish(dest,json.dumps(artifact,allow_nan=False).encode())
+    return artifact
+
+
 def advance(storage, folder, day, rows, *, origin=0):
     storage.admit()
     start = origin+(day-30)*DAY
@@ -61,16 +123,14 @@ def advance(storage, folder, day, rows, *, origin=0):
             or any(candle(bar)[0]!=start+i*HOUR for series in rows for i,bar in enumerate(series))):
         raise ValueError("Need 30 contiguous days")
     folder.mkdir(exist_ok=True, parents=True)
-    checkpoint = folder / "state.json"
-    state = json.loads(checkpoint.read_text()) if checkpoint.exists() else dict(
-        day=-1, last=None, errors={p:[] for p in PAIRS})
-    if day <= state["day"]:
+    checkpoint = valid_path(folder/"state.json")
+    state,artifact = checkpoint_state(folder,day)
+    if day==state["day"]:
+        if "input" in state and state["input"]!=digest(rows):
+            raise ValueError("Changed daily input")
         return state["status"]
     alarms = {}
     if state["last"] is not None:
-        artifact = json.loads((folder / f"model-{state['last']}.json").read_text())
-        if digest(artifact) != state["hash"]:
-            raise ValueError("Changed checkpoint")
         for i,p in enumerate(PAIRS):
             errors = state["errors"][p] if day == state["day"]+1 else []
             if day-state["last"] >= 2:
@@ -79,12 +139,15 @@ def advance(storage, folder, day, rows, *, origin=0):
             alarms[p] = alarm(state["errors"][p])
     retrain = due(state["last"],day,any(alarms.values()))
     if retrain:
-        artifact = dict(input=digest(rows), day=day, promotion=False,
-                        models={p:train(rows[i],rows[1-i]) for i,p in enumerate(PAIRS)})
-        publish(folder / f"model-{day}.json", json.dumps(artifact, allow_nan=False).encode())
+        artifact = fit_checkpoint(storage,folder,day,rows,state.get("hash"))
         state.update(last=day, hash=digest(artifact), errors={p:[] for p in PAIRS})
-    state.update(day=day, status=dict(day=day, alarms=alarms, retrained=retrain, active="cash"))
-    publish(folder / f"review-{day}.json", json.dumps(state["status"]).encode())
+    state.update(day=day,input=digest(rows),status=dict(day=day,alarms=alarms,retrained=retrain,active="cash"))
+    review = valid_path(folder/f"review-{day}.json")
+    if review.exists():
+        if json.loads(review.read_text())!=state["status"]:
+            raise ValueError("Conflicting review")
+    else:
+        publish(review,json.dumps(state["status"]).encode())
     publish(checkpoint, json.dumps(state, allow_nan=False).encode())
     return state["status"]
 
@@ -100,8 +163,10 @@ def scheduled(history, cutoff):
         return dict(status="collecting", full_days=max(0, day-start), required=30)
     folder = storage.root / "reports" / "monitor"
     checkpoint = folder / "state.json"
-    if checkpoint.exists() and (state := json.loads(checkpoint.read_text()))["day"] >= day:
-        return state["status"]
+    if checkpoint.exists():
+        state,_ = checkpoint_state(folder,day)
+        if state["day"]==day:
+            return state["status"]
     rows = [history.bars(p,(day-30)*DAY,day*DAY,60) for p in PAIRS]
     return advance(storage,folder,day,rows)
 

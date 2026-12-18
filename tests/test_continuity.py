@@ -8,7 +8,7 @@ from unittest.mock import Mock, patch
 
 import ccxt
 
-from apex.continuity import changes, database, gaps, scheduled, status
+from apex.continuity import changes, database, gaps, scheduled, status, worker_alerts
 from apex.forecast import save
 from apex.market import Spot
 from apex.research_queue import BOOKS, folder, tick
@@ -57,7 +57,27 @@ class ContinuityTests(unittest.TestCase):
         self.assertNotIn("sensitive",path.read_text())
         with closing(sqlite3.connect(database(self.store))) as db:
             kinds = [json.loads(row[0])["kind"] for row in db.execute("SELECT detail FROM events")]
-        self.assertEqual(kinds,["interrupted","failed"])
+        self.assertEqual(kinds,["worker_alerts","interrupted","failed"])
+
+    def test_independent_stale_and_recovery_alerts(self):
+        def heartbeat(t):
+            for name,record in (("worker-health",dict(time=t,run=dict(status="healthy"),
+                                                      observe=dict(status="healthy"))),
+                               ("observer",dict(time=t,errors={})),
+                               ("status",dict(started=t,cutoff_ms=t*1000,complete=True))):
+                (self.store.data/(name+".json")).write_text(json.dumps(record))
+        heartbeat(1200)
+        self.assertEqual(worker_alerts(self.store,1201),[])
+        self.assertEqual(worker_alerts(self.store,1300),["watchdog_stale_or_future"])
+        with patch("apex.continuity.time.monotonic",return_value=1000):
+            scheduled(self.store,lambda *_:"waiting",lambda:1800)
+        self.assertIn("observer_stale_or_future",status(self.store,1801)["worker_alerts"])
+        heartbeat(2700)
+        with patch("apex.continuity.time.monotonic",return_value=1900):
+            scheduled(self.store,lambda *_:"waiting",lambda:2700)
+        self.assertEqual(status(self.store,2701)["worker_alerts"],[])
+        with closing(sqlite3.connect(database(self.store))) as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM events WHERE source='scheduler'").fetchone(),(2,))
 
     @patch("apex.research_queue.available",return_value=2**31)
     def test_week_waits_for_closed_clock(self,available):

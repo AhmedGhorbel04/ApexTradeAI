@@ -32,3 +32,5 @@ Monthly simulations condition only the first block on the observed volatility cl
 K1 funding scales an isolated research account using prior calibration uncertainty, lagged liquidity and covariance-based volatility targeting. Shares are bounded to 80% of capital per account and 100% combined, with the per-trade simulation risk veto applied inside each account. Daily experiments do not carry profits or losses across resets. This is not a paper authorization. No change to paper exposure limits.
 
 M1–Q1 are research-only. O1 and its daily funding experiments use the existing risk-veto replay. No fitted predictor, allocation, variance estimate or ranked row is eligible to issue paper orders. No limit or statistical threshold changed.
+
+Each paper decision records a cutoff and pair ID, terminal status, residual position units and whether a pending order exists. Only authorized nonzero decisions receive immediate-or-cancel semantics. A partial liquidation reduces inventory without queuing another fill. Any subsequent liquidation needs a fresh veto check. Existing historical rows remain unchanged. The independent verifier checks the new fields once they first appear.

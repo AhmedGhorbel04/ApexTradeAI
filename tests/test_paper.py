@@ -39,6 +39,32 @@ class PaperTests(unittest.TestCase):
             self.call(T+MINUTE, age=16000)
         self.assertEqual(self.last()["cutoff"], T)
 
+    def test_persistent_veto_receipts(self):
+        from scripts.verify_results import check_ledger
+        first = self.call()["execution"]
+        for p in PAIRS:
+            self.assertEqual(first[p]["status"],"vetoed")
+            self.assertFalse(first[p]["pending"])
+        self.intent = {}
+        second = self.call(T+MINUTE)["execution"]
+        self.assertEqual(second[PAIRS[0]]["status"],"no_action")
+        self.assertEqual(check_ledger(self.path),2)
+
+    @patch("apex.guard.APPROVED", frozenset({"fixture"}))
+    def test_partial_exit_does_not_queue_a_fill(self):
+        p = PAIRS[0]
+        entry = self.call()["execution"][p]
+        self.assertEqual(entry["status"],"entered")
+        exit_order = self.call(T+MINUTE,97,qty=20)["execution"][p]
+        self.assertEqual(exit_order["status"],"reduced")
+        self.assertEqual(exit_order["time_in_force"],"IOC")
+        self.assertFalse(exit_order["pending"])
+        self.assertAlmostEqual(entry["remaining_units"]-exit_order["remaining_units"],1)
+        (self.s.data/"HALT").touch()
+        halted = self.call(T+2*MINUTE,97)["execution"][p]
+        self.assertEqual(halted["status"],"vetoed")
+        self.assertEqual(halted["remaining_units"],exit_order["remaining_units"])
+
     @patch("apex.guard.APPROVED", frozenset({"fixture"}))
     def test_hold_fees_and_stop(self):
         result = self.call()

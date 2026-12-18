@@ -71,6 +71,21 @@ def reconcile(state):
         raise ValueError("Portfolio does not reconcile")
 
 
+def execution(cutoff,pair,order,state):
+    """A partial liquidation leaves inventory, never a standing order."""
+    remaining = state["positions"].get(pair,{}).get("units",0)
+    if order.units>0:
+        status = "entered"
+    elif order.units<0:
+        status = "reduced" if remaining else "closed"
+    elif order.reason in ("hold","cash"):
+        status = "no_action"
+    else:
+        status = "vetoed"
+    return dict(id=f"{cutoff}/{pair}",status=status,remaining_units=remaining,
+                time_in_force="IOC" if order.units else None,pending=False)
+
+
 def mark(state, quotes):
     value = state["equity"] = equity(state, quotes)
     state["peak"] = max(state["peak"], value)
@@ -133,6 +148,7 @@ def step(storage, snapshot, intents, vol, now, balance):
                 raise ValueError("Halted during decision")
             apply(state, pair, order, now)
             events[pair] = dict(intent=asdict(intent), order=asdict(order), quote=asdict(quotes[pair]),
+                                execution=execution(cutoff,pair,order,state),
                                 volatility=vol[pair], fee=abs(order.price * order.units)*FEE)
         mark(state, quotes)
         state.update(cutoff=cutoff, integrity_version=1, daily_pnl=state["equity"]-state["day_open"],
@@ -146,6 +162,7 @@ def step(storage, snapshot, intents, vol, now, balance):
         db.execute("INSERT INTO fingerprints VALUES(?,?)", (cutoff,checksum))
     publish(marker,json.dumps(dict(initial=state["initial"],cutoff=cutoff,checksum=checksum)).encode())
     return dict(equity=state["equity"], pnl=state["pnl"], drawdown=state["drawdown"],
+                execution={k:v["execution"] for k,v in events.items()},
                 positions=len(state["positions"]), decisions={k:v["order"]["reason"] for k,v in events.items()})
 
 

@@ -30,6 +30,7 @@ def check_ledger(path):
         query = ("SELECT t,state,audit,checksum FROM cycles LEFT JOIN fingerprints USING(t) ORDER BY t"
                  if sealed else "SELECT t,state,audit,NULL FROM cycles ORDER BY t")
         started = False
+        lifecycle = False
         last = 0
         for t,encoded,audit,checksum in db.execute(query):
             state,events = json.loads(encoded),json.loads(audit)
@@ -46,6 +47,7 @@ def check_ledger(path):
                     and state["drawdown_stop"] is state["daily_stop"] is False,"Cash policy violation")
             require(t>last and t==state["cutoff"] and t%60000==0,"Bad chronology")
             require(set(events)=={"BTC/USDT","ETH/USDT"},"Bad market coverage")
+            lifecycle = lifecycle or any("execution" in e for e in events.values())
             last = t
             for p,e in events.items():
                 order = e["order"]
@@ -57,6 +59,10 @@ def check_ledger(path):
                 expected = "cash" if e["intent"]["strategy"]=="cash" else "unapproved"
                 require(qty==price==0 and order["reason"] in ("halt",expected,"liquidity"),
                         "Unauthorized decision")
+                if lifecycle:
+                    status = "no_action" if order["reason"]=="cash" else "vetoed"
+                    require(e.get("execution")==dict(id=f"{t}/{p}",status=status,
+                            remaining_units=0,time_in_force=None,pending=False),"Execution state mismatch")
                 require(math.isclose(e["fee"],abs(qty*price)*0.001),"Fee mismatch")
                 if qty:
                     side = "ask" if qty>0 else "bid"
