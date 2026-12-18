@@ -55,6 +55,30 @@ def settled(rows, peer, model):
     return ((1/(1+np.exp(-np.clip(z,-40,40)))-y)**2).tolist()
 
 
+def regression(rows,previous,current):
+    """Flag degraded refits without dropping any forecasts from the live evaluation."""
+    from .features import features
+    from .forecast import estimate
+    if (previous["day"]+3>current["day"] or len(rows)!=2 or
+            any(len(r)!=720 for r in rows)):
+        raise ValueError("No disjoint regression window")
+    result = {}
+    for i,pair in enumerate(PAIRS):
+        sample = rows[i]
+        losses = dict(previous=[],current=[],prevalence=[])
+        for j in (696,702,708):
+            x = features(sample,rows[1-i],j)[0]
+            actual = int(sample[j+6][4]>sample[j][4])
+            new = estimate(current["models"][pair],x)
+            old = estimate(previous["models"][pair],x)
+            for name,p in zip(losses,(old["p_up"],new["p_up"],new["base"]),strict=True):
+                losses[name].append((actual-p)**2)
+        scores = {k:math.fsum(v)/len(v) for k,v in losses.items()}
+        result[pair] = dict(n=3,**scores,review=scores["current"]>=min(
+            scores["previous"],scores["prevalence"]))
+    return result
+
+
 def checkpoint_state(folder, day):
     checkpoint = valid_path(folder/"state.json")
     if not checkpoint.exists():
@@ -75,6 +99,9 @@ def checkpoint_state(folder, day):
     review = valid_path(folder/f"review-{state['day']}.json")
     if json.loads(review.read_text())!=state["status"]:
         raise ValueError("Changed daily review")
+    if "state_hash" in state["status"] and state["status"]["state_hash"]!=digest(
+            {k:v for k,v in state.items() if k!="status"}):
+        raise ValueError("Changed daily state")
     return state,artifact
 
 
@@ -138,10 +165,14 @@ def advance(storage, folder, day, rows, *, origin=0):
             state["errors"][p] = errors[-96:]
             alarms[p] = alarm(state["errors"][p])
     retrain = due(state["last"],day,any(alarms.values()))
+    previous = artifact
     if retrain:
         artifact = fit_checkpoint(storage,folder,day,rows,state.get("hash"))
         state.update(last=day, hash=digest(artifact), errors={p:[] for p in PAIRS})
     state.update(day=day,input=digest(rows),status=dict(day=day,alarms=alarms,retrained=retrain,active="cash"))
+    state["status"]["state_hash"] = digest({k:v for k,v in state.items() if k!="status"})
+    if retrain and previous is not None:
+        state["status"]["comparison"] = regression(rows,previous,artifact)
     review = valid_path(folder/f"review-{day}.json")
     if review.exists():
         if json.loads(review.read_text())!=state["status"]:

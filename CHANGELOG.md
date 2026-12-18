@@ -74,3 +74,4 @@
 - Add optional fixed public BTC and ETH partial depth capture and delayed IOC simulation with independent preflight and fill-time vetoes. No order interface or changes to scheduler network access.
 - Schedule ongoing weekly momentum and relative reversal diagnostics beyond the fixed experiments. Add catalog checks, retained failures, recovery tests and deadline and coverage reporting.
 - Add a cash-aware two-asset risk and cost diagnostic. Enforce typed research evidence and scheduled retirement when daily shadow or champion records go missing.
+- Cross-check retained predictions and scores against a separate rolling index and bind the drift history to the published daily review. Compare refits to the prior model without changing the scheduled forecast cohort.

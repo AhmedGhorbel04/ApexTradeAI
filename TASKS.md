@@ -69,3 +69,5 @@ Check each Q2 receipt after 01:00 UTC on Dec 26, Jan 2, Jan 9 and Jan 16. Retain
 - [x] Test W registration recovery, continuing schedules, frozen training priority, missing outcomes and partial coverage on isolated fixtures.
 - [ ] Check W after 2027-03-20 01:00 UTC. Preserve sparse or skipped observations. No confirmatory inference from weekly descriptions.
 - [x] Benchmark a constrained allocation diagnostic, check the joint risk cap and test automatic stale research champion rollback without changing paper permissions.
+- [x] Test forecast and settlement receipt loss, interrupted index updates and daily loss-history tampering. Exercise the regression review on an isolated fixture.
+- [ ] Confirm the first live forecast index after the data gate, then check the regression report after the second scheduled fit.

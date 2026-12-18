@@ -137,3 +137,5 @@ Optional public partial depth sample on 2026-12-18. One connection, 15 s, 151 BT
 W synthetic throughput check, Windows single-threaded. Generated 552 snapshots of 100 symbols, hashed the dataset and processed 138 decision hours plus both scorecards in 0.225 s, excluding process startup and archive I/O. Group summaries occupied 36,570 uncompressed JSON bytes. This test measures computation only.
 
 Constrained allocation diagnostic throughput on synthetic estimates. Three batches of 200 full searches on Windows took 0.1153, 0.1149 and 0.1162 seconds excluding startup. Median 0.58 ms per solve. Utility matched independent exhaustive enumeration for a fixture with correlation .8. No trading performance estimated.
+
+Windows prospective indexing baseline. Ten repeated scans of 90 empty forecast slots took 0.308, 0.306 and 0.329 seconds in three batches after initialization. Median 30.8 ms per scan. This excludes model fitting and populated-history decoding. The regression fixture used three nonoverlapping labels per pair. No live performance conclusion.

@@ -76,3 +76,56 @@ class ForecastTests(unittest.TestCase):
         self.model_path.write_text("{}")
         with self.assertRaisesRegex(ValueError,"checkpoint"):
             update(self.history,self.folder,T,lambda:T/1000+10)
+
+    def test_receipt_loss_blocks_reissue_and_rescore(self):
+        def tick(t):
+            return update(self.history,self.folder,t,lambda:t/1000+20)
+        forecast = tick(T)["latest"]
+        path = self.folder/"forecasts"/f"{T}.json"
+        original = path.read_bytes()
+        path.unlink()
+        with self.assertRaisesRegex(ValueError,"Missing published forecast"):
+            tick(T+MINUTE)
+        path.write_bytes(original)
+        end = forecast["end"]
+        self.history.bars.return_value = [(t,100,102,99,101,1000)
+                                          for t in range(end-6*HOUR,end,MINUTE)]
+        tick(end)
+        self.history.bars.side_effect = AssertionError("lost score was recomputed")
+        (path.parent/f"{T}-score.json").unlink()
+        with self.assertRaisesRegex(ValueError,"Missing published settlement"):
+            tick(end)
+        (self.folder/"forecast-index.json").unlink()
+        with self.assertRaisesRegex(ValueError,"Missing forecast index"):
+            tick(end)
+
+    def test_recovery_before_index_commit(self):
+        from apex.forecast import save
+        from unittest.mock import patch
+        def interrupt(path,data):
+            if path.name=="forecast-index.json" and data["files"]:
+                raise OSError("interrupted")
+            save(path,data)
+        with patch("apex.forecast.save",side_effect=interrupt), self.assertRaises(OSError):
+            update(self.history,self.folder,T,lambda:T/1000+15)
+        self.history.bars.side_effect = AssertionError("reissued")
+        out = update(self.history,self.folder,T,lambda:T/1000+25)
+        self.assertEqual(out["latest"]["observed"],T+15000)
+        from apex.forecast import read
+        path = self.folder/"forecasts"/f"{T}.json"
+        item = read(path)
+        item["model"] = "different"
+        save(path,item)
+        with self.assertRaisesRegex(ValueError,"Conflicting forecast"):
+            update(self.history,self.folder,T,lambda:T/1000+30)
+
+    def test_closed_refit_comparison(self):
+        from apex.learning import regression
+        old = dict(self.artifact,day=self.artifact["day"]-14)
+        result = regression([self.rows,self.rows],old,self.artifact)
+        self.assertTrue(all(r["review"] and r["n"]==3 for r in result.values()))
+        changed = self.rows.copy()
+        changed[-1] = (*changed[-1][:4],98,10000)
+        self.assertEqual(result,regression([changed,self.rows],old,self.artifact))
+        with self.assertRaises(ValueError):
+            regression([self.rows,self.rows],self.artifact,self.artifact)

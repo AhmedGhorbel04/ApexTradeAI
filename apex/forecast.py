@@ -4,6 +4,7 @@ import math
 import time
 
 from .archive import HOUR, digest
+from .continuity import valid_path
 from .features import features
 from .history import History
 from .league import board, record as record_result, ticket
@@ -35,14 +36,17 @@ def estimate(model,x):
 
 
 def issue(history,folder,t,clock):
-    state = json.loads((folder/"state.json").read_text())
+    state = json.loads(valid_path(folder/"state.json").read_text())
+    if "status" in state:
+        from .learning import checkpoint_state
+        state,_ = checkpoint_state(folder,t//DAY)
     version = state["last"]
     if (type(version) is not int or state["day"]!=t//DAY or not 0<=state["day"]-version<14):
         return None
-    model = json.loads((folder/f"model-{version}.json").read_text())
+    model = json.loads(valid_path(folder/f"model-{version}.json").read_text())
     if (digest(model)!=state["hash"] or model["day"]!=version or model["promotion"] is not False):
         raise ValueError("Changed training checkpoint")
-    series = [history.bars(p,t-49*HOUR,t,60) for p in PAIRS]
+    series = [[candle(r) for r in history.bars(p,t-49*HOUR,t,60)] for p in PAIRS]
     if any(len(r)!=49 or r[-1][0]!=t-HOUR for r in series):
         raise ValueError("Missing forecast history")
     values = {}
@@ -57,11 +61,17 @@ def issue(history,folder,t,clock):
                 begin=begin,end=begin+6*HOUR,research_only=True)
 
 
-def settle(history,record,cutoff):
-    if (record["t"]%PERIOD or not record["t"]<=record["observed"]<record["t"]+WINDOW
+def verify_window(record):
+    if (record["research_only"] is not True or set(record["pairs"])!=set(PAIRS)
+            or any(type(record[k]) is not int for k in ("t","observed","begin","end"))
+            or record["t"]%PERIOD or not record["t"]<=record["observed"]<record["t"]+WINDOW
             or record["begin"]!=(record["observed"]//MINUTE+1)*MINUTE
             or record["end"]!=record["begin"]+6*HOUR):
         raise ValueError("Invalid target window")
+
+
+def settle(history,record,cutoff):
+    verify_window(record)
     if cutoff<record["end"]:
         return None
     scores = {}
@@ -93,30 +103,52 @@ def read(path):
 
 
 def update(history,folder,cutoff,clock):
-    dest = folder/"forecasts"
+    dest = valid_path(folder/"forecasts")
     dest.mkdir(exist_ok=True)
     now = int(clock()*1000)
     t = now//PERIOD*PERIOD
     if not 0<=now-cutoff<=90000:
         return dict(status="stale")
+    # Install an empty head before first publication. After a crash a new file
+    # may precede its index entry, but an indexed receipt may never disappear.
+    index = valid_path(folder/"forecast-index.json")
+    if not index.exists():
+        if any(dest.glob("*.json")):
+            raise ValueError("Missing forecast index")
+        save(index,dict(t=t,files={}))
+    prior = read(index)
+    if type(prior["t"]) is not int or prior["t"]>t or prior["t"]%PERIOD:
+        raise ValueError("Forecast clock regression")
+    files = {}
+    def check(path,item):
+        stamp = digest(item)
+        if prior["files"].get(path.name,stamp)!=stamp:
+            raise ValueError("Conflicting forecast evidence")
+        files[path.name] = stamp
     summary = dict(status="waiting",recent_scored=0)
     completed = {pair:[] for pair in PAIRS}
     # Revisit a bounded 30-day history. Missing windows cannot gain forecasts later.
     for key in range(t-30*DAY+PERIOD,t+PERIOD,PERIOD):
-        path = dest/f"{key}.json"
+        path = valid_path(dest/f"{key}.json")
+        result = valid_path(dest/f"{key}-score.json")
         if not path.exists():
+            if path.name in prior["files"] or result.exists() or result.name in prior["files"]:
+                raise ValueError("Missing published forecast")
             continue
         record = read(path)
+        check(path,record)
+        verify_window(record)
         if record["t"]!=key or record["observed"]>now:
             raise ValueError("Forecast timestamp mismatch")
         if key==t:
             summary.update(status="recorded",latest=record)
-        result = dest/f"{key}-score.json"
         if result.exists():
             actual = read(result)
             if actual["forecast"]!=digest(record) or record["end"]>cutoff:
                 raise ValueError("Invalid settlement")
         else:
+            if result.name in prior["files"]:
+                raise ValueError("Missing published settlement")
             actual = settle(history,record,cutoff)
             if actual is None:
                 continue
@@ -124,6 +156,7 @@ def update(history,folder,cutoff,clock):
             if actual["settled_ms"]<record["end"]:
                 raise ValueError("Unsettled result")
             save(result,actual)
+        check(result,actual)
         record_result(completed,record,actual,int(clock()*1000))
         summary["recent_scored"] += 1
         summary["last_score"] = actual["scores"]
@@ -134,8 +167,12 @@ def update(history,folder,cutoff,clock):
             for pair,p in new["pairs"].items():
                 p["league"] = ticket(p,completed[pair],new["observed"])
             save(path,new)
+            check(path,new)
             summary.update(status="recorded",latest=new)
     summary["competition"] = {p:board(rows) for p,rows in completed.items()}
+    head = dict(t=t,files=files)
+    if head!=prior:
+        save(index,head)
     return summary
 
 

@@ -100,3 +100,13 @@ class LearningTests(unittest.TestCase):
         self.assertLess(detector_check()["shift_delay"],24)
         with self.assertRaises(ValueError):
             alarm([float("nan")])
+
+    def test_loss_history_bound_to_review(self):
+        with patch("apex.learning.train",return_value={"fixture":1}):
+            self.step()
+        path = self.folder/"state.json"
+        state = json.loads(path.read_text())
+        state["errors"]["BTC/USDT"] = [.9]*96
+        path.write_text(json.dumps(state))
+        with self.assertRaisesRegex(ValueError,"Changed daily state"):
+            self.step()
