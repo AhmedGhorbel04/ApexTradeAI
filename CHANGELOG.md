@@ -49,3 +49,4 @@
 - Added the Sections 1–40 evidence matrix with static inventory and selected safety checks.
 - Reconciled all 24 discovery trials and computed retrospective selection-bias diagnostics.
 - Implemented streaming MACD, Bollinger diagnostics and ADX and froze the matched feature comparison.
+- Measured feature and regime ablations against the matching logistic baseline without changing production inputs.

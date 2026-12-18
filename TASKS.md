@@ -30,3 +30,4 @@
 - [x] Create REQUIREMENTS_MATRIX.md and test file references, structural coverage, module inventory and narrow paper-only invariants.
 - [x] Evaluate deflated Sharpe and sensitivity of backtest overfitting estimates to the number of blocks.
 - [x] Add incremental technical features with continuity checks. Freeze F before comparing outcomes.
+- [x] Measure MACD, Bollinger, ADX, combined technical and clustering/shift features with matched chronological windows.

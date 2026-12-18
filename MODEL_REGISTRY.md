@@ -19,3 +19,5 @@ After 30 full live days the daily job saves logistic and ridge weights, scaling 
 Brier errors use the training prevalence as a control. Also record absolute errors of the estimated return, negative part of return and root sum of squared hourly changes. Binary entropy describes decisiveness, without measuring calibration or model uncertainty. These estimates are research observations of asset changes. They have no deployment rights, simulated fills or implied portfolio returns. No real forward scores yet.
 
 E1 used training-only standardized logistic and ridge fits on six and fifteen features, 32 extra trees per target and an equal blend. Six fold checkpoints preserve evidence, without serialized estimator binaries. Zero challengers passed. Results are isolated from the deployment registry.
+
+F1 used the matched E1 full logistic reference. No feature variant improved mean Brier or passed multiple-testing correction. The additional indicators are offline diagnostics only.

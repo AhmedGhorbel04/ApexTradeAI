@@ -87,3 +87,5 @@ Protocol E Windows first pass 7.118 s wall, 6.469 s CPU and 198.99 MiB peak work
 138 tests passed in 5.589 s on Windows and 23.959 s in WSL. Selection diagnostics ran in 2.078 s on Windows including startup, reconstruction, verification and 994 symmetric comparisons.
 
 Three indicator tests in 0.002 s. Streaming 6,240 BTC hours to 6,192 aligned outputs took 36.85 ms median over eleven runs. No future rows are used in prior outputs.
+
+F completed in 5.602 s including imports. Aligned baseline Brier differences between F and E were zero in every fold. 144 tests passed in 5.955 s on Windows and 24.228 s on Ubuntu WSL.

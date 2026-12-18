@@ -41,3 +41,5 @@ The requirements audit mapped 145 grouped requirements and 100 source, configura
 138 tests passed on Windows and Ubuntu WSL. The original discovery cohort reproduced 1,416 validation hours per trial. All existing decisions stand. Next evaluate technical feature additions with matched chronological controls. No use of final samples.
 
 Three technical indicator tests passed with prefix, gap, flat and monotone controls. Next run exploratory F as registered before opening its forecast comparisons.
+
+Protocol F completed. All five additions worsened mean Brier. All six controls exactly matched protocol E. No deployment. 144 tests passed on both platforms. Next review supervisor evidence and reconcile task priorities against the matrix.

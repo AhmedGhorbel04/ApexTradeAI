@@ -118,3 +118,17 @@ Normal costs left two BTC days and zero ETH days unresolved. Doubling costs chan
 `-m apex.selection` reproduced all 24 previously recorded discovery validation paths over 1,416 hourly changes each. Return panel digest eecdff6ffa2a33ecc96456bdbdece42c5f113750d5ec4fbfa534a88c72468086. Following the [deflated Sharpe methodology](https://ml4trading.io/docs/diagnostic/methods/deflated-sharpe-ratio/), the highest hourly Sharpe of 0.02210 was below the 0.05718 multiple-selection reference, with a deflated score of 0.09355. The full cohort count, variation in observed ratios, skewness and Pearson kurtosis enter this calculation. Shared assets, correlated trials and serial dependence limit inference.
 
 With [combinatorially symmetric partitions](https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf), the first-half winner ranked at or below the other half's median in 33.57% of 70 partitions using eight contiguous blocks and 33.01% of 924 using twelve blocks. Tied winners share weight and tied scores receive midranks. Those fractions describe an existing cohort. They cannot demonstrate an investable edge, forecast future success or replace the mandatory chronological evaluation.
+
+## F1 matched feature ablation
+
+Run `-m apex.ablation` on the fixed development cache. Report digest 005cc23ad028cab1e8cc2711642764306ad608d6227505c23679bda29928ee3d. Training-only transforms and cluster centers, three clusters, normalized return CUSUM flags with half-unit drift and five-unit threshold. Clusters describe feature-space similarity and do not label known market states. The reference Brier was 0.255010 and ten-bin mean calibration error 0.057784. Positive gain indicates improvement.
+
+| Added group | Mean Brier gain | Nonoverlap gain | Mean calibration error | Improved windows of six |
+|---|---:|---:|---:|---:|
+| MACD | −0.000108 | −0.000367 | 0.058163 | 3 |
+| Bollinger | −0.001717 | −0.001531 | 0.067578 | 0 |
+| ADX | −0.003611 | −0.002022 | 0.072180 | 1 |
+| Combined technical | −0.005394 | −0.003831 | 0.080307 | 1 |
+| Clusters and shift | −0.000561 | −0.000955 | 0.066849 | 3 |
+
+Zero of 30 comparisons passed correction. The original inputs remain unchanged. These outcomes pertain to this feature design, time interval and classifier.
