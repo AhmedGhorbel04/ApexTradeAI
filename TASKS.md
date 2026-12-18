@@ -38,3 +38,4 @@
 - [x] Measure MACD, Bollinger, ADX, combined technical and clustering/shift features with matched chronological windows.
 - [x] Reconcile a sample of historical trades, reject gaps, malformed fields and changed digests, and confirm cached restart.
 - [x] Independently verify operating evidence and actual closed training partitions without opening C or touching strategy permissions.
+- [x] Check delayed online calibration against fixed forecasts, including prefix perturbation and tail misses.

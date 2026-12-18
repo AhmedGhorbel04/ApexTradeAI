@@ -52,3 +52,4 @@
 - Measured feature and regime ablations against the matching logistic baseline without changing production inputs.
 - Add bounded spot aggregate history and reconcile every sampled minute with local candles.
 - Cross-check worker heartbeats, current cash ledger, backup receipt and closed UTC partitions in a single read-only command.
+- Test delayed probability and interval recalibration with settled labels on six development folds.

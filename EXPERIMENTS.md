@@ -132,3 +132,7 @@ Run `-m apex.ablation` on the fixed development cache. Report digest 005cc23ad02
 | Clusters and shift | −0.000561 | −0.000955 | 0.066849 | 3 |
 
 Zero of 30 comparisons passed correction. The original inputs remain unchanged. These outcomes pertain to this feature design, time interval and classifier.
+
+## G1 · delayed calibration
+
+Across 1,170 non-overlapping six-hour labels within six development folds, rolling 90% intervals reduced mean width from 5.1593 to 4.7289 percentage points. Coverage fell from 91.28% to 90.43%. Downside misses changed from 46 to 45 and upside misses from 56 to 67. Mean interval score improved from 0.073706 to 0.072955, with gains on three folds. Two ETH windows covered only 88.2%. Direction Brier worsened from 0.256520 to 0.256922 with online adjustment. Best adjusted p about 0.06. No significant improvement in 12 comparisons and no model change. Synchronized asset outcomes can be dependent. No independence or future coverage guarantee. Run `python -m apex.calibration` after E1 to verify the archived evidence.

@@ -49,3 +49,5 @@ Protocol F completed. All five additions worsened mean Brier. All six controls e
 Public aggregate trade sample verified for both assets at 2026-12-18 02:20 UTC. The later receipt time prevents backdating. Keep flow out of decisions. Next verify recovery notes and observation gates.
 
 At 03:00 UTC the separate audit, backup, watchdog, observer and collector checks passed. The rolling window and complete training days did not. Recheck with the project Python and -m apex.readiness. Use the 145-row matrix and TASKS.md to distinguish pending engineering from prospective measurements. Never change deployment on a time check.
+
+G1 reproduced the E1 baseline and rejected adaptation. Only three of six interval scores improved and none passed Holm. Keep the current forecaster unchanged. Review risk and data readiness independently.

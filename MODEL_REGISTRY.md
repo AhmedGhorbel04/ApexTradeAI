@@ -21,3 +21,5 @@ Brier errors use the training prevalence as a control. Also record absolute erro
 E1 used training-only standardized logistic and ridge fits on six and fifteen features, 32 extra trees per target and an equal blend. Six fold checkpoints preserve evidence, without serialized estimator binaries. Zero challengers passed. Results are isolated from the deployment registry.
 
 F1 used the matched E1 full logistic reference. No feature variant improved mean Brier or passed multiple-testing correction. The additional indicators are offline diagnostics only.
+
+G1 compares fixed forecasts with a rolling residual radius and a delayed online logit intercept. No challenger qualified. Keep both mechanisms out of prospective predictions and paper decisions.
