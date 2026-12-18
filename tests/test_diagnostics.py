@@ -15,6 +15,21 @@ class DiagnosticsTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.store = Storage(Path(tmp.name), Policy(reserve_mib=1))
 
+    def test_weekly_research_visibility(self):
+        from apex.forecast import save
+        from apex.research_queue import folder
+        root = folder(self.store)
+        root.mkdir(parents=True)
+        save(root/"state.json",dict(checked=1000,completed=["W-1"],running=None,errors={},
+                                    ready=["W-2"],next_due=3000))
+        self.assertIn("Research queue unreadable",evidence(self.store,1,load,False)["research_alerts"])
+        save(root/"W-1.json",dict(key="W-1",result=dict(approved=False,board=[],training_hours=0,
+                                  test_hours=0,insufficient="training coverage")))
+        q = evidence(self.store,1,load,False)["quant"]
+        self.assertEqual(q["weekly"]["reason"],"training coverage")
+        self.assertEqual(q["ready"],["W-2"])
+        self.assertEqual(q["next_due"],3000)
+
     def test_queue_alerts_isolated_from_ledger(self):
         from apex.forecast import save
         from apex.research_queue import folder

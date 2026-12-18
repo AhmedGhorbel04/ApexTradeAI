@@ -65,7 +65,7 @@ def evidence(storage,now,load,running):
     except (OSError,ValueError,KeyError,TypeError,AttributeError):
         info["research_alerts"].append("Research heartbeat unreadable")
     try:
-        from .research_queue import folder,leaderboard as results,read
+        from .research_queue import folder,leaderboard as results,load as study,read
         state = folder(storage)/"state.json"
         if state.is_file():
             if state.is_symlink():
@@ -76,7 +76,17 @@ def evidence(storage,now,load,running):
                 info["research_alerts"].append("Research scheduler stale")
             if queue["errors"] and not queue["running"]:
                 info["research_alerts"].append("Check research queue")
-            info["quant"] = dict(checked=queue["checked"],running=queue["running"],
+            weekly = None
+            last = next((key for key in reversed(queue["completed"]) if key.startswith("W-")),None)
+            if last:
+                item = study(state.parent,last)
+                if not item:
+                    raise ValueError("Missing weekly receipt")
+                r = item["result"]
+                weekly = dict(key=last,training=r["training_hours"],test=r["test_hours"],
+                              reason=r["insufficient"],board=r["board"])
+            info["quant"] = dict(checked=queue["checked"],running=queue["running"],weekly=weekly,
+                                 ready=queue.get("ready",[]),next_due=queue.get("next_due"),
                                  completed=len(queue["completed"]),rows=results(storage))
     except (OSError,TypeError,KeyError,ValueError,AttributeError,OverflowError):
         info["research_alerts"].append("Research queue unreadable")

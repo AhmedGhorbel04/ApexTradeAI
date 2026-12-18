@@ -8,6 +8,7 @@ from .breadth import WEEKS
 from .history import History
 from .rotation import BEGIN,BOOK_BEGIN,BOOK_WEEKS,WEEK,HOUR,DAY
 from .storage import Storage,configure
+from .weekly import due as weekly_due
 
 # Relative research value and initial CPU budget estimate in seconds.
 PLAN = {"M1":(10,3),"N1":(10,12),"O1":(8,10),"P1":(6,2),"Q1":(4,1),"S1":(5,3)}
@@ -23,7 +24,7 @@ KEYS = (*PLAN,*DUE)
 
 
 def order(now,completed,failed):
-    ready = {k:(9,6) for k,t in DUE.items() if t<=now}
+    ready = {k:(9,6) for k,t in (DUE|weekly_due(now)).items() if t<=now}
     ready.update(PLAN)
     for name,parent in (("N1","M1"),("O1","N1"),("S1","P1"),("T1","S1"),
                         ("T2","T1"),("T3","T2"),("V1-1","T3"),
@@ -35,6 +36,9 @@ def order(now,completed,failed):
 
 
 def compute(history,key,now):
+    if key.startswith("W-"):
+        from .weekly import run
+        return run(history,key,now)
     if key in V_KEYS:
         # Load both halves of the transaction before spending a trial budget.
         from .transfer import run, review
@@ -81,6 +85,9 @@ def compute(history,key,now):
 
 
 def register(store,key,result):
+    if key.startswith("W-"):
+        from .weekly import register as weekly_register
+        return weekly_register(store,key,result)
     if key in V_KEYS:
         from .transfer import review
         parents = [load(folder(store),k)["result"] for k in V_KEYS[:V_KEYS.index(key)]]
@@ -113,7 +120,8 @@ def folder(store):
 
 
 def load(root,key):
-    if key not in KEYS:
+    if key not in KEYS and not (key.startswith("W-") and key[2:].isascii()
+            and key[2:].isdigit() and 1<=len(key[2:])<=5 and not key[2:].startswith("0")):
         raise ValueError("Invalid experiment")
     path = root/(key+".json")
     if path.is_symlink():
@@ -154,12 +162,16 @@ def tick(store,now):
         root = folder(store)
         root.mkdir(parents=True,exist_ok=True)
         path = root/"state.json"
-        for item in [path,*(root/(k+".json") for k in KEYS)]:
+        deadlines = DUE|weekly_due(now)
+        keys = (*PLAN,*deadlines)
+        for item in [path,*(root/(k+".json") for k in keys)]:
             if item.is_symlink() or item.with_suffix(".json.part").is_symlink():
                 raise ValueError("Linked queue state")
         state = read(path) if path.exists() else dict(attempts={},errors={},completed=[])
         completed = []
-        for key in KEYS:
+        if set(state["completed"])-set(keys):
+            raise ValueError("Unrecognized or future completion")
+        for key in keys:
             receipt = load(root,key)
             if receipt:
                 if key not in state["completed"]:
@@ -171,18 +183,18 @@ def tick(store,now):
         state.update(completed=completed,checked=now,running=None)
         ready = order(now,completed,state["attempts"])
         state["ready"] = ready
-        state["next_due"] = min((t for k,t in DUE.items() if k not in completed and t>now),
+        state["next_due"] = min((t for k,t in deadlines.items() if k not in completed and t>now),
                                 default=None)
         if not ready:
             save(path,state)
             return "review" if state["errors"] else "waiting"
         key = ready[0]
-        if key in DUE:
+        if key in deadlines:
             # Local time can jump on reboot. Require a recent exchange-checked close.
             from .watchdog import read as local
             live = local(store.data/"status.json",{})
             cutoff = live.get("cutoff_ms")
-            due = DUE[key]
+            due = deadlines[key]
             if (live.get("complete") is not True or type(cutoff) is not int or
                     not due<=cutoff<=now or now-cutoff>150000):
                 save(path,state)

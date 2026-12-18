@@ -37,3 +37,5 @@ M1 through Q1 are complete as development studies. M2 will record eight weekly b
 S1 provided one exploratory BTC distribution score improvement with undercoverage and no corresponding ETH improvement. Independent confirmation and reliable tail estimates remain open. Q2's four weeks of book monitoring are separate from the scanner study. Preserve the Phase 17 gate after both observed outages.
 
 The disjoint T3 study did not clear the Phase 7 performance gate. No Phase 8 promotion follows. U1 has ten usable snapshots for ranking and large outcome gaps. U2 begins after C and runs alongside M2 with a different horizon. The first U2 receipt is eligible Jan 23, 2027 at 01:00 UTC. Both due keys can occupy successive scheduler ticks.
+
+V1 failed its all-block requirement. V2 can measure transfer on later disjoint windows only. W begins after the eight M2 weeks and records weekly momentum and relative reversal diagnostics without an admission path. Phase 7 remains closed.
