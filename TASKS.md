@@ -58,3 +58,4 @@ Check each Q2 receipt after 01:00 UTC on Dec 26, Jan 2, Jan 9 and Jan 16. Retain
 - [x] Run M1/N1/O1/P1/Q1, verify the 170-row leaderboard, monitor 15-minute scheduler and seal M2's post-C blocks in the protocol.
 - [x] Reconcile the second gap against the ledger and freeze S1 and Q2. Check the next research task receipt.
 - [x] Verify the recovered research schedule, reproduce P1 paired losses and seal S1. Add weekly Q2 evaluation with joint coverage checks.
+- [x] Investigate the second interruption against Windows logs, audit both test snapshots, harden clock and retry handling and check the independent scheduled heartbeat.

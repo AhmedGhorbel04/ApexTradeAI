@@ -49,22 +49,47 @@ class Quote:
 
 
 class Spot:
-    def __init__(self):
+    def __init__(self, storage=None):
+        self.storage = storage
         self._exchange = ccxt.binance({"enableRateLimit": True, "timeout": 10000})
         self._exchange.urls["api"]["public"] = "https://data-api.binance.vision/api/v3"
         self._exchange.session.trust_env = False
         self.retry_after = 0.0
 
+    def throttle(self, seconds=0):
+        if self.storage is None:
+            return
+        from .storage import publish
+        from .continuity import valid_path
+        path = valid_path(self.storage.data/"spot-retry-until")
+        def deadline():
+            if not path.exists():
+                return 0
+            if path.stat().st_size>32:
+                raise ValueError("Invalid retry deadline")
+            value = float(path.read_text())
+            if not math.isfinite(value) or value<=0:
+                raise ValueError("Invalid retry deadline")
+            return value
+        if seconds:
+            with self.storage.lock("throttle"):
+                publish(path,str(max(deadline(),time.time()+seconds)).encode())
+        elif time.time()<deadline():
+            raise ccxt.RateLimitExceeded("Persistent pause")
+
     def _get(self, method, params):
         if time.monotonic() < self.retry_after:
             raise ccxt.RateLimitExceeded("Paused")
         for delay in (1, 2, None):
+            self.throttle()
             try:
                 return method(params)
             except (ccxt.RateLimitExceeded, ccxt.DDoSProtection):
                 headers = self._exchange.last_response_headers or {}
                 seconds = str(headers.get("Retry-After", ""))
-                self.retry_after = time.monotonic() + max(300, int(seconds) if seconds.isdigit() else 0)
+                pause = max(300,int(seconds) if seconds.isascii() and seconds.isdigit() and len(seconds)<=12 else 0)
+                self.retry_after = time.monotonic()+pause
+                self.throttle(pause)
                 raise
             except ccxt.NetworkError:
                 if delay is None:

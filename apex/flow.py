@@ -116,7 +116,7 @@ if __name__=="__main__":
     with store.lock("allocation"):
         h = History(store)
         try:
-            spot = Spot()
+            spot = Spot(store)
             for pair in PAIRS:
                 print(json.dumps(minute_flow(h,spot,pair,args.utc_ms,time.time_ns()//1000000)))
         finally:

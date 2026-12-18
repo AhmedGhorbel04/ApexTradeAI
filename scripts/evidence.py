@@ -31,11 +31,37 @@ def classify(row, calls):
     return code,dict(status=status,evidence=level,called=sorted(covered),unseen=sorted(py-covered))
 
 
+def reconcile(inventory,windows,linux):
+    """Require two independently collected call maps for the current tree."""
+    for expected,report in (("win32",windows),("linux",linux)):
+        if (report["platform"]!=expected or report["inventory"]!=inventory
+                or report["summary"]["skipped"] or report["summary"]["tests"]<1
+                or len(report["rows"])!=inventory["requirements"]):
+            raise ValueError("Incomplete or stale platform evidence")
+    if windows["rows"]!=linux["rows"] or windows["summary"]!=linux["summary"]:
+        raise ValueError("Different platform evidence")
+    sections = {}
+    for code,row in windows["rows"].items():
+        section = code.split("-")[0].split(".")[0]
+        if row["evidence"] in ("some","unobserved"):
+            raise ValueError("Unexercised linked Python module "+code)
+        sections.setdefault(section,{}).setdefault(row["status"],[]).append(code)
+    if set(sections)!={str(i) for i in range(1,41)}:
+        raise ValueError("Missing section evidence")
+    return sections
+
+
 def main():
     configure()
     store = Storage()
     store.admit()
     inventory = audit()
+    if sys.argv[1:]==["--compare"]:
+        reports = [json.loads((ROOT/"reports"/f"evidence-{p}.json").read_text())
+                   for p in ("win32","linux")]
+        sections = reconcile(inventory,*reports)
+        print(json.dumps(dict(sections=len(sections),**inventory["statuses"],snapshot=inventory["snapshot"])))
+        return
     suite = unittest.defaultTestLoader.discover(str(ROOT/"tests"))
     files = {str(p):p.relative_to(ROOT).as_posix() for d in ("scripts","apex")
              for p in (ROOT/d).glob("*.py")}
@@ -80,7 +106,9 @@ def main():
               for key in ("manual","non_python","all","some","unobserved")}
     summary = dict(tests=result.testsRun,skipped=len(result.skipped),groups=counts,
                    unobserved=[k for k,v in rows.items() if v["evidence"]=="unobserved"])
-    report = dict(summary=summary,inventory=inventory,rows=rows,
+    if inventory!=audit():
+        raise ValueError("Source changed during evidence run")
+    report = dict(summary=summary,inventory=inventory,rows=rows,platform=sys.platform,
                   functions={k:sorted(v) for k,v in hits.items()})
     dest = ROOT/"reports"/("evidence-"+sys.platform+".json")
     dest.parent.mkdir(exist_ok=True)

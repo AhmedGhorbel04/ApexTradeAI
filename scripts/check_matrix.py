@@ -1,5 +1,6 @@
 """Validate evidence references, inventory local source and check narrow paper-only invariants."""
 import ast
+import hashlib
 import json
 import re
 from collections import Counter
@@ -81,6 +82,7 @@ def audit(root=ROOT):
     for group,n in groups.items():
         for i in range(1,n+1):
             require(f"{group}-{i:02}" in ids,f"Missing requirement {group}-{i:02}")
+    require(len(ids)==sum(groups.values()),"Unregistered requirement ID")
     require({s.split(".")[0] for s in sections}==expected,"Missing or unexpected section")
     require({s for s in sections if "." in s}=={f"36.{i}" for i in range(1,14)},"Missing AODE clause")
     files = set()
@@ -96,8 +98,11 @@ def audit(root=ROOT):
             if path.name!="__init__.py":
                 files.add(path.relative_to(root).as_posix())
     require(not files-refs,f"Missing inventory {sorted(files-refs)}")
+    snapshot = hashlib.sha256()
+    for name in sorted(files|{"REQUIREMENTS_MATRIX.md"}):
+        snapshot.update(name.encode()+b"\0"+hashlib.sha256((root/name).read_bytes()).digest())
     return dict(sections=len(expected),aode=13,requirements=len(ids),inventory=len(files),
-                statuses=dict(sorted(counts.items())))
+                statuses=dict(sorted(counts.items())),snapshot=snapshot.hexdigest())
 
 
 if __name__=="__main__":

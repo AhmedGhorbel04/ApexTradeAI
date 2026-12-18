@@ -109,7 +109,7 @@ def main():
                     from .allocation import study as compare_allocations
                     print(json.dumps(compare_allocations(history)))
                     return 0
-                result = backfill(history, Spot(), done.is_set, ALLOCATION_START)
+                result = backfill(history, Spot(storage), done.is_set, ALLOCATION_START)
                 print(json.dumps(result))
                 return int(bool(result.get("interrupted")))
             finally:
@@ -127,7 +127,7 @@ def main():
             return 0
         if command == "context":
             from .context import collect
-            print(json.dumps(collect(storage, Spot())))
+            print(json.dumps(collect(storage, Spot(storage))))
             return 0
         if command == "registry":
             from .registry import import_b
@@ -171,17 +171,17 @@ def main():
                 elif command in ("backfill", "archive-b"):
                     from .archive import MODEL_START, START, backfill
                     origin = MODEL_START if command == "archive-b" else START
-                    result = backfill(history, Spot(), lambda: done.is_set() or stop.exists(), origin)
+                    result = backfill(history, Spot(storage), lambda: done.is_set() or stop.exists(), origin)
                     print(json.dumps(result))
                     return int(bool(result.get("interrupted")))
                 elif command == "replay":
                     print(experiment(history))
                 else:
-                    print(json.dumps(verify(history, Spot())))
+                    print(json.dumps(verify(history, Spot(storage))))
             finally:
                 history.db.close()
             return 0
-        source = Spot()
+        source = Spot(storage)
         if command == "scan":
             print(json.dumps(refresh(storage, source)))
             return 0

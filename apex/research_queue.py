@@ -136,6 +136,16 @@ def tick(store,now):
             save(path,state)
             return "review" if state["errors"] else "waiting"
         key = ready[0]
+        if key in BOOKS or key in BLOCKS:
+            # Local time can jump on reboot. Require a recent exchange-checked close.
+            from .watchdog import read as local
+            live = local(store.data/"status.json",{})
+            cutoff = live.get("cutoff_ms")
+            due = (BOOKS|BLOCKS)[key]
+            if (live.get("complete") is not True or type(cutoff) is not int or
+                    not due<=cutoff<=now or now-cutoff>150000):
+                save(path,state)
+                return "awaiting_clock"
         state["attempts"][key] = state["attempts"].get(key,0)+1
         state.update(running=key)
         state["errors"][key] = "Interrupted"
@@ -163,9 +173,13 @@ def tick(store,now):
         return key
 
 
-def main():
+def main(*,automatic=False):
     configure()
-    return tick(Storage(),time.time_ns()//1_000_000)
+    from .continuity import scheduled
+    store = Storage()
+    if automatic:
+        return scheduled(store,tick)
+    return tick(store,time.time_ns()//1_000_000)
 
 
 if __name__=="__main__":

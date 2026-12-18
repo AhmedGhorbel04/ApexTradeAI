@@ -1,12 +1,14 @@
 """Check both paper workers independently of the editor. Never override stop requests."""
 import json
 import os
+import sqlite3
 import subprocess
 import sys
 import time
 
-from .storage import Storage, configure, publish
+from .storage import LowSpace, Storage, configure, publish
 from .supervisor import ROLES
+from .continuity import changes, journal, valid_path
 
 SIGNALS = {"run":("status.json","started",150),"observe":("observer.json","time",420)}
 TERMINAL = {"blocked","retry_limit","launch_failed","cancelled","halted","stopped"}
@@ -64,15 +66,27 @@ def inspect_role(store, role, now, previous, spawn):
 
 
 def tick(store, now, spawn=start):
-    path = store.data/"worker-health.json"
+    path = valid_path(store.data/"worker-health.json")
     old = read(path,{})
-    report = dict(time=now,pid=os.getpid())
+    report = dict(time=now,pid=os.getpid(),monotonic=time.monotonic(),
+                  high_water=max(now,old.get("high_water",old.get("time",0))))
+    events = changes(old,report,90)
     for role in ROLES:
         prior = old.get(role,{})
+        if now<report["high_water"]:
+            report[role] = dict(status="clock_regression",launches=prior.get("launches",[]))
+            continue
         try:
             report[role] = inspect_role(store,role,now,prior,spawn)
         except Exception as exc:
             report[role] = dict(status="blocked",reason=type(exc).__name__,launches=prior.get("launches",[]))
+        if report[role]["status"]!=prior.get("status"):
+            events.append(dict(kind="transition",role=role,previous=prior.get("status"),
+                               current=report[role]["status"]))
+    try:
+        journal(store,"watchdog",now,events)
+    except (OSError,LowSpace,ValueError,sqlite3.Error) as exc:
+        report["journal_error"] = type(exc).__name__
     publish(path,json.dumps(report,allow_nan=False).encode())
     return report
 
@@ -81,8 +95,17 @@ def serve():
     configure()
     store = Storage()
     with store.lock("service"):
+        errors = 0
         while not (store.data/"PAUSE-SERVICE").exists():
-            tick(store,int(time.time()))
+            try:
+                tick(store,int(time.time()))
+                errors = 0
+            except OSError:
+                errors += 1
+                if errors>=3:
+                    raise
+                time.sleep(5*errors)
+                continue
             time.sleep(30)
 
 

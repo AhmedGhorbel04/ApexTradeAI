@@ -39,6 +39,14 @@ def evidence(storage,now,load,running):
     """Optional files may be absent or damaged without hiding the HALT controls."""
     info = dict(verified=False,observer="Unavailable",errors=[],research_alerts=[])
     try:
+        from .continuity import status
+        if (storage.data/"research-health.json").exists():
+            info["scheduler"] = status(storage,now)
+            if not info["scheduler"]["healthy"]:
+                info["research_alerts"].append("Check scheduled research heartbeat")
+    except (OSError,ValueError,KeyError,TypeError,AttributeError):
+        info["research_alerts"].append("Research heartbeat unreadable")
+    try:
         from .research_queue import folder,leaderboard as results,read
         state = folder(storage)/"state.json"
         if state.is_file():

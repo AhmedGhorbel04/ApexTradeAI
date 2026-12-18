@@ -119,4 +119,4 @@ if __name__=="__main__":
     configure()
     store = Storage()
     with store.lock("allocation"):
-        print(json.dumps(run(store,Spot()),allow_nan=False))
+        print(json.dumps(run(store,Spot(store)),allow_nan=False))

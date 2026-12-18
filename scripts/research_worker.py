@@ -11,7 +11,7 @@ def run():
     for key in ("OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","OMP_NUM_THREADS","BLIS_NUM_THREADS"):
         os.environ[key] = "1"
     from apex.research_queue import main
-    return main()
+    return main(automatic=True)
 
 
 if __name__=="__main__":

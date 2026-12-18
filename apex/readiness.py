@@ -5,6 +5,7 @@ import time
 from scripts.check_uptime import assess
 from scripts.verify_results import verify as audit
 from .archive import digest
+from .continuity import status as scheduler, gaps
 from .forward import END
 from .history import History
 from .market import DAY, PAIRS
@@ -79,6 +80,11 @@ def operations(store,now):
 
 def report(store,now):
     result = dict(as_of=now,study_c_end_ms=END,study_c_due=now*1000>=END)
+    try:
+        result["ledger_gaps"] = gaps(store)
+        result["scheduler"] = scheduler(store,now)
+    except Exception as exc:
+        result["scheduler"] = dict(healthy=False,error=type(exc).__name__)
     for key,fn,arg in (("reliability",operations,now),("training_data",training,now//86400)):
         try:
             result[key] = fn(store,arg)
