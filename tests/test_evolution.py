@@ -22,6 +22,10 @@ class EvolutionTests(unittest.TestCase):
         x = np.random.default_rng(2).normal(size=(500,15))
         y = np.zeros((500,2))
         self.assertIsNone(generate(x,y)["selected"])
+        with self.assertRaisesRegex(ValueError,"already tested"):
+            def reject(*args):
+                raise ValueError("already tested")
+            generate(x,y,reject)
         y[:,1] = 0.02
         result = generate(x,y)
         self.assertEqual((len(result["parents"]),len(result["mutations"])),(12,3))

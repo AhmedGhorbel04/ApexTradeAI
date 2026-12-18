@@ -7,6 +7,7 @@ import statistics
 import numpy as np
 
 from .allocation import weights
+from .catalog import candidate, catalog, preflight, record
 from .competition import inputs
 from .features import NAMES
 from .forecast import read, save
@@ -30,13 +31,20 @@ def fires(x, rule):
     return high & above & np.r_[False,~above[:-1]]
 
 
-def generate(x, y):
+def rule_spec(pair,day,a,b,reverse):
+    return candidate(pair,day,dict(high=NAMES[a],crossing=NAMES[b],reverse=reverse,
+                                   quantile=0.6,horizon=6,hurdle=0.0034))
+
+
+def generate(x, y, check=None):
     if (len(x)!=len(y) or len(x)<100 or not np.isfinite(x).all()
             or not np.isfinite(y).all()):
         raise ValueError("Bad training input")
     levels = np.quantile(x,0.6,axis=0)
 
     def score(a,b,reverse):
+        if check:
+            check(a,b,reverse)
         rule = dict(cols=[a,b],features=[NAMES[a],NAMES[b]],reverse=reverse,
                     level=[float(levels[a]),float(levels[b])])
         edges = y[fires(x,rule),1]-0.0034
@@ -52,10 +60,10 @@ def generate(x, y):
                 selected=best if priority(best)>0 else None)
 
 
-def plan(rows,table,day):
+def plan(rows,table,day,check=None):
     train,cal,window = spans(day)
     tx,_,ty = tensors(rows,table,train)
-    research = generate(tx,ty)
+    research = generate(tx,ty,check)
     chosen = research["selected"]
     cx,_,cy = tensors(rows,table,cal)
     x,regimes,_ = tensors(rows,table,window)
@@ -117,9 +125,14 @@ def episode(series,first,shares,signals,stress):
     return dict(net=net,fills=fills,unresolved=unresolved)
 
 
-def evaluate(data,tables,day):
+def evaluate(data,tables,day,store):
     window = spans(day)[2]
-    plans,signals = zip(*(plan(rows,table,day) for rows,table in zip(data,tables,strict=True)))
+    with catalog(store) as db:
+        def checked(pair,rows,table):
+            def gate(a,b,reverse):
+                preflight(db,rule_spec(pair,day,a,b,reverse),"K1")
+            return plan(rows,table,day,gate)
+        plans,signals = zip(*(checked(p,r,t) for p,r,t in zip(PAIRS,data,tables,strict=True)))
     tests = {}
     for i,pair in enumerate(PAIRS):
         tests[pair] = dict(search=plans[i],**backtest(pair,data[i],window,"K1",signals[i]))
@@ -171,7 +184,7 @@ def run(history):
             store.admit()
             if tables is None:
                 tables = [matrix(data[i],data[1-i]) for i in range(2)]
-            save(file,dict(source=seal,day=day,**evaluate(data,tables,day)))
+            save(file,dict(source=seal,day=day,**evaluate(data,tables,day,store)))
         item = read(file)
         if item["source"]!=seal or item["day"]!=day:
             raise ValueError("Changed input")
@@ -181,6 +194,17 @@ def run(history):
         save(final,report)
     if read(final)!=report:
         raise ValueError("Changed search")
+    with catalog(store) as db:
+        for fold in folds:
+            for pair,trial in fold["tests"].items():
+                search = trial["search"]
+                for rule in search["parents"]+search["mutations"]:
+                    spec = rule_spec(pair,fold["day"],*rule["cols"],rule["reverse"])
+                    result = dict(training=rule["score"],count=rule["n"],approved=False,
+                                  selected=rule==search["selected"])
+                    if result["selected"]:
+                        result.update(net=trial["base"]["net"],adjusted=trial["adjusted"])
+                    record(db,spec,"K1",seal,result)
     return report["result"]
 
 

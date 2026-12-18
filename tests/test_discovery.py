@@ -1,11 +1,15 @@
 import unittest
 from unittest.mock import patch
 
-from apex.discovery import BUDGET, hypotheses, rule, discover
+from apex.discovery import BUDGET, hypotheses, rule, discover, index_summary
 from apex.market import PAIRS
 
 
 class DiscoveryTests(unittest.TestCase):
+    def test_no_false_recovery(self):
+        with self.assertRaisesRegex(ValueError,"Changed discovery evidence"):
+            index_summary(None,dict(summary=dict(dataset="other")),"expected")
+
     def test_budget(self):
         from unittest.mock import MagicMock
         self.assertEqual(len(set(hypotheses()))*len(PAIRS),BUDGET)

@@ -8,6 +8,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostin
 from threadpoolctl import threadpool_limits
 
 from .archive import MODEL_START, digest, read
+from .catalog import candidate, catalog, preflight, record
 from .forecast import read as receipt, save
 from .history import History
 from .lab import DAYS, backtest, intervals, matrix, spans, tensors
@@ -17,6 +18,15 @@ from .storage import Storage, configure
 from .validation import holm
 
 NAMES = ("hist", "gru", "lstm")
+
+
+def model_spec(pair,day,name):
+    params = dict(model=name,horizon=6,threshold=0.65,hurdle=0.0034)
+    if name=="hist":
+        params.update(rounds=40,leaves=7,bins=64,rate=0.06)
+    else:
+        params.update(units=8,steps=8,epochs=8,rate=0.003)
+    return candidate(pair,day,params)
 
 
 def estimate(name, tx, ty, values):
@@ -115,6 +125,9 @@ def run(history):
                 if not file.exists():
                     if path.exists():
                         raise ValueError("Missing sealed fold")
+                    with catalog(store) as db:
+                        for name in NAMES:
+                            preflight(db,model_spec(pair,day,name),"I1")
                     store.admit()
                     if table is None:
                         table = matrix(data[i],data[1-i])
@@ -128,6 +141,12 @@ def run(history):
         save(path,report)
     if digest(report)!=digest(receipt(path)):
         raise ValueError("Changed competition")
+    with catalog(store) as db:
+        for row in folds:
+            for name,trial in row["models"].items():
+                record(db,model_spec(row["pair"],row["day"],name),"I1",seal,
+                       dict(net=trial["base"]["net"],stress=trial["stress"]["net"],
+                            adjusted=trial["adjusted"],brier=trial["brier"],approved=False))
     return report["result"]
 
 

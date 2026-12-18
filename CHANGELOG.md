@@ -62,3 +62,4 @@
 - Speed up storage accounting with direct directory traversal and current open-file sizes.
 - Schedule isolated public sentiment, BTC dominance and blockchain observations with unit and age checks.
 - Audit all 145 group IDs against executed test modules, catch stubs and validate training alignment.
+- Index exact research configurations, validate prior evidence and reject unexplained repeats across protocols.

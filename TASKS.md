@@ -3,8 +3,8 @@
 ## Engineering and research independent of elapsed time
 
 - Run `python -m scripts.evidence` for group-level test mapping. Check scripts/check_matrix.py and scripts/verify_results.py, then the scheduled worker receipts. Preserve E through L evidence. R1 reconciles the baseline runs and still needs an external reviewer for independent certification.
-- At the next planned collector handoff load the revised storage and learning modules. Check the two new UTC cutoffs and the ledger before relying on the fresh training window. Keep downtime in the record.
-- Next prioritize cross-study experiment deduplication, a qualifying model's prospective execution review and any remaining vendor model evaluations justified by measured benefit. Never put a rejected candidate into the paper allowlist.
+- Keep checking live cutoff continuity during Phase 17. Preserve the prior outage in all reports.
+- Review research candidates against the shared experiment index. Use a pre-registered, disjoint dataset for any new validation. Review prospective execution only after a candidate qualifies. Never put a rejected candidate into the paper allowlist.
 
 - Recheck `python -m apex.readiness` and both test suites at each resume. Resolve any stale supervisor or failed receipt before relying on new observations. Do not restart healthy processes.
 - Use REQUIREMENTS_MATRIX.md for incomplete implementation and evidence. Prioritize point-in-time data quality, prospective forecast scoring, transaction-cost stress and independent replication. Never count passing software checks as evidence of predictive performance.
@@ -52,3 +52,4 @@
 - [x] Measure uncached disk scan performance, test open files, nested links, permission failures and disk pressure.
 - [x] Add bounded crypto market intelligence with source attribution, cross-checks, cache and independent timeout.
 - [x] Check all required matrix group IDs, mapped calls, placeholder patterns, restart controls, chronology, dependency consistency and integrity.
+- [x] Add transactional experiment deduplication and evidence-conflict tests. Recheck integrity and ensure the active collector loads the updated training admission guard.

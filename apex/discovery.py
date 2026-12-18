@@ -3,6 +3,7 @@ import json
 from itertools import product
 
 from .archive import MODEL_START, digest, read
+from .catalog import candidate, catalog, preflight, record as index_trial
 from .features import features
 from .market import PAIRS
 from .replay import simulate
@@ -31,18 +32,44 @@ def rule(params, observation):
     raise ValueError("Unknown research family")
 
 
+def index_summary(storage,report,dataset):
+    summary = report["summary"]
+    menu = {(p,params) for p in PAIRS for params in hypotheses()}
+    if (summary["dataset"]!=dataset or summary["approved"]!=0 or summary["trials"]!=len(menu)
+            or len(menu)>BUDGET):
+        raise ValueError("Changed discovery evidence")
+    with catalog(storage) as db:
+        for item in report["results"]:
+            pair,params = item["pair"],item["parameters"]
+            identity = pair,tuple(params)
+            if (identity not in menu or item["id"]!=digest([dataset,pair,params,"v1"])
+                    or item["deploy"] is not False):
+                raise ValueError("Changed hypothesis")
+            menu.remove(identity)
+            index_trial(db,candidate(pair,120,params),"discovery-v1",dataset,
+                        dict(net=item["validation"]["net"],stress=item["stress"]["net"],
+                             adjusted=item["adjusted"],approved=False))
+        if menu:
+            raise ValueError("Missing hypothesis")
+    return summary
+
+
 def discover(history, stopped=lambda:False):
     storage = history.storage
     folder = storage.root / "reports/discovery-v1"
     folder.mkdir(exist_ok=True, parents=True)
     path = folder / "summary.json"
-    if path.exists():
-        return json.loads(path.read_text())["summary"]
     menu = hypotheses()
     if len(menu)*len(PAIRS) > BUDGET:
         raise ValueError("Trial budget exceeded")
     data = [read(history,p,0,180,MODEL_START) for p in PAIRS]
     dataset = digest(data)
+    if path.exists():
+        return index_summary(storage,json.loads(path.read_text()),dataset)
+    with catalog(storage) as db:
+        for pair in PAIRS:
+            for params in menu:
+                preflight(db,candidate(pair,120,params),"discovery-v1")
     results = []
     for i,p in enumerate(PAIRS):
         rows = data[i]
@@ -74,4 +101,4 @@ def discover(history, stopped=lambda:False):
     summary = dict(dataset=dataset,trials=len(results),further_review=sum(r["review"] for r in results),
                    approved=0,positive_validation=sum(r["validation"]["net"]>0 for r in results))
     publish(path,json.dumps(dict(summary=summary,results=results),allow_nan=False).encode())
-    return summary
+    return index_summary(storage,dict(summary=summary,results=results),dataset)

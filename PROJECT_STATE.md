@@ -4,7 +4,7 @@ Phase 17 live observation is open. The first record was at 20:28 UTC. Only the c
 
 ## Latest verification
 
-The cc22100 follow-up added I1, R1, J1, K1 and L1, public context, storage scan optimization and a per-requirement test audit. Use REQUIREMENTS_MATRIX.md as the index. The observer has the updated dashboard data and competitions. The pre-existing collector was kept running during the soak. Its next normal launch will pick up the updated disk scanner and stricter training timestamp guard. Ensure this happens before the first scheduled fit. No noncash model is authorized.
+The cc22100 follow-up added I1, R1, J1, K1 and L1, public context, storage scan optimization and a per-requirement test audit. Use REQUIREMENTS_MATRIX.md as the index. The observer has the updated dashboard data and competitions. The scheduled collector was rearmed after a clean exit to load the revised disk scanner and training guard. Check fresh receipts and never infer uptime from backfilled bars. No noncash model is authorized.
 
 ## Resume safely
 
@@ -73,3 +73,5 @@ Storage scans optimized and checked on both operating systems. Keep both long-li
 New hourly enrichment activated on the Windows observer and verified in the dashboard API. No retained data can be backdated. Next audit every matrix group, runtime placeholders and evidence before further experiments.
 
 Section audit passed on Windows and WSL with 188 tests and 137 inventoried files. No skipped cases. Focused checks included the task launcher and isolated stop flags without interrupting the live worker. 32 pinned releases passed the current local advisory and wheel audit. Next implement a persistent deduplication check for overlapping research hypotheses.
+
+Shared catalog reconciled 132 trials, including 24 original rules, 18 I1 model trials and 90 K1 hypotheses. First collector rearm attempt occurred before clean process exit and was refused. After a recorded clean exit, normal rearm succeeded and the watchdog launched the updated collector. Check consecutive live cutoff times and observer health. Next pursue disjoint verification data and independent replication. No current candidate qualifies for paper deployment.
