@@ -85,3 +85,5 @@ Protocol E Windows first pass 7.118 s wall, 6.469 s CPU and 198.99 MiB peak work
 135 tests passed on Windows in 5.742 s and WSL in 24.121 s. Audit checked all 40 sections, all 13 AODE clauses and 100 inventory files. The first run identified a dashboard path error, corrected before acceptance. Rechecked 32 PyPI releases and pip dependency consistency on both operating systems.
 
 138 tests passed in 5.589 s on Windows and 23.959 s in WSL. Selection diagnostics ran in 2.078 s on Windows including startup, reconstruction, verification and 994 symmetric comparisons.
+
+Three indicator tests in 0.002 s. Streaming 6,240 BTC hours to 6,192 aligned outputs took 36.85 ms median over eleven runs. No future rows are used in prior outputs.

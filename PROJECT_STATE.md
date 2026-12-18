@@ -39,3 +39,5 @@ Protocol E completed on B development pages only. No promotion and no changes to
 The requirements audit mapped 145 grouped requirements and 100 source, configuration, script and test files. 135 tests passed on both platforms. The audit distinguishes an elapsed-data wait from a missing component or a failed experiment. Next quantify selection bias on the original development trial family and update the matrix. Cash only.
 
 138 tests passed on Windows and Ubuntu WSL. The original discovery cohort reproduced 1,416 validation hours per trial. All existing decisions stand. Next evaluate technical feature additions with matched chronological controls. No use of final samples.
+
+Three technical indicator tests passed with prefix, gap, flat and monotone controls. Next run exploratory F as registered before opening its forecast comparisons.

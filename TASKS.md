@@ -29,3 +29,4 @@
 - [x] Compare 3%, 5% and 10% asset and simulated returns, and benchmark dashboard display caching.
 - [x] Create REQUIREMENTS_MATRIX.md and test file references, structural coverage, module inventory and narrow paper-only invariants.
 - [x] Evaluate deflated Sharpe and sensitivity of backtest overfitting estimates to the number of blocks.
+- [x] Add incremental technical features with continuity checks. Freeze F before comparing outcomes.
