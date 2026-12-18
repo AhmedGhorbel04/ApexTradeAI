@@ -83,3 +83,5 @@ Protocol E Windows first pass 7.118 s wall, 6.469 s CPU and 198.99 MiB peak work
 133 tests passed in 5.980 s on Windows and 22.251 s in WSL. For the same 194-row paper history, median of eleven subsequent snapshot calls fell from 86.69 ms to 7.44 ms. Initial calls took 102 and 133 ms respectively. OS file cache, concurrent workloads and history length affect these numbers. Display cache lifetime is 30 s. Admission and HALT remain uncached.
 
 135 tests passed on Windows in 5.742 s and WSL in 24.121 s. Audit checked all 40 sections, all 13 AODE clauses and 100 inventory files. The first run identified a dashboard path error, corrected before acceptance. Rechecked 32 PyPI releases and pip dependency consistency on both operating systems.
+
+138 tests passed in 5.589 s on Windows and 23.959 s in WSL. Selection diagnostics ran in 2.078 s on Windows including startup, reconstruction, verification and 994 symmetric comparisons.

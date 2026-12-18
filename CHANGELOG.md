@@ -47,3 +47,4 @@
 - Displayed robust price acceleration, turnover and liquidity diagnostics separately from protocol C.
 - Separated asset excursions from risk-capped simulated account returns and reduced dashboard disk scans.
 - Added the Sections 1–40 evidence matrix with static inventory and selected safety checks.
+- Reconciled all 24 discovery trials and computed retrospective selection-bias diagnostics.

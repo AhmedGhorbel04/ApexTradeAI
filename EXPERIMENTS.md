@@ -112,3 +112,9 @@ Use `-m apex.moves` with local B development days 2–259. For each UTC day and 
 | ETH | 93 / 42 / 7 | 43 / 25 / 6 | 39 / 22 / 4 | 0 / 0 / 0 |
 
 Normal costs left two BTC days and zero ETH days unresolved. Doubling costs changed fill feasibility and left 16 and three days unresolved. Across 258 episodes per market, simulated daily P&L from completed round trips averaged −0.981 USDT for BTC and −0.845 USDT for ETH. Mean marked account returns were −0.895 and −0.845 basis points. These historical counts establish no expected gain or profit target. All risk limits remain unchanged.
+
+## Selection diagnostics
+
+`-m apex.selection` reproduced all 24 previously recorded discovery validation paths over 1,416 hourly changes each. Return panel digest eecdff6ffa2a33ecc96456bdbdece42c5f113750d5ec4fbfa534a88c72468086. Following the [deflated Sharpe methodology](https://ml4trading.io/docs/diagnostic/methods/deflated-sharpe-ratio/), the highest hourly Sharpe of 0.02210 was below the 0.05718 multiple-selection reference, with a deflated score of 0.09355. The full cohort count, variation in observed ratios, skewness and Pearson kurtosis enter this calculation. Shared assets, correlated trials and serial dependence limit inference.
+
+With [combinatorially symmetric partitions](https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf), the first-half winner ranked at or below the other half's median in 33.57% of 70 partitions using eight contiguous blocks and 33.01% of 924 using twelve blocks. Tied winners share weight and tied scores receive midranks. Those fractions describe an existing cohort. They cannot demonstrate an investable edge, forecast future success or replace the mandatory chronological evaluation.
