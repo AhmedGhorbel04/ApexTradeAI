@@ -103,3 +103,7 @@ The scheduled research task now checks registry freshness on exchange-confirmed 
 Added a rolling index for published forecast and settlement evidence, a checksum for the daily loss history and a regression comparison on the second and subsequent fits. The classifier, cadence and paper guard are unchanged. These long-lived worker code changes take effect on normal restart. The current machine has no trained monitor yet. The first full training window is still conditional on all 30 days of complete data.
 
 2026-12-19 local. From 76cd963, 14 engineering groups met their stated scope after testing. 62 Done, 51 Partial, six Failed, 22 Research, two Waiting and two Deferred. Historical performance outcomes and manual statuses unchanged. Worker code updates apply on normal restart. No forced restart.
+
+## 2026-12-19 · X and Y sealed
+
+271 instrumented tests on Windows and Ubuntu WSL, no failures or skips. 40 sections, 145 groups, 167 files. Done 64, partial 49, failed 6, research 22, waiting 2, deferred 2. Snapshot `468458b72e8802001fe32e5fd74a92dbf50da0ab511661b232e9f845d7d154f0`. Both A/B/D and ledger checks passed at 1,262 cycles. [Results](OPPORTUNITY_RESULTS.md) close 12-01 and 16-03 at evaluation scope. No deployable model. Review the catalog before further research. Preserve X/Y receipts, other sealed evaluations and C blindness. Keep scheduled observation independent of the lab environment.

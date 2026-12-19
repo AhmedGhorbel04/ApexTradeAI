@@ -30,12 +30,31 @@ def candidate(pair,day,parameters):
     return dict(pair=pair,day=day,parameters=parameters)
 
 
-def preflight(db,spec,protocol,reason=""):
-    previous = db.execute("SELECT protocol FROM trials WHERE key=?",(digest(spec),)).fetchall()
+def semantic_key(spec):
+    """Keep the signed original intact. Match numeric aliases without folding booleans."""
+    def normalize(x):
+        if isinstance(x,dict):
+            if not all(isinstance(k,str) for k in x):
+                raise ValueError("Expected string parameter names")
+            return {k:normalize(v) for k,v in x.items()}
+        if isinstance(x,(list,tuple)):
+            return [normalize(v) for v in x]
+        if isinstance(x,float) and x.is_integer():
+            return int(x)
+        return x
+    return digest(normalize(spec))
+
+
+def preflight(db,spec,protocol,reason="",*,dataset=None):
+    key = semantic_key(spec)
+    previous = [(p,d) for p,d,s in db.execute("SELECT protocol,dataset,spec FROM trials")
+                if semantic_key(json.loads(s))==key]
     if not previous:
         return
     if any(row[0]==protocol for row in previous):
         raise ValueError("Already recorded. Recover the original experiment evidence")
+    if any(row[1]==dataset for row in previous):
+        raise ValueError("No new evidence")
     if (not isinstance(reason,str) or len(reason.strip())<24 or len(reason)>512
             or not reason.isprintable()):
         raise ValueError("Document the changed assumption before repeating this hypothesis")
@@ -54,7 +73,7 @@ def record(db,spec,protocol,dataset,result,reason=""):
         if old!=values:
             raise ValueError("Research evidence conflict")
         return
-    preflight(db,spec,protocol,reason)
+    preflight(db,spec,protocol,reason,dataset=dataset)
     db.execute("""INSERT INTO trials(key,protocol,spec,dataset,result,checksum,rationale)
                   VALUES(?,?,?,?,?,?,?)""",(key,protocol,*values))
 

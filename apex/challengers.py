@@ -116,10 +116,7 @@ def checkpoint(store,protocol,source,spec,calculate,*,transfer=""):
             raise ValueError("Mismatched trial")
     else:
         with catalog(store) as db:
-            preflight(db,spec,protocol,reason)
-            if transfer and db.execute("SELECT 1 FROM trials WHERE key=? AND dataset=?",
-                                       (digest(spec),source)).fetchone():
-                raise ValueError("No new evidence")
+            preflight(db,spec,protocol,reason,dataset=source)
         item = dict(spec=spec,source=source,protocol=protocol,**calculate())
         store.admit()
         save(path,item)

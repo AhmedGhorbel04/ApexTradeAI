@@ -141,3 +141,7 @@ Constrained allocation diagnostic throughput on synthetic estimates. Three batch
 Windows prospective indexing baseline. Ten repeated scans of 90 empty forecast slots took 0.308, 0.306 and 0.329 seconds in three batches after initialization. Median 30.8 ms per scan. This excludes model fitting and populated-history decoding. The regression fixture used three nonoverlapping labels per pair. No live performance conclusion.
 
 2026-12-19 local. Windows and WSL each passed 263 tests with zero skips. Evidence snapshot 3592ade0d04abdab6533d7874dca9849c8d99bb775de8cef71f9b1cdae8bffe8 matched. Fresh local dashboard snapshot 206 ms including storage measurement, two available feeds and no rate pause. Verified 32 project releases and both dependency graphs.
+
+## X and Y · 2026-12-19
+
+[Detailed results](OPPORTUNITY_RESULTS.md) include all 88 forecast paths by method, horizon, period and pair, the 20 agent/control comparisons and the portfolio diagnostics. Single-thread Windows CPU. X took 104.94 s, Ubuntu forecast replay 20.39 s. Y took 50.53 s and Windows action replay 17.45 s. The 18 CPU and 12 RL wheels occupy approximately 337 MB downloaded and 1.14 GB unpacked in local caches. No runtime dependency changes or activation. The Y collector stopped on a truncated hourly close before training, quarantined the timestamp and suppressed dependent episodes.

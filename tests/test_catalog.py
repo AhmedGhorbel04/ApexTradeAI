@@ -8,6 +8,26 @@ from apex.storage import Policy,Storage
 
 
 class CatalogTests(unittest.TestCase):
+    def test_semantic_alias_before_training(self):
+        from apex.challengers import checkpoint
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Storage(Path(tmp),Policy(reserve_mib=1))
+            spec = {"p":[6,{"q":0.0}]}
+            alias = {"p":[6.0,{"q":-0.0}]}
+            why = "Transfer only across separate observation windows"
+            checkpoint(store,"a","a"*64,spec,lambda:dict(net=-.01))
+            def forbidden():
+                self.fail("Attempted a repeated fit")
+            for name,dataset in (("a","b"),("b","a")):
+                with self.assertRaises(ValueError):
+                    checkpoint(store,name,dataset*64,alias,forbidden,transfer=why)
+            checkpoint(store,"b","b"*64,alias,lambda:dict(net=-.02),transfer=why)
+            with catalog(store) as db:
+                preflight(db,{"p":[6,{"q":False}]},"a")
+                with self.assertRaises(ValueError):
+                    record(db,spec,"c","b"*64,dict(net=1),why)
+            self.assertEqual(inventory(store),{"a":1,"b":1})
+
     def test_duplicate_and_retest_gates(self):
         with tempfile.TemporaryDirectory() as tmp:
             store = Storage(Path(tmp),Policy(reserve_mib=1))

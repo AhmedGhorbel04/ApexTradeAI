@@ -73,3 +73,6 @@ Check each Q2 receipt after 01:00 UTC on Dec 26, Jan 2, Jan 9 and Jan 16. Retain
 - [ ] Confirm the first live forecast index after the data gate, then check the regression report after the second scheduled fit.
 - [x] Fix interrupted marker repair, linked locks, date-based throttling, bounded disconnect recovery, advisory throttling, account visibility and backup retention. Recheck 14 engineering groups.
 - [ ] Run registered X and record the acceptance check and dependency of every group open at 76cd963.
+
+- [x] Benchmark isolated vendor trees, River, adaptive and equal blends, RL agents and portfolio rules. See OPPORTUNITY_RESULTS.md for rejections. Verify both platforms and record advisories.
+- [ ] Track remaining original IDs and primary dependencies. Keep validation failures separate from acquisition defects and missing evidence.

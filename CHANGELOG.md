@@ -76,3 +76,5 @@
 - Add a cash-aware two-asset risk and cost diagnostic. Enforce typed research evidence and scheduled retirement when daily shadow or champion records go missing.
 - Cross-check retained predictions and scores against a separate rolling index and bind the drift history to the published daily review. Compare refits to the prior model without changing the scheduled forecast cohort.
 - Protect prior backup rows, repair duplicate-cycle publication, persist failure categories, bound transient depth reconnects and advisory calls and expose local feed, IOC and configuration evidence.
+
+- Measured predeclared X and Y on disjoint public archives. Added isolated CPU locks, advisory checks, sealed per-trial replay, malformed-hour quarantine and duplicate protection for nested numeric variants. Retained every rejection.

@@ -44,3 +44,7 @@ Reviewed the [official spot WebSocket specification](https://github.com/binance/
 Run python -m apex.tape from the configured environment for one 15-second recording. It writes compressed, checksummed snapshots in data/depth only after joint coverage checks. Use a separate exclusive lock. No changes to the offline queue, collector or account. Local receipt times measure observation order only. Partial snapshots have update IDs but no exchange event timestamps or contiguous delta sequence. A gap of more than 1.5 seconds between distinct snapshots invalidates the sample. No cross-disconnect stitching.
 
 2026-12-19 amendment. The recorder's CLI now allows up to three separate attempts on timeout or transport disconnect only. Backoff is one then two seconds. Certificate, handshake, malformed data and safety failures end the operation. Discard partial attempts. Never assemble one series from multiple sessions. X uses the same reviewed public spot hourly endpoint with a separate research-only allowlist and no change to executable pairs.
+
+## X and Y
+
+Same restricted public spot hourly endpoint and throttling. Retain 64 sealed X pages, 16 Y pages, rejected timestamp records and missing hour manifests in data/x-study and data/y-study. One failed Y page attempt before quarantine. No synthetic fill, derivative request, account, paid key or guarantee of historical eligibility. Dates, exclusions, selection and limitations in [results](OPPORTUNITY_RESULTS.md).

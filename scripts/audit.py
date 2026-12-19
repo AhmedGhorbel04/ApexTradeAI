@@ -31,7 +31,23 @@ def check(pin):
     return " ".join([pin + marker.get(name, ""), *hashes])
 
 
+def lab_checks():
+    lines = [s for name in ("cpu","rl") for s in
+             (ROOT/f"requirements-{name}-lab.txt").read_text().splitlines()]
+    pins = [line.split()[0] for line in lines]
+    if len({re.sub("[-_.]+","-",p.split("==")[0].lower()) for p in pins})!=len(lines):
+        raise ValueError("Duplicate optional dependency")
+    with concurrent.futures.ThreadPoolExecutor(4) as pool:
+        for actual,available in zip(lines,pool.map(check,pins),strict=True):
+            fields = actual.split()
+            if len(fields)!=2 or fields[1] not in available.split()[1:]:
+                raise ValueError("Unrecognized optional wheel")
+    print(len(pins),"isolated CPU wheels checked")
+
+
 def main():
+    if sys.argv[1:]==["--labs"]:
+        return lab_checks()
     generate = sys.argv[1:] == ["--from-report"]
     if generate:
         plan = json.loads((ROOT / ".cache/plan.json").read_text())["install"]
